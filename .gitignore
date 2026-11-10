@@ -4,6 +4,9 @@
 .vscode/
 *.swp
 
+# Source photos from Google Drive (large, kept out of git)
+/images/
+
 # Secrets
 .env
 .env.local

@@ -13,6 +13,18 @@ The platform has two parts:
 
 A **mobile app** comes later, after the website and competition system.
 
+## Languages and rendering
+
+| Part | Languages | Rendering |
+|---|---|---|
+| Public website | Ukrainian (main), English (second) | Server-side rendered (SSR) for SEO and link previews |
+| Admin portal and championship management system | Ukrainian only | Client-side only, no SSR |
+
+- Ukrainian is the default language of the public site, and English is the second.
+- The admin area has no language switch and no translation layer: write its text directly in Ukrainian.
+- Public pages render on the server so that search engines index them and Telegram and Facebook show previews of tournament links.
+- The admin area is a single-page app with no SSR. It sits behind a login, needs no SEO, and its result entry has to keep working offline, so it shouldn't depend on a server rendering pages.
+
 ## Repository layout
 
 This is a monorepo. No application code exists yet; the planned layout is:
@@ -50,10 +62,11 @@ The docs were extracted from the [project's Notion workspace](https://app.notion
 
 - `.claude/settings.json`: shared permissions. Common read-only git, test, lint and build commands run without prompting, and `.env` files are blocked from reading. Personal overrides go in `.claude/settings.local.json`, which git ignores.
 - `.claude/agents/domain-reviewer.md`: a subagent that checks code or a design against `docs/`. Run it after work on tournaments, results, ratings, the lane draw, roles or athlete data.
+- `.claude/agents/designer.md`: a senior sports product and brand designer. Use it for visual identity, design tokens, typography, page and component designs, and design reviews. It writes its output to `docs/design/`.
 
 ## Conventions
 
-- **Language:** use English terms in code and Ukrainian in the UI, following the glossary in [docs/domain.md](docs/domain.md). Avoid a bare `Stage` in code: use `Tournament` for a championship stage, and `Qualification` or `Final` within an event.
+- **Language:** use English terms in code. Ukrainian UI text follows the glossary in [docs/domain.md](docs/domain.md). Avoid a bare `Stage` in code: use `Tournament` for a championship stage, and `Qualification` or `Final` within an event.
 - **Open questions:** where a rule is still listed in [docs/open-questions.md](docs/open-questions.md) (rating ties, final formats, lane draw, who enters results), don't guess. Ask, or make the behaviour easy to change and say so.
 - **Personal data:** an athlete's public data is limited to full name, club and results. Birth date and contacts are private, and juniors' data needs particular care.
 - **Audit trail:** every correction to a result records who changed it, when, why, and the old and new values.

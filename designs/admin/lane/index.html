@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Введення біля доріжок · потік екранів · ВФСБ</title>
+  <link rel="stylesheet" href="../../tokens/fonts.css">
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../assets/vfsb.css">
+  <link rel="stylesheet" href="lane.css">
+  <script src="../../assets/mockup.js"></script>
+</head>
+<body>
+<!-- Review page: 9 screens of the lane-side result entry flow in CSS phone
+     frames (scaled 390 × 844 iframes) with numbered pins. Pins are placed in %
+     of the screen; re-check them if a screen layout changes. -->
+<a class="v-skip-link" href="#flow">До екранів</a>
+
+<header class="al-dochead">
+  <div class="v-container">
+    <p class="v-overline">Адмінка · режим біля доріжок · тимчасова тема</p>
+    <h1>Введення результатів біля доріжок</h1>
+    <p class="al-dochead__lead">Найризикованіший сценарій продукту. Головний секретар або суддя на телефоні, поспіхом, при світлі боулінг-центру, на слабкому Wi-Fi, під час блекаутів і тривог. Девʼять екранів від входу до помилок: крок за кроком, з номерами пояснень на кожному стані.</p>
+    <div class="al-dochead__chips">
+      <span><span class="v-icon al-icon--device" aria-hidden="true"></span>390 × 844 px</span>
+      <span><span class="v-icon v-icon--cloud-off" aria-hidden="true"></span>Спочатку офлайн</span>
+      <span><span class="v-icon al-icon--lanes" aria-hidden="true"></span>Цілі ≥ 56 px</span>
+      <span><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>WCAG 2.2 AA</span>
+      <span><span class="v-icon v-icon--info" aria-hidden="true"></span>Лише українською</span>
+    </div>
+    <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</header>
+
+<main class="al-doc" id="flow">
+  <section class="v-section v-section--tight" aria-labelledby="pr-t">
+    <div class="v-container v-stack v-stack--md">
+      <h2 class="v-tick" id="pr-t">Принципи</h2>
+      <div class="al-principles">
+        <div class="al-principle"><span class="v-icon al-icon--device" aria-hidden="true"></span><h3>Нічого не губиться</h3><p>Кожне збереження спершу лягає в чергу на телефоні, потім іде на сервер. Слабкий Wi-Fi, блекаут чи тривога не стирають результатів.</p></div>
+        <div class="al-principle"><span class="v-icon v-icon--shield" aria-hidden="true"></span><h3>Без дублікатів</h3><p>У кожного результату власний номер, створений на телефоні. Повторне надсилання безпечне: сервер прийме запис лише раз.</p></div>
+        <div class="al-principle"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span><h3>Стан видно завжди</h3><p>Не введено, введено, на пристрої, синхронізовано, помилка — словом, іконкою й рамкою, не лише кольором.</p></div>
+        <div class="al-principle"><span class="v-icon al-icon--lanes" aria-hidden="true"></span><h3>Великі цілі, мало кроків</h3><p>Клавіші 56 px, поля 64 px, автоперехід після трьох цифр. Пара доріжок з 4 учасниками — на одному екрані.</p></div>
+        <div class="al-principle"><span class="v-icon v-icon--alert-triangle" aria-hidden="true"></span><h3>Помилки ловимо до збереження</h3><p>Понад 300 не зберігається; незвичний результат порівнюємо з попередніми іграми учасника.</p></div>
+        <div class="al-principle"><span class="v-icon v-icon--history" aria-hidden="true"></span><h3>Кожна зміна — з причиною</h3><p>Виправлення, розвʼязання конфлікту й повторне відкриття вимагають причини й потрапляють у журнал.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section v-section--tight" aria-labelledby="lg-t">
+    <div class="v-container v-stack v-stack--md">
+      <h2 class="v-tick" id="lg-t">Один словник станів</h2>
+      <p class="al-step__lead">Ті самі слова, іконки й рамки в рядку введення, на картці пари доріжок, у фільтрах і в черзі. Колір завжди разом зі словом і формою. Темна тема — основна для залу, світла працює так само (перемикач унизу праворуч керує всіма екранами).</p>
+      <div class="al-legend">
+          <div class="al-legend__item is-empty">
+            <span class="al-score" aria-hidden="true">—</span>
+            <span class="al-st al-st--empty"><span class="v-icon al-icon--empty" aria-hidden="true"></span>Не введено</span>
+            <p>Сіра рамка, пунктирне коло. Порожнє поле не зберігається як 0.</p>
+          </div>
+          <div class="al-legend__item is-draft">
+            <span class="al-score" aria-hidden="true">227</span>
+            <span class="al-st al-st--draft"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Введено</span>
+            <p>Синя рамка, олівець. Значення є, ще не збережене; чернетка вже на телефоні.</p>
+          </div>
+          <div class="al-legend__item is-warn">
+            <span class="al-score" aria-hidden="true">128</span>
+            <span class="al-st al-st--warn"><span class="v-icon v-icon--alert-triangle" aria-hidden="true"></span>Перевірте</span>
+            <p>Бурштинова рамка 3 px і тло. Далеко від середнього учасника; не блокує.</p>
+          </div>
+          <div class="al-legend__item is-error">
+            <span class="al-score" aria-hidden="true">310</span>
+            <span class="al-st al-st--error"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Помилка</span>
+            <p>Червона рамка 3 px і тло. Понад 300 або сервер не прийняв.</p>
+          </div>
+          <div class="al-legend__item is-device">
+            <span class="al-score" aria-hidden="true">182</span>
+            <span class="al-st al-st--device"><span class="v-icon v-icon--clock" aria-hidden="true"></span>На пристрої</span>
+            <p>Помаранчевий пунктир, годинник. Збережено на телефоні, чекає звʼязку.</p>
+          </div>
+          <div class="al-legend__item is-synced">
+            <span class="al-score" aria-hidden="true">196</span>
+            <span class="al-st al-st--synced"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Синхронізовано</span>
+            <p>Зелена рамка, галочка. На сервері; на сайті протягом хвилини.</p>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section v-section--tight" aria-labelledby="fm-t">
+    <div class="v-container v-stack v-stack--md">
+      <h2 class="v-tick" id="fm-t">Потік</h2>
+      <ol class="al-flowmap" role="list">
+          <li><a href="#login"><b>1</b>Вхід</a></li>
+          <li><a href="#pick"><b>2</b>Вибір гри</a></li>
+          <li><a href="#lanes"><b>3</b>Огляд доріжок</a></li>
+          <li><a href="#entry"><b>4</b>Введення результатів</a></li>
+          <li><a href="#offline"><b>5</b>Без звʼязку</a></li>
+          <li><a href="#sync"><b>6</b>Черга синхронізації</a></li>
+          <li><a href="#correct"><b>7</b>Виправлення результату</a></li>
+          <li><a href="#locked"><b>8</b>Закритий турнір</a></li>
+          <li><a href="#errors"><b>9</b>Помилки простою мовою</a></li>
+      </ol>
+    </div>
+  </section>
+
+    <section class="al-step" id="login" aria-labelledby="login-t">
+      <div class="v-container">
+        <div class="al-step__head">
+          <span class="al-step__no" aria-hidden="true">01</span>
+          <h2 class="al-step__title" id="login-t">Вхід <span class="al-step__file"><a href="screens/login.html">screens/login.html</a></span></h2>
+          <div class="v-stack v-stack--sm"><p class="al-step__lead">Вхід паролем або одноразовим кодом. Сесія живе на телефоні й не залежить від інтернету: результати можна вводити, навіть якщо звʼязок зник одразу після входу.</p><p><span class="al-tag al-tag--req">REQ-012 AC-5</span> <span class="al-tag al-tag--req">US-06</span></p></div>
+        </div>
+        <div class="al-step__body">
+          <div class="al-phones">
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>09:12</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/login.html?bare" data-src="screens/login.html?bare" title="Екран 1а: вхід з паролем" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 84.6%; --y: 19.7%">1</span><span class="al-pin" style="--x: 93.8%; --y: 39.9%">2</span><span class="al-pin" style="--x: 94.9%; --y: 75.8%">3</span><span class="al-pin" style="--x: 89.7%; --y: 88.7%">4</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>1а · Пароль</b><span>Телефон або email + пароль</span><a href="screens/login.html">Відкрити екран окремо</a></figcaption>
+          </figure>
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>09:12</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/login.html?state=code&bare" data-src="screens/login.html?state=code&bare" title="Екран 1б: вхід з кодом з SMS" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 93.8%; --y: 57.0%">5</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>1б · Код у SMS</b><span>Шість полів по 60 px, таймер повтору</span><a href="screens/login.html?state=code">Відкрити екран окремо</a></figcaption>
+          </figure>
+          </div>
+          <ol class="al-notes" role="list">
+            <li><span class="al-pin">1</span><div><h3>Хто й навіщо тут</h3><p>Темна панель зі знаком ВФСБ однакова в обох темах. Підзаголовок одразу каже, для кого режим: головний секретар і судді.</p></div></li>
+            <li><span class="al-pin">2</span><div><h3>Два способи входу</h3><p>Пароль або код у SMS — для тих, хто вводить результати раз на місяць і не памʼятає пароль. Сегментований перемикач 48 px.</p></div></li>
+            <li><span class="al-pin">3</span><div><h3>Сесія переживає офлайн</h3><p>«Залишатися в системі» увімкнено за замовчуванням. Телефон тримає довгу сесію (7 днів — значення для обговорення) і тихо оновлює її, коли є звʼязок. Черга результатів ніколи не залежить від живої сесії: якщо вхід застаріє офлайн, див. екран 9б.</p></div></li>
+            <li><span class="al-pin">4</span><div><h3>Одна головна дія</h3><p>Жовта кнопка 56 px — єдиний акцент. Доступ видає виконавчий директор (US-06), самореєстрації немає.</p></div></li>
+            <li><span class="al-pin">5</span><div><h3>Код з SMS</h3><p>Великі цифрові поля, поточне з фокусом; повторне надсилання через таймер. Код діє 10 хвилин.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="al-step" id="pick" aria-labelledby="pick-t">
+      <div class="v-container">
+        <div class="al-step__head">
+          <span class="al-step__no" aria-hidden="true">02</span>
+          <h2 class="al-step__title" id="pick-t">Вибір гри <span class="al-step__file"><a href="screens/pick.html">screens/pick.html</a></span></h2>
+          <div class="v-stack v-stack--sm"><p class="al-step__lead">Турнір → вид програми → кваліфікація чи фінал → гра. Телефон памʼятає, де ви зупинилися, тому після дзвінка чи тривоги повернення — один дотик.</p><p><span class="al-tag al-tag--req">US-01</span> <span class="al-tag al-tag--req">OWN-02</span></p></div>
+        </div>
+        <div class="al-step__body">
+          <div class="al-phones">
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:29</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/pick.html?bare" data-src="screens/pick.html?bare" title="Екран 2: вибір турніру, виду програми, частини й гри" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 89.7%; --y: 13.7%">1</span><span class="al-pin" style="--x: 92.3%; --y: 30.9%">2</span><span class="al-pin" style="--x: 92.8%; --y: 43.4%">3</span><span class="al-pin" style="--x: 73.3%; --y: 64.7%">4</span><span class="al-pin" style="--x: 46.2%; --y: 78.0%">5</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>2 · Вибір гри</b><span>Останній контекст зверху</span><a href="screens/pick.html">Відкрити екран окремо</a></figcaption>
+          </figure>
+          </div>
+          <ol class="al-notes" role="list">
+            <li><span class="al-pin">1</span><div><h3>«Продовжити, де зупинилися»</h3><p>Останні турнір, вид програми, частина, гра й пара доріжок зберігаються на телефоні. Після перезапуску браузера, розрядженого телефону чи тривоги секретар повертається в той самий рядок.</p></div></li>
+            <li><span class="al-pin">2</span><div><h3>Чотири кроки, великі цілі</h3><p>Картки-перемикачі 64 px. Обране — товща рамка, заливка й галочка (не лише колір). Кроки пронумеровані жовтими скісними мітками.</p></div></li>
+            <li><span class="al-pin">3</span><div><h3>Готовність до офлайну</h3><p>Під час вибору турніру телефон завантажує учасників, доріжки й попередні ігри. Рядок «На телефоні, оновлено о 14:21» показує, що без звʼязку все працюватиме. Нижче — докладніше.</p></div></li>
+            <li><span class="al-pin">4</span><div><h3>Фінал закритий до кінця кваліфікації</h3><p><span class="al-tag al-tag--q"><span class="v-icon v-icon--alert-triangle" aria-hidden="true"></span>Відкрите питання 4а</span> Формат фіналу (кругова, степледер, кубок, переграш фреймів) налаштовується, тож тут лише «після кваліфікації». Введення фіналу — окремий дизайн.</p></div></li>
+            <li><span class="al-pin">5</span><div><h3>Гра з лічильниками</h3><p>Ігри 1–6 з кількістю введених результатів і міткою «Зараз». Помилитися грою — найдорожча тиха помилка, тому номер гри всюди великий.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="al-step" id="lanes" aria-labelledby="lanes-t">
+      <div class="v-container">
+        <div class="al-step__head">
+          <span class="al-step__no" aria-hidden="true">03</span>
+          <h2 class="al-step__title" id="lanes-t">Огляд доріжок <span class="al-step__file"><a href="screens/lanes.html">screens/lanes.html</a></span></h2>
+          <div class="v-stack v-stack--sm"><p class="al-step__lead">Усі 16 доріжок поточної гри парами: хто де грає, що введено, що чекає звʼязку, де помилка. Звідси — у будь-яку пару одним дотиком.</p><p><span class="al-tag al-tag--req">US-01</span> <span class="al-tag al-tag--req">US-02</span></p></div>
+        </div>
+        <div class="al-step__body">
+          <div class="al-phones">
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:30</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/lanes.html?bare" data-src="screens/lanes.html?bare" title="Екран 3: огляд доріжок 1–16, гра 4" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 59.0%; --y: 9.7%">1</span><span class="al-pin" style="--x: 93.8%; --y: 22.0%">2</span><span class="al-pin" style="--x: 5.1%; --y: 30.6%">3</span><span class="al-pin" style="--x: 93.8%; --y: 39.1%">4</span><span class="al-pin" style="--x: 96.4%; --y: 74.0%">5</span><span class="al-pin" style="--x: 88.7%; --y: 94.0%">6</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>3 · Доріжки 1–16</b><span>12 з 32 результатів, фільтри за станом</span><a href="screens/lanes.html">Відкрити екран окремо</a></figcaption>
+          </figure>
+          </div>
+          <ol class="al-notes" role="list">
+            <li><span class="al-pin">1</span><div><h3>Прогрес гри</h3><p>«12 з 32 результатів» рахує збережене на телефоні або сервері. Смуга ділиться на ті самі стани, «на пристрої» — смугастий (аналог пунктиру).</p></div></li>
+            <li><span class="al-pin">2</span><div><h3>Спершу те, що потребує рішення</h3><p>Конфлікти й відхилені результати піднімаються нагору й ведуть у чергу синхронізації. Перед закриттям турніру тут же видно, чого бракує (US-02).</p></div></li>
+            <li><span class="al-pin">3</span><div><h3>Фільтри — це легенда</h3><p>Кожен стан з іконкою, словом і кількістю. Дотик лишає лише пари з цим станом. Рядок гортається вбік, не переноситься.</p></div></li>
+            <li><span class="al-pin">4</span><div><h3>Готові пари згортаються</h3><p>Пара, де всі 4 результати синхронізовано, стискається до рядка прізвищ і результатів. Незавершені показують кожного учасника з іконкою стану.</p></div></li>
+            <li><span class="al-pin">5</span><div><h3>Стан кожного учасника</h3><p>Іконки різної форми (галочка, годинник, олівець, знак оклику, пунктирне коло) + прихований текст для читачів екрана.</p></div></li>
+            <li><span class="al-pin">6</span><div><h3>«Ви тут»</h3><p>Остання пара, з якою працювали, — жовта мітка й рамка. Пари йдуть у порядку доріжок, як секретар іде вздовж них.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="al-step al-step--wide" id="entry" aria-labelledby="entry-t">
+      <div class="v-container">
+        <div class="al-step__head">
+          <span class="al-step__no" aria-hidden="true">04</span>
+          <h2 class="al-step__title" id="entry-t">Введення результатів <span class="al-step__file"><a href="screens/entry.html">screens/entry.html</a></span></h2>
+          <div class="v-stack v-stack--sm"><p class="al-step__lead">Серце продукту: пара доріжок, 4 учасники, гра 4. Власна цифрова клавіатура, перевірка 0–300, автоперехід, порівняння з попередніми іграми, стан кожного рядка і «Зберегти все» з можливістю скасувати. Клавіатура на екрані працює — спробуйте у відкритому окремо екрані.</p><p><span class="al-tag al-tag--req">US-01</span> <span class="al-tag al-tag--req">REQ-012 AC-1</span> <span class="al-tag al-tag--req">REQ-012 AC-2</span></p></div>
+        </div>
+        <div class="al-step__body">
+          <div class="al-phones">
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:31</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/entry.html?bare" data-src="screens/entry.html?bare" title="Екран 4а: введення результатів, доріжки 7–8" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 55.1%; --y: 2.4%">1</span><span class="al-pin" style="--x: 55.1%; --y: 16.7%">2</span><span class="al-pin" style="--x: 3.6%; --y: 71.1%">3</span><span class="al-pin" style="--x: 62.1%; --y: 40.8%">4</span><span class="al-pin" style="--x: 95.4%; --y: 32.2%">5</span><span class="al-pin" style="--x: 86.4%; --y: 85.8%">6</span><span class="al-pin" style="--x: 89.7%; --y: 66.1%">7</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>4а · Введення</b><span>Автоперехід і незвичний результат</span><a href="screens/entry.html">Відкрити екран окремо</a></figcaption>
+          </figure>
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:31</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/entry.html?state=error&bare" data-src="screens/entry.html?state=error&bare" title="Екран 4б: результат більше за 300" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 95.4%; --y: 50.8%">8</span><span class="al-pin" style="--x: 89.7%; --y: 66.1%">9</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>4б · Понад 300</b><span>Збереження заблоковане з причиною</span><a href="screens/entry.html?state=error">Відкрити екран окремо</a></figcaption>
+          </figure>
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:32</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/entry.html?state=confirm&bare" data-src="screens/entry.html?state=confirm&bare" title="Екран 4в: перевірка незвичного результату перед збереженням" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 93.8%; --y: 73.0%">10</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>4в · Перевірка</b><span>Незвичне значення ще раз перед збереженням</span><a href="screens/entry.html?state=confirm">Відкрити екран окремо</a></figcaption>
+          </figure>
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:32</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/entry.html?state=saved&bare" data-src="screens/entry.html?state=saved&bare" title="Екран 4г: усі результати пари збережено" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 96.4%; --y: 7.6%">11</span><span class="al-pin" style="--x: 5.6%; --y: 81.8%">12</span><span class="al-pin" style="--x: 4.6%; --y: 92.9%">13</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>4г · Збережено</b><span>Стан рядків, «Скасувати», наступна пара</span><a href="screens/entry.html?state=saved">Відкрити екран окремо</a></figcaption>
+          </figure>
+          </div>
+          <ol class="al-notes" role="list">
+            <li><span class="al-pin">1</span><div><h3>Номер гри — найгучніший після результату</h3><p>Пара доріжок у заголовку, жовта скісна мітка «ГРА 4» і вид програми. Праворуч — стан синхронізації, дотик відкриває чергу.</p></div></li>
+            <li><span class="al-pin">2</span><div><h3>Рядок учасника</h3><p>Доріжка, імʼя (переноситься, не обрізається: «Ковальчук-Задорожний» ламається на дефісі), клуб, результати ігор 1–3 і поле 136 × 64 px. Активний рядок — бліда жовта підсвітка й жовта смуга зліва.</p></div></li>
+            <li><span class="al-pin">3</span><div><h3>Власна клавіатура</h3><p>Клавіші 56 px, 4 колонки: 1–9, 0 на всю ширину, «Стерти», «Відмінити» (останню зміну) і «Далі» на дві клавіші під великим пальцем. Немає мінуса й коми, клавіатура не стрибає. Поле — <code>inputmode="none"</code>: апаратна клавіатура й читач екрана працюють.</p></div></li>
+            <li><span class="al-pin">4</span><div><h3>Автоперехід</h3><p>Після третьої цифри курсор сам іде до наступного порожнього учасника. «Далі» — для результатів менше 100 або щоб пропустити.</p></div></li>
+            <li><span class="al-pin">5</span><div><h3>Незвичний результат</h3><p>Відхилення від середнього учасника на 60+ кеглів (поріг для обговорення) — бурштинове поле, «Перевірте» й підказка. Не блокує: справжні 128 бувають. Типова помилка — переставлені цифри (128 замість 182).</p></div></li>
+            <li><span class="al-pin">6</span><div><h3>«Далі» не губить значення</h3><p>Порожнє поле пропускається, а не зберігається як 0. Кожне натискання одразу пишеться в чернетку на телефоні.</p></div></li>
+            <li><span class="al-pin">7</span><div><h3>«Зберегти все» з лічильником</h3><p>«3 з 4» — скільки буде збережено. Порожні не зберігаються. Одна головна жовта дія на екрані.</p></div></li>
+            <li><span class="al-pin">8</span><div><h3>Понад 300</h3><p>Червоне поле 3 px з тлом, «Помилка» й пояснення. Дробові й відʼємні значення ввести неможливо фізично.</p></div></li>
+            <li><span class="al-pin">9</span><div><h3>Заблоковано з причиною</h3><p>Кнопка не просто сіра: її текст каже, що робити — «Спершу виправте помилку». Дотик до неї переводить курсор у хибне поле.</p></div></li>
+            <li><span class="al-pin">10</span><div><h3>Друга перевірка</h3><p>Перед збереженням незвичні значення показуються ще раз великим шрифтом поряд із середнім. «Так, правильно» або «Виправити значення».</p></div></li>
+            <li><span class="al-pin">11</span><div><h3>Стан кожного рядка</h3><p>Після збереження: «На пристрої» (пунктир) → «Синхронізовано» (галочка). Збережений результат тут лише для читання — повторне введення тієї самої гри неможливе, зміна йде через «Виправлення» (екран 7).</p></div></li>
+            <li><span class="al-pin">12</span><div><h3>«Скасувати» 5 секунд</h3><p>Результати одразу лежать на телефоні, але на сервер ідуть через 5 с — це вікно для «Скасувати» без запису в журнал. Значення повертаються в поля.</p></div></li>
+            <li><span class="al-pin">13</span><div><h3>Далі — наступна пара</h3><p>Клавіатура поступається місцем двом кнопкам: «Доріжки 9–10» і «Усі доріжки».</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="al-step" id="offline" aria-labelledby="offline-t">
+      <div class="v-container">
+        <div class="al-step__head">
+          <span class="al-step__no" aria-hidden="true">05</span>
+          <h2 class="al-step__title" id="offline-t">Без звʼязку <span class="al-step__file"><a href="screens/entry-offline.html">screens/entry-offline.html</a></span></h2>
+          <div class="v-stack v-stack--sm"><p class="al-step__lead">Той самий екран, коли зник Wi-Fi, світло чи почалася тривога. Робота не змінюється — змінюється лише, куди лягають результати.</p><p><span class="al-tag al-tag--req">US-01</span> <span class="al-tag al-tag--req">R-005</span> <span class="al-tag al-tag--req">Відкрите питання 3</span></p></div>
+        </div>
+        <div class="al-step__body">
+          <div class="al-phones">
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:34</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi-off is-off"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/entry-offline.html?bare" data-src="screens/entry-offline.html?bare" title="Екран 5: введення без звʼязку" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 93.8%; --y: 15.6%">1</span><span class="al-pin" style="--x: 60.5%; --y: 3.3%">2</span><span class="al-pin" style="--x: 62.1%; --y: 19.9%">3</span><span class="al-pin" style="--x: 3.6%; --y: 71.1%">4</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>5 · Офлайн</b><span>Черга на телефоні, нічого не втрачено</span><a href="screens/entry-offline.html">Відкрити екран окремо</a></figcaption>
+          </figure>
+          </div>
+          <ol class="al-notes" role="list">
+            <li><span class="al-pin">1</span><div><h3>Постійний банер, а не спливне повідомлення</h3><p>«Немає зʼєднання — результати зберігаються на телефоні», кількість у черзі, час останньої синхронізації й «Нічого не втрачено». Спокійний сірий, не червоний: з результатами все гаразд.</p></div></li>
+            <li><span class="al-pin">2</span><div><h3>«Офлайн 5» у шапці</h3><p>Той самий індикатор на всіх екранах. Лічильник росте з кожним збереженням; дотик відкриває чергу.</p></div></li>
+            <li><span class="al-pin">3</span><div><h3>«На пристрої» — пунктир</h3><p>Помаранчева пунктирна рамка й годинник: результат збережено на телефоні, на сервері його ще немає. Пунктир = ще не остаточно, як «Попередньо» на сайті.</p></div></li>
+            <li><span class="al-pin">4</span><div><h3>Та сама клавіатура, ті самі правила</h3><p>Перевірки 0–300 і незвичних значень працюють на телефоні; сервер повторює їх під час синхронізації. Черга — у сховищі браузера (IndexedDB): переживає закриття вкладки, перезапуск і розряджений телефон. Паперовий протокол лишається запасним варіантом.</p><p><span class="al-tag al-tag--q"><span class="v-icon v-icon--alert-triangle" aria-hidden="true"></span>Відкрите питання 3</span> Потрібен service worker; правило «без PWA» читаємо як таке, що стосується застосунку для спортсменів.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="al-step" id="sync" aria-labelledby="sync-t">
+      <div class="v-container">
+        <div class="al-step__head">
+          <span class="al-step__no" aria-hidden="true">06</span>
+          <h2 class="al-step__title" id="sync-t">Черга синхронізації <span class="al-step__file"><a href="screens/sync.html">screens/sync.html</a></span></h2>
+          <div class="v-stack v-stack--sm"><p class="al-step__lead">Звʼязок повернувся: що надіслано, що в черзі, що не прийнято і де потрібне рішення людини. Жоден результат не перемагає інший мовчки.</p><p><span class="al-tag al-tag--req">US-01</span> <span class="al-tag al-tag--req">US-05</span></p></div>
+        </div>
+        <div class="al-step__body">
+          <div class="al-phones">
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:41</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/sync.html?bare" data-src="screens/sync.html?bare" title="Екран 6а: конфлікт двох значень" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 96.4%; --y: 22.0%">1</span><span class="al-pin" style="--x: 11.3%; --y: 35.3%">2</span><span class="al-pin" style="--x: 84.6%; --y: 69.0%">3</span><span class="al-pin" style="--x: 89.7%; --y: 76.5%">4</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>6а · Потрібне рішення</b><span>Конфлікт і відхилений результат</span><a href="screens/sync.html">Відкрити екран окремо</a></figcaption>
+          </figure>
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:41</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/sync.html?scroll=queue&bare" data-src="screens/sync.html?scroll=queue&bare" title="Екран 6б: черга й пояснення, чому не буде дублікатів" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 96.4%; --y: 13.3%">5</span><span class="al-pin" style="--x: 96.4%; --y: 46.9%">6</span><span class="al-pin" style="--x: 89.7%; --y: 95.1%">7</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>6б · Черга</b><span>Надсилання, повтор, синхронізовано</span><a href="screens/sync.html?scroll=queue">Відкрити екран окремо</a></figcaption>
+          </figure>
+          </div>
+          <ol class="al-notes" role="list">
+            <li><span class="al-pin">1</span><div><h3>Підсумок звʼязку</h3><p>Коли відновився, скільки тривав офлайн, смуга й лічильники тими самими словами, що й усюди.</p></div></li>
+            <li><span class="al-pin">2</span><div><h3>Конфлікт: два значення однієї гри</h3><p>Ту саму гру ввели на двох пристроях по-різному (217 з планшета судді, 211 з цього телефону). Великі картки з джерелом, автором і часом; нічого не застосовується автоматично.</p></div></li>
+            <li><span class="al-pin">3</span><div><h3>Причина обовʼязкова</h3><p>Без причини кнопка не працює. Обидва значення, вибір і причина записуються в журнал змін результату.</p><p><span class="al-tag al-tag--q"><span class="v-icon v-icon--alert-triangle" aria-hidden="true"></span>Відкрите питання 2</span> Хто може розвʼязувати конфлікти — будь-хто з правом введення чи лише головний секретар.</p></div></li>
+            <li><span class="al-pin">4</span><div><h3>Кнопка називає результат</h3><p>«Залишити 217» — не «Підтвердити». Нижче — картка відхиленого результату з «Що робити» (екран 9а).</p></div></li>
+            <li><span class="al-pin">5</span><div><h3>Надсилання й автоповтор</h3><p>Спінер «Надсилаємо…», а якщо сервер не відповів — час наступної спроби й «Повторити зараз». Повтори йдуть самі з наростаючою паузою.</p></div></li>
+            <li><span class="al-pin">6</span><div><h3>«Чому не буде дублікатів»</h3><p>Ідемпотентність людською мовою: кожен результат має номер, створений на телефоні (№ 4F2A). Двічі надісланий запис сервер прийме лише раз — тому «Повторити» завжди безпечно. Для розробки: номер = ключ ідемпотентності запису.</p></div></li>
+            <li><span class="al-pin">7</span><div><h3>Надіслати все зараз</h3><p>Для нетерплячих після відновлення звʼязку. Синхронізовані записи лишаються в списку для спокою: видно, що й коли пішло.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="al-step al-step--wide al-step--three" id="correct" aria-labelledby="correct-t">
+      <div class="v-container">
+        <div class="al-step__head">
+          <span class="al-step__no" aria-hidden="true">07</span>
+          <h2 class="al-step__title" id="correct-t">Виправлення результату <span class="al-step__file"><a href="screens/correct.html">screens/correct.html</a></span></h2>
+          <div class="v-stack v-stack--sm"><p class="al-step__lead">Опублікований результат не редагується «тихо». Старе й нове значення, обовʼязкова причина, що зміниться в таблиці, хто й коли — і журнал змін саме цього результату.</p><p><span class="al-tag al-tag--req">US-05</span> <span class="al-tag al-tag--req">REQ-012 AC-4</span> <span class="al-tag al-tag--req">R-009</span></p></div>
+        </div>
+        <div class="al-step__body">
+          <div class="al-phones">
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:45</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/correct.html?bare" data-src="screens/correct.html?bare" title="Екран 7а: виправлення результату" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 93.8%; --y: 9.5%">1</span><span class="al-pin" style="--x: 48.7%; --y: 28.2%">2</span><span class="al-pin" style="--x: 93.8%; --y: 39.1%">3</span><span class="al-pin" style="--x: 89.7%; --y: 93.6%">4</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>7а · Було → стане</b><span>Причина обовʼязкова</span><a href="screens/correct.html">Відкрити екран окремо</a></figcaption>
+          </figure>
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:45</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/correct.html?state=confirm&bare" data-src="screens/correct.html?state=confirm&bare" title="Екран 7б: підтвердження виправлення" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 93.8%; --y: 54.5%">5</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>7б · Підтвердження</b><span>Дія називає зміну</span><a href="screens/correct.html?state=confirm">Відкрити екран окремо</a></figcaption>
+          </figure>
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:45</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/correct.html?scroll=impact-title&bare" data-src="screens/correct.html?scroll=impact-title&bare" title="Екран 7в: що зміниться й журнал змін" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 96.4%; --y: 38.7%">6</span><span class="al-pin" style="--x: 96.4%; --y: 64.9%">7</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>7в · Наслідки й журнал</b><span>Що зміниться, хто й коли</span><a href="screens/correct.html?scroll=impact-title">Відкрити екран окремо</a></figcaption>
+          </figure>
+          </div>
+          <ol class="al-notes" role="list">
+            <li><span class="al-pin">1</span><div><h3>Чий результат</h3><p>Учасник, клуб, доріжка, гра 3 і стан «Опубліковано о 13:52». Сюди потрапляють з огляду доріжок або з рядка введення, якщо результат уже синхронізовано.</p></div></li>
+            <li><span class="al-pin">2</span><div><h3>Було → стане</h3><p>Старе значення перекреслене червоним, нове — у тому самому полі 64 px з власною клавіатурою.</p></div></li>
+            <li><span class="al-pin">3</span><div><h3>Причина</h3><p>Швидкі варіанти (помилка введення, протест, звірено з табло, рішення судді) + коментар. Без причини зберегти не можна (quality.md: хто, коли, чому, було, стало).</p></div></li>
+            <li><span class="al-pin">4</span><div><h3>Кнопка каже, що станеться</h3><p>«Замінити 238 на 228». Без звʼязку виправлення стає в чергу, як і нові результати.</p></div></li>
+            <li><span class="al-pin">5</span><div><h3>Підтвердження</h3><p>Діалог знизу називає зміну й наслідки: сайт протягом хвилини з позначкою «випр.», перерахунок суми, середнього й місць, запис у журналі.</p></div></li>
+            <li><span class="al-pin">6</span><div><h3>Що зміниться</h3><p>Сума, середній бал і місце в кваліфікації до і після — рахує бекенд, клієнт лише показує. На сайті — значення з позначкою «випр.» (компонент <code>.v-corrected</code>).</p></div></li>
+            <li><span class="al-pin">7</span><div><h3>Журнал змін результату</h3><p>Уся історія: введено, опубліковано, і нова зміна як чернетка до підтвердження. Безпечність паралельних правок: запит несе старе значення (238); якщо хтось змінив результат раніше, сервер відмовить і покаже конфлікт (екран 6).</p><p><span class="al-tag al-tag--q"><span class="v-icon v-icon--alert-triangle" aria-hidden="true"></span>Відкрите питання 2</span> Хто виправляє: головний секретар і/або судді — екран той самий, право вмикає роль.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="al-step" id="locked" aria-labelledby="locked-t">
+      <div class="v-container">
+        <div class="al-step__head">
+          <span class="al-step__no" aria-hidden="true">08</span>
+          <h2 class="al-step__title" id="locked-t">Закритий турнір <span class="al-step__file"><a href="screens/locked.html">screens/locked.html</a></span></h2>
+          <div class="v-stack v-stack--sm"><p class="al-step__lead">Після закриття результати лише для перегляду. Відкрити повторно може суддя — з причиною, яку видно в журналі. Рейтинг на сайті не змінюється, доки етап не закриють знову.</p><p><span class="al-tag al-tag--req">US-02</span> <span class="al-tag al-tag--req">Життєвий цикл 5–6</span></p></div>
+        </div>
+        <div class="al-step__body">
+          <div class="al-phones">
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:50</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/locked.html?bare" data-src="screens/locked.html?bare" title="Екран 8а: закритий турнір, роль головного секретаря" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 93.8%; --y: 15.6%">1</span><span class="al-pin" style="--x: 62.1%; --y: 24.8%">2</span><span class="al-pin" style="--x: 93.8%; --y: 72.3%">3</span><span class="al-pin" style="--x: 89.7%; --y: 93.6%">4</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>8а · Головний секретар</b><span>Лише перегляд, відкриття недоступне</span><a href="screens/locked.html">Відкрити екран окремо</a></figcaption>
+          </figure>
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:52</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/locked.html?state=reopen&bare" data-src="screens/locked.html?state=reopen&bare" title="Екран 8б: суддя відкриває турнір повторно" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 96.4%; --y: 45.0%">5</span><span class="al-pin" style="--x: 96.4%; --y: 67.3%">6</span><span class="al-pin" style="--x: 89.7%; --y: 87.2%">7</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>8б · Суддя</b><span>Повторне відкриття з причиною</span><a href="screens/locked.html?state=reopen">Відкрити екран окремо</a></figcaption>
+          </figure>
+          </div>
+          <ol class="al-notes" role="list">
+            <li><span class="al-pin">1</span><div><h3>Банер закриття</h3><p>Хто й коли закрив, коли перераховано рейтинг. Значок «Закрито» з замком і в шапці.</p></div></li>
+            <li><span class="al-pin">2</span><div><h3>Поля лише для читання</h3><p>Сіре поле без рамки, замок і слово «Закрито». Клавіатури немає взагалі — нічого випадково не натиснути.</p></div></li>
+            <li><span class="al-pin">3</span><div><h3>Як виправити</h3><p>Пояснення процесу одним абзацом: суддя відкриває, виправлення в журнал, повторне закриття, перерахунок рейтингу, попередній знімок в архіві.</p></div></li>
+            <li><span class="al-pin">4</span><div><h3>Право видно до натискання</h3><p>Для головного секретаря кнопка недоступна, а над нею — хто може це зробити. Ролі за таблицею з domain.md; змінюються налаштуванням ролей.</p></div></li>
+            <li><span class="al-pin">5</span><div><h3>Наслідки до дії</h3><p>Що станеться: результати можна виправляти, рейтинг на сайті лишається до повторного закриття, імʼя й причина — в журнал.</p></div></li>
+            <li><span class="al-pin">6</span><div><h3>Причина обовʼязкова</h3><p>Багаторядкове поле; підпис показує, від чийого імені дія.</p></div></li>
+            <li><span class="al-pin">7</span><div><h3>Небезпечна дія — червона</h3><p>«Відкрити повторно» червоною кнопкою; «Скасувати» поруч, такого самого розміру.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="al-step" id="errors" aria-labelledby="errors-t">
+      <div class="v-container">
+        <div class="al-step__head">
+          <span class="al-step__no" aria-hidden="true">09</span>
+          <h2 class="al-step__title" id="errors-t">Помилки простою мовою <span class="al-step__file"><a href="screens/error.html">screens/error.html</a></span></h2>
+          <div class="v-stack v-stack--sm"><p class="al-step__lead">Кожна помилка спершу каже, що результати в безпеці, потім — що сталося і що робити далі. Без кодів у заголовках і без звинувачень.</p><p><span class="al-tag al-tag--req">quality.md</span> <span class="al-tag al-tag--req">US-01</span></p></div>
+        </div>
+        <div class="al-step__body">
+          <div class="al-phones">
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:42</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/error.html?bare" data-src="screens/error.html?bare" title="Екран 9а: сервер не прийняв результат" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 89.7%; --y: 16.6%">1</span><span class="al-pin" style="--x: 93.8%; --y: 34.4%">2</span><span class="al-pin" style="--x: 93.8%; --y: 58.1%">3</span><span class="al-pin" style="--x: 50.0%; --y: 91.5%">4</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>9а · Сервер не прийняв</b><span>Причина, хто, три кроки</span><a href="screens/error.html">Відкрити екран окремо</a></figcaption>
+          </figure>
+          <figure class="al-phone">
+            <div class="al-phone__bezel">
+              <div class="al-phone__glass">
+                <div class="al-phone__status" aria-hidden="true"><span>14:41</span><span class="al-phone__island"></span><span class="al-phone__sys"><span class="v-icon al-icon--wifi"></span><span class="v-icon al-icon--battery"></span></span></div>
+                <div class="al-phone__screen">
+                  <iframe src="screens/error.html?state=session&bare" data-src="screens/error.html?state=session&bare" title="Екран 9б: вхід застарів, поки телефон був офлайн" width="390" height="844"></iframe>
+                  <span class="al-pin" style="--x: 93.8%; --y: 37.0%">5</span><span class="al-pin" style="--x: 93.8%; --y: 61.6%">6</span><span class="al-pin" style="--x: 89.7%; --y: 93.6%">7</span>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>9б · Потрібен вхід</b><span>Черга чекає, вхід — і все піде</span><a href="screens/error.html?state=session">Відкрити екран окремо</a></figcaption>
+          </figure>
+          </div>
+          <ol class="al-notes" role="list">
+            <li><span class="al-pin">1</span><div><h3>Заголовок і заспокоєння</h3><p>«Сервер не прийняв результат» і одразу: не опубліковано, але збережено на телефоні.</p></div></li>
+            <li><span class="al-pin">2</span><div><h3>Що саме й чому</h3><p>Учасник, доріжка, гра, значення; причина (учасника знято з турніру о 14:28), хто це зробив і коли введено.</p></div></li>
+            <li><span class="al-pin">3</span><div><h3>Що робити — кроками</h3><p>Три нумеровані кроки для обох варіантів. Код для підтримки — дрібно внизу, не в заголовку.</p></div></li>
+            <li><span class="al-pin">4</span><div><h3>Дві дії</h3><p>«Ще раз» і «Видалити…» (червона рамка; видалення підтверджується й записується в журнал).</p></div></li>
+            <li><span class="al-pin">5</span><div><h3>Вхід застарів офлайн</h3><p>Першим — «7 результатів у безпеці на телефоні» з розбивкою по парах доріжок, пунктирна рамка черги.</p></div></li>
+            <li><span class="al-pin">6</span><div><h3>Користувач уже відомий</h3><p>Імʼя й роль заповнено, лишається пароль або код з SMS. Попередження: не очищати дані браузера, доки черга не порожня.</p></div></li>
+            <li><span class="al-pin">7</span><div><h3>Одна дія</h3><p>«Увійти й надіслати 7» — після входу черга відправляється сама й відкривається екран синхронізації.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  <section class="v-section" aria-labelledby="q-t">
+    <div class="v-container v-stack v-stack--md">
+      <h2 class="v-tick" id="q-t">Відкриті питання</h2>
+      <ul class="al-qlist" role="list">
+        <li><h3>Хто вводить і хто виправляє результати</h3><p>Відкрите питання 2. Екрани не залежать від ролі: ті самі для головного секретаря й судді. Роль вмикає «Виправити», розвʼязання конфліктів і «Відкрити повторно». За замовчуванням (open-questions.md) — і секретар, і суддя вводять і виправляють; повторно відкриває суддя.</p></li>
+        <li><h3>Формати фіналу</h3><p>Відкрите питання 4а, OWN-02. Вибір гри показує фінал окремою частиною, але введення матчів (кругова, степледер, кубок, переграш фреймів) тут не спроєктоване — потрібні правила.</p></li>
+        <li><h3>Поріг незвичного результату й вікно «Скасувати»</h3><p>60 кеглів від середнього й 5 секунд — ілюстративні значення. Узгодити з головним секретарем і тримати в налаштуваннях.</p></li>
+        <li><h3>Скільки діє вхід на телефоні</h3><p>7 днів у макеті. Баланс безпеки й надійності в день турніру — вирішує виконавчий директор. Черга від тривалості входу не залежить.</p></li>
+        <li><h3>Тема біля доріжок</h3><p>Фундамент: світла тема за замовчуванням, темна — за системою. Пропозиція: режим біля доріжок памʼятає вибір користувача й підказує темну тему в залі. Обидві теми готові.</p></li>
+        <li><h3>Двоє учасників на доріжці</h3><p>16 доріжок × 2 = 32 чоловіки в грі 4 — припущення макета. Правила жеребкування (питання 15–16) можуть дати 3–4 учасники на пару; список гортається, клавіатура лишається внизу.</p></li>
+        <li><h3>Офлайн і правило «без PWA»</h3><p>Відкрите питання 3. Офлайн-черга потребує service worker і IndexedDB. Встановлення на головний екран дало б клавіатурі ще ~100 px висоти — варто дозволити для персоналу.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="v-section v-section--tight" aria-labelledby="sp-t">
+    <div class="v-container v-stack v-stack--md">
+      <h2 class="v-tick" id="sp-t">Пропозиції до спільної бібліотеки</h2>
+      <p class="al-step__lead">Зараз це класи <code>.al-</code> у <code>lane.css</code>. Варто перенести у <code>vfsb.css</code> з префіксом <code>.v-</code>, бо їх потребуватиме й мобільний застосунок.</p>
+      <ul class="al-qlist al-qlist--prop" role="list">
+        <li><h3>Іконки</h3><p>backspace, undo, eye, empty (пунктирне коло), device, cloud-check, swap, unlock, key, lanes, send, trash, wifi, wifi-off, message, phone, battery — та сама конструкція, що й <code>.v-icon--*</code>.</p></li>
+        <li><h3>Клавіатура</h3><p><code>.al-keypad</code> / <code>.al-key</code>: 4 колонки, 56 px, «Далі» на дві клавіші. Для <code>components.md</code>: при власній клавіатурі поле має <code>inputmode="none"</code>, не <code>numeric</code>.</p></li>
+        <li><h3>Стан «Перевірте»</h3><p>Бурштиновий стан поля результату (3 px + тло) і тло для стану «Помилка», щоб його не плутали з фокусом у темній темі.</p></li>
+        <li><h3>Рядок введення</h3><p><code>.al-row</code>: доріжка · імʼя й клуб · поле 136 × 64 / попередні ігри · стан / примітка.</p></li>
+        <li><h3>Постійний банер мережі</h3><p><code>.al-net</code> (офлайн, черга, закрито) під шапкою — варіант <code>.v-alert--banner</code> з метаданими.</p></li>
+        <li><h3>Нижній діалог</h3><p><code>.al-sheet</code> + <code>.al-scrim</code>: підтвердження з іконкою, наслідками й діями 56 px.</p></li>
+        <li><h3>Вибір значення</h3><p><code>.al-option</code>: картка-перемикач з великим числом, джерелом і автором (конфлікти).</p></li>
+        <li><h3>Журнал змін</h3><p><code>.al-audit</code>: вертикальна стрічка подій зі станом-крапкою; чернетка майбутнього запису.</p></li>
+        <li><h3>Мітка гри</h3><p><code>.al-gametag</code>: скісна жовта мітка «ГРА 4» для шапок адмінки.</p></li>
+        <li><h3>Смуга прогресу</h3><p><code>.al-bar</code>: сегменти станів, «на пристрої» смугастий.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="v-section v-section--tight" aria-labelledby="fl-t">
+    <div class="v-container v-stack v-stack--md">
+      <h2 class="v-tick" id="fl-t">Файли</h2>
+      <ul class="al-files" role="list">
+        <li><a class="v-link" href="screens/login.html">screens/login.html</a> — 1 · вхід (+ ?state=code)</li>
+        <li><a class="v-link" href="screens/pick.html">screens/pick.html</a> — 2 · вибір гри</li>
+        <li><a class="v-link" href="screens/lanes.html">screens/lanes.html</a> — 3 · огляд доріжок</li>
+        <li><a class="v-link" href="screens/entry.html">screens/entry.html</a> — 4 · введення (+ ?state=error | confirm | saved)</li>
+        <li><a class="v-link" href="screens/entry-offline.html">screens/entry-offline.html</a> — 5 · без звʼязку</li>
+        <li><a class="v-link" href="screens/sync.html">screens/sync.html</a> — 6 · черга синхронізації (+ ?scroll=queue)</li>
+        <li><a class="v-link" href="screens/correct.html">screens/correct.html</a> — 7 · виправлення (+ ?state=confirm)</li>
+        <li><a class="v-link" href="screens/locked.html">screens/locked.html</a> — 8 · закритий турнір (+ ?state=reopen)</li>
+        <li><a class="v-link" href="screens/error.html">screens/error.html</a> — 9 · помилки (+ ?state=session)</li>
+        <li><a class="v-link" href="lane.css">lane.css</a> — стилі режиму, префікс .al-</li>
+        <li><a class="v-link" href="lane.js">lane.js</a> — стани ?state=, робоча клавіатура (лише макет)</li>
+      </ul>
+      <p class="v-small v-muted">Люди й клуби вигадані. Тимчасова тема, чекає на затвердження керівництвом федерації.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* Review helper: keep the phone screens on the same theme as this page. */
+(function () {
+  var frames = Array.prototype.slice.call(document.querySelectorAll('iframe[data-src]'));
+  var root = document.documentElement;
+  var last = null;
+  function apply() {
+    var t = root.getAttribute('data-theme') || '';
+    if (t === last) return;
+    last = t;
+    frames.forEach(function (f) {
+      var base = f.getAttribute('data-src');
+      var url = t ? base + (base.indexOf('?') < 0 ? '?' : '&') + 'theme=' + t : base;
+      if (f.getAttribute('src') !== url) f.setAttribute('src', url);
+    });
+  }
+  apply();
+  new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
+</body>
+</html>

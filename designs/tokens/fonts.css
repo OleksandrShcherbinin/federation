@@ -1,0 +1,62 @@
+/* ==========================================================================
+   VFSB web fonts. TEMPORARY THEME, pending federation approval.
+
+   e-Ukraine and e-Ukraine Head, Ukraine's state typefaces.
+   Licence: Creative Commons Attribution 4.0 International (CC BY 4.0).
+   Attribution must appear on the site (footer) and in app "About" screens,
+   see designs/tokens/typography.md.
+
+   Files are subsetted WOFF2, about 26-31 KB each, about 140 KB for all five.
+   A browser downloads a face only when text on the page uses it, so a page
+   that uses Regular + Bold + Head Bold costs about 85 KB.
+
+   Paths are relative to this file (designs/tokens/ -> designs/assets/fonts/).
+   In the production frontend, copy the files and keep these rules as is.
+   Preload at most two faces on the tournament page:
+     <link rel="preload" href=".../e-Ukraine-Regular.woff2"
+           as="font" type="font/woff2" crossorigin>
+     <link rel="preload" href=".../e-Ukraine-Bold.woff2"
+           as="font" type="font/woff2" crossorigin>
+   ========================================================================== */
+
+/* ---- e-Ukraine: text and UI ---------------------------------------------- */
+@font-face {
+  font-family: "e-Ukraine";
+  src: url("../assets/fonts/e-Ukraine-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "e-Ukraine";
+  src: url("../assets/fonts/e-Ukraine-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "e-Ukraine";
+  src: url("../assets/fonts/e-Ukraine-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- e-Ukraine Head: display headings, big numbers, logo ring ---------- */
+@font-face {
+  font-family: "e-Ukraine Head";
+  src: url("../assets/fonts/e-UkraineHead-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "e-Ukraine Head";
+  src: url("../assets/fonts/e-UkraineHead-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

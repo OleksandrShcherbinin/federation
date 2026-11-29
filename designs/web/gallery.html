@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0B3D91" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101D36" media="(prefers-color-scheme: dark)">
+  <title>Фото · ВФСБ</title>
+  <meta name="description" content="Фотоальбоми з етапів Чемпіонату України з боулінгу, Кубка України й зборів збірної.">
+  <!-- SSR: albums list and album pages are server-rendered (/foto/27chu-2-etap-odesa); og:image = album cover 1200x630.
+       Each photo has its own URL (#foto-5 here, /foto/27chu-2-etap-odesa/5 in production) so a shared link opens the lightbox on that photo. -->
+  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens/fonts.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../assets/vfsb.css">
+  <link rel="stylesheet" href="web.css">
+  <link rel="stylesheet" href="content.css">
+  <script src="../assets/mockup.js"></script>
+</head>
+<body>
+  <a class="v-skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- shell:header -->
+  <header class="v-header w-header">
+    <div class="v-container v-header__inner w-header__inner">
+      <a class="w-logo-link" href="index.html">
+        <img class="w-logo" src="../brand/vfsb-lockup-compact-inverse.svg" width="345" height="120" alt="ВФСБ, Всеукраїнська федерація спортивного боулінгу: на головну">
+      </a>
+
+      <!-- Desktop navigation (from 1280 px) -->
+      <nav class="v-nav w-nav" aria-label="Основні розділи">
+        <a class="v-nav__link" href="calendar.html">Календар</a>
+        <a class="v-nav__link" href="tournament.html">Результати</a>
+        <a class="v-nav__link" href="rating.html">Рейтинг</a>
+        <a class="v-nav__link" href="clubs.html">Клуби</a>
+        <a class="v-nav__link" href="news.html">Новини</a>
+        <a class="v-nav__link" href="gallery.html" aria-current="page">Фото</a>
+        <a class="v-nav__link" href="federation.html">Федерація</a>
+      </nav>
+
+      <div class="v-header__actions w-header__actions">
+        <!-- Live pill: shown only while a tournament is live; stays visible on phones -->
+        <a class="w-live" href="tournament.html">
+          <span class="w-live__badge"><span class="v-live-dot" aria-hidden="true"></span>Наживо<span class="w-live__sep" aria-hidden="true">·</span>3 етап</span><span class="v-sr-only">: результати 27-го Чемпіонату України</span>
+        </a>
+        <div class="v-lang w-header__lang" role="group" aria-label="Мова сайту">
+          <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+          <a href="#" lang="en" hreflang="en">ENG</a>
+        </div>
+        <a class="v-btn v-btn--accent v-btn--sm w-header__cta" href="registration.html">Заявка на турнір</a>
+
+        <!-- Burger + full-screen menu (below 1280 px). <details> works without JS. -->
+        <details class="v-menu w-menu">
+          <summary class="v-burger" aria-label="Меню">
+            <span class="v-icon v-icon--menu" aria-hidden="true"></span>
+            <span class="v-icon v-icon--x" aria-hidden="true"></span>
+          </summary>
+          <div class="v-menu__panel w-menu__panel">
+            <a class="w-menu__live" href="tournament.html">
+              <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+              <strong>27ЧУ · 3 етап · Київ</strong>
+              <span class="v-small">Кваліфікація · гра 4 з 6</span>
+              <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span>
+            </a>
+            <nav aria-label="Основні розділи (меню)">
+            <a class="v-menu__link" href="calendar.html">Календар <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="tournament.html">Результати <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="rating.html">Рейтинг <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="clubs.html">Клуби <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="news.html">Новини <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="gallery.html" aria-current="page">Фото <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="federation.html">Федерація <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            </nav>
+            <div class="w-menu__foot">
+              <a class="v-btn v-btn--accent v-btn--lg v-btn--block" href="registration.html">Заявка на турнір</a>
+              <div class="v-lang" role="group" aria-label="Мова сайту">
+                <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+                <a href="#" lang="en" hreflang="en">ENG</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /shell:header -->
+
+  <main id="main" tabindex="-1">
+    <!-- ===================== PAGE HEAD ===================== -->
+    <section class="v-pagehead w-pagehead">
+      <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="v-container">
+        <nav class="w-crumbs" aria-label="Ви тут">
+          <ol>
+            <li><a href="index.html">Головна</a></li>
+            <li><span aria-current="page">Фото</span></li>
+          </ol>
+        </nav>
+        <h1>Фотогалереї</h1>
+        <p class="w-pagehead__lead">Альбоми з етапів чемпіонату, кубків і зборів збірної. Нові фото — до кінця кожного ігрового дня.</p>
+      </div>
+    </section>
+
+    <!-- ===================== ALBUMS ===================== -->
+    <section class="v-section v-section--tight" aria-labelledby="albums-title">
+      <div class="v-container">
+        <div class="v-section-head">
+          <h2 id="albums-title" class="v-tick wc-h2">Альбоми</h2>
+          <p class="wc-count" style="margin:0"><span><strong>46</strong> альбомів · <strong>3 768</strong> фото</span></p>
+        </div>
+
+        <nav aria-label="Фільтр альбомів">
+          <div class="wc-chips">
+            <a class="v-chip is-selected" href="gallery.html" aria-current="page"><span class="v-icon v-icon--check" aria-hidden="true"></span>Усі</a>
+            <a class="v-chip" href="gallery.html?season=2026-27">Сезон 2026–27 <span class="v-chip__count">4</span></a>
+            <a class="v-chip" href="gallery.html?season=2025-26">Сезон 2025–26 <span class="v-chip__count">12</span></a>
+            <a class="v-chip" href="gallery.html?type=zbirna">Збірна <span class="v-chip__count">9</span></a>
+            <a class="v-chip" href="gallery.html?type=yunory">Юніори <span class="v-chip__count">6</span></a>
+            <a class="v-chip" href="gallery.html?season=arkhiv">Архів <span class="v-chip__count">15</span></a>
+          </div>
+        </nav>
+
+        <ul class="wc-albums v-mt-6" role="list">
+          <li class="wc-album">
+            <div class="wc-album__stack">
+              <div class="wc-album__cover" style="--wc-pos: 50% 22%">
+                <img src="../assets/photos/athlete-03.webp" alt="" width="1000" height="1497" loading="lazy">
+                <span class="wc-album__flag v-badge v-badge--accent">Нові фото</span>
+                <span class="wc-album__count"><span class="v-icon v-icon--image" aria-hidden="true"></span>36 фото</span>
+              </div>
+            </div>
+            <h3 class="wc-album__title"><a href="#album">27ЧУ · 3 етап, Київ</a></h3>
+            <p class="wc-meta"><time datetime="2026-11-28">28–30.11.2026</time><span>Оновлено сьогодні о 13:50</span></p>
+          </li>
+          <li class="wc-album is-current">
+            <div class="wc-album__stack">
+              <div class="wc-album__cover" style="--wc-pos: 50% 20%">
+                <img src="../assets/photos/athlete-02.webp" alt="" width="1000" height="1497" loading="lazy">
+                <span class="wc-album__count"><span class="v-icon v-icon--image" aria-hidden="true"></span>64 фото</span>
+              </div>
+            </div>
+            <h3 class="wc-album__title"><a href="#album" aria-current="true">27ЧУ · 2 етап, Одеса</a></h3>
+            <p class="wc-meta"><time datetime="2026-10-25">25–26.10.2026</time><span>Відкрито нижче</span></p>
+          </li>
+          <li class="wc-album">
+            <div class="wc-album__stack">
+              <div class="wc-album__cover" style="--wc-pos: 50% 30%">
+                <img src="../assets/photos/athlete-11.webp" alt="" width="1000" height="1497" loading="lazy">
+                <span class="wc-album__count"><span class="v-icon v-icon--image" aria-hidden="true"></span>88 фото</span>
+              </div>
+            </div>
+            <h3 class="wc-album__title"><a href="#album">27ЧУ · 1 етап, Львів</a></h3>
+            <p class="wc-meta"><time datetime="2026-09-20">20–21.09.2026</time></p>
+          </li>
+          <li class="wc-album">
+            <div class="wc-album__stack">
+              <div class="wc-album__cover" style="--wc-pos: 50% 26%">
+                <img src="../assets/photos/athlete-08.webp" alt="" width="1000" height="1497" loading="lazy">
+                <span class="wc-album__count"><span class="v-icon v-icon--image" aria-hidden="true"></span>40 фото</span>
+              </div>
+            </div>
+            <h3 class="wc-album__title"><a href="#album">Тренувальний збір збірної, Львів</a></h3>
+            <p class="wc-meta"><time datetime="2026-10-17">17–19.10.2026</time></p>
+          </li>
+          <li class="wc-album">
+            <div class="wc-album__stack">
+              <div class="wc-album__cover" style="--wc-pos: 50% 30%">
+                <img src="../assets/photos/athlete-04.webp" alt="" width="1000" height="1500" loading="lazy">
+                <span class="wc-album__count"><span class="v-icon v-icon--image" aria-hidden="true"></span>96 фото</span>
+              </div>
+            </div>
+            <h3 class="wc-album__title"><a href="#album">26ЧУ · 7 етап, Київ</a></h3>
+            <p class="wc-meta"><time datetime="2026-05-23">23–24.05.2026</time></p>
+          </li>
+          <li class="wc-album">
+            <div class="wc-album__stack">
+              <div class="wc-album__cover" style="--wc-pos: 50% 26%">
+                <img src="../assets/photos/athlete-06.webp" alt="" width="1000" height="1497" loading="lazy">
+                <span class="wc-album__count"><span class="v-icon v-icon--image" aria-hidden="true"></span>74 фото</span>
+              </div>
+            </div>
+            <h3 class="wc-album__title"><a href="#album">26ЧУ · 6 етап, Харків</a></h3>
+            <p class="wc-meta"><time datetime="2026-04-19">19–20.04.2026</time></p>
+          </li>
+          <li class="wc-album">
+            <div class="wc-album__stack">
+              <div class="wc-album__cover" style="--wc-pos: 50% 34%">
+                <img src="../assets/photos/athlete-09.webp" alt="" width="1000" height="1497" loading="lazy">
+                <span class="wc-album__count"><span class="v-icon v-icon--image" aria-hidden="true"></span>120 фото</span>
+              </div>
+            </div>
+            <h3 class="wc-album__title"><a href="#album">Кубок України 2026, Київ</a></h3>
+            <p class="wc-meta"><time datetime="2026-03-14">14–16.03.2026</time></p>
+          </li>
+          <li class="wc-album">
+            <div class="wc-album__stack">
+              <div class="wc-album__cover" style="--wc-pos: 50% 22%">
+                <img src="../assets/photos/athlete-12.webp" alt="" width="1000" height="1497" loading="lazy">
+                <span class="wc-album__count"><span class="v-icon v-icon--image" aria-hidden="true"></span>45 фото</span>
+              </div>
+            </div>
+            <h3 class="wc-album__title"><a href="#album">Нагородження сезону 2025–26</a></h3>
+            <p class="wc-meta"><time datetime="2026-05-30">30.05.2026</time></p>
+          </li>
+        </ul>
+
+        <div class="wc-more">
+          <p class="wc-more__status">Показано 8 з 46 альбомів</p>
+          <a class="v-btn v-btn--secondary" href="gallery.html?page=2">Показати ще альбоми</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== OPEN ALBUM ===================== -->
+    <section id="album" class="v-section v-section--surface" aria-labelledby="album-title">
+      <div class="v-container">
+        <div class="wc-albumhead">
+          <div class="v-stack v-stack--sm">
+            <a class="wc-back" href="#albums-title"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span>Усі альбоми</a>
+            <p class="v-overline">Альбом · 64 фото</p>
+            <h2 id="album-title" class="wc-h2">27ЧУ · 2 етап, Одеса</h2>
+            <p class="wc-meta">
+              <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2026-10-25">25–26.10.2026</time></span>
+              <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Боулінг-центр «Маяк Боулінг», Одеса</span>
+              <span><span class="v-icon wc-icon--camera" aria-hidden="true"></span>Прес-служба ВФСБ</span>
+            </p>
+          </div>
+          <div class="v-cluster">
+            <a class="v-btn v-btn--secondary v-btn--sm" href="article.html"><span class="v-icon v-icon--news" aria-hidden="true"></span>Підсумки етапу</a>
+            <a class="v-btn v-btn--secondary v-btn--sm" href="tournament.html"><span class="v-icon v-icon--trophy" aria-hidden="true"></span>Протокол</a>
+          </div>
+        </div>
+
+        <!-- Justified grid: tiles keep their crop ratio, every row has equal height. Click opens the lightbox. -->
+        <ul class="wc-jgrid" role="list" aria-label="Фото альбому, 12 з 64">
+              <li style="--r: 1.5"><button class="wc-thumb" type="button" data-lb data-caption="Кваліфікація чоловіків, гра 3" data-full="../assets/photos/athlete-02.webp" style="--wc-pos: 50% 22%"><img src="../assets/photos/athlete-02.webp" alt="Спортсмен у синьо-жовтій формі на фінішу кидка, права нога високо позаду" width="1000" height="1497" loading="lazy"></button></li>
+              <li style="--r: 0.75"><button class="wc-thumb" type="button" data-lb data-caption="Кваліфікація жінок, доріжка 11" data-full="../assets/photos/athlete-03.webp" style="--wc-pos: 50% 40%"><img src="../assets/photos/athlete-03.webp" alt="Спортсменка в синьо-жовтій формі збірної стежить за мʼячем після кидка" width="1000" height="1497" loading="lazy"></button></li>
+              <li style="--r: 0.75"><button class="wc-thumb" type="button" data-lb data-caption="Кваліфікація жінок, гра 5" data-full="../assets/photos/athlete-05.webp" style="--wc-pos: 50% 45%"><img src="../assets/photos/athlete-05.webp" alt="Спортсменка в синій формі випускає мʼяч низько над доріжкою" width="1000" height="1497" loading="lazy"></button></li>
+              <li style="--r: 1.333"><button class="wc-thumb" type="button" data-lb data-caption="Фінал чоловіків, 3 тур" data-full="../assets/photos/athlete-08.webp" style="--wc-pos: 50% 30%"><img src="../assets/photos/athlete-08.webp" alt="Спортсмен у темно-синій формі збірної з мʼячем у замаху" width="1000" height="1497" loading="lazy"></button></li>
+              <li style="--r: 1"><button class="wc-thumb" type="button" data-lb data-caption="Кваліфікація чоловіків, доріжки 9–16" data-full="../assets/photos/athlete-04.webp" style="--wc-pos: 50% 32%"><img src="../assets/photos/athlete-04.webp" alt="Спортсмен у формі збірної нахилився вперед після кидка, позаду глядачі" width="1000" height="1497" loading="lazy"></button></li>
+              <li style="--r: 0.75"><button class="wc-thumb" type="button" data-lb data-caption="Розминка перед фіналом жінок" data-full="../assets/photos/athlete-10.webp" style="--wc-pos: 50% 40%"><img src="../assets/photos/athlete-10.webp" alt="Спортсменка в синьо-жовтій формі на фінішу кидка, позаду вітрина з кубками" width="1000" height="1497" loading="lazy"></button></li>
+              <li style="--r: 1.5"><button class="wc-thumb" type="button" data-lb data-caption="Фінал за круговою системою, 5 тур" data-full="../assets/photos/athlete-09.webp" style="--wc-pos: 50% 42%"><img src="../assets/photos/athlete-09.webp" alt="Спортсмен у темній формі в низькій позиції випускає мʼяч" width="1000" height="1497" loading="lazy"></button></li>
+              <li style="--r: 1.333"><button class="wc-thumb" type="button" data-lb data-caption="Кваліфікація жінок, гра 6" data-full="../assets/photos/athlete-01.webp" style="--wc-pos: 50% 28%"><img src="../assets/photos/athlete-01.webp" alt="Спортсменка в жовтій формі тримає баланс після кидка на тлі глядачів" width="1000" height="1497" loading="lazy"></button></li>
+              <li style="--r: 0.75"><button class="wc-thumb" type="button" data-lb data-caption="Фінал жінок, 7 тур" data-full="../assets/photos/athlete-11.webp" style="--wc-pos: 50% 36%"><img src="../assets/photos/athlete-11.webp" alt="Спортсменка в темно-синій формі з розведеними руками після кидка" width="1000" height="1497" loading="lazy"></button></li>
+              <li style="--r: 1"><button class="wc-thumb" type="button" data-lb data-caption="Кваліфікація чоловіків, гра 2" data-full="../assets/photos/athlete-06.webp" style="--wc-pos: 50% 30%"><img src="../assets/photos/athlete-06.webp" alt="Спортсмен у синій формі піднявся навшпиньки й стежить за мʼячем" width="1000" height="1497" loading="lazy"></button></li>
+              <li style="--r: 1.5"><button class="wc-thumb" type="button" data-lb data-caption="Командний залік, четвірки" data-full="../assets/photos/athlete-07.webp" style="--wc-pos: 50% 30%"><img src="../assets/photos/athlete-07.webp" alt="Спортсмен у жовтій формі з мʼячем у замаху, біля столиків глядачі" width="1000" height="1497" loading="lazy"></button></li>
+              <li style="--r: 0.75"><button class="wc-thumb" type="button" data-lb data-caption="Кваліфікація чоловіків, гра 1" data-full="../assets/photos/athlete-12.webp" style="--wc-pos: 50% 40%"><img src="../assets/photos/athlete-12.webp" alt="Спортсмен у червоній клубній формі на фінішу, мʼяч уже на доріжці" width="1000" height="1497" loading="lazy"></button></li>
+        </ul>
+
+        <div class="wc-more">
+          <p class="wc-more__status">Показано 12 з 64 фото</p>
+          <button class="v-btn v-btn--secondary" type="button">Показати ще 24 фото</button>
+        </div>
+
+        <p class="wc-consent">
+          <span class="v-icon v-icon--shield" aria-hidden="true"></span>
+          <span>Фото публікуємо за згодою спортсменів, юніорів — лише зі згодою батьків. У підписах немає дат народження й контактів. Хочете прибрати фото з собою? Напишіть на <a class="v-link" href="mailto:press@bowling.com.ua">press@bowling.com.ua</a> — приберемо протягом доби.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== STATES (spec) ===================== -->
+    <section class="v-section wc-spec" aria-labelledby="states-title">
+      <div class="v-container">
+        <div class="wc-spec__head">
+          <p class="v-overline">Макет · стани</p>
+          <h2 id="states-title" class="v-h3">Перегляд фото й порожній альбом</h2>
+          <p>Лайтбокс — нативний <code>&lt;dialog&gt;</code>: Esc закриває, ← і → гортають, Tab не виходить за межі вікна, після закриття фокус повертається на мініатюру. На телефоні — свайп. Натисніть будь-яке фото вище або відкрийте <a class="v-link" href="#foto-5">посилання на фото 5</a>.</p>
+        </div>
+        <div class="wc-spec__grid wc-spec__grid--wide">
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Лайтбокс відкрито (статичний знімок)</p>
+            <div class="wc-lightbox wc-lightbox--preview" aria-hidden="true">
+              <div class="wc-lightbox__bar">
+                <p class="wc-lightbox__album"><strong>27ЧУ · 2 етап, Одеса</strong><span class="wc-lightbox__count">5 з 64</span></p>
+                <div class="wc-lightbox__tools">
+                  <span class="wc-lightbox__btn"><span class="v-icon v-icon--download"></span></span>
+                  <span class="wc-lightbox__btn"><span class="v-icon v-icon--x"></span></span>
+                </div>
+              </div>
+              <div class="wc-lightbox__stage">
+                <img src="../assets/photos/athlete-04.webp" alt="" width="1000" height="1500" loading="lazy">
+              </div>
+              <div class="wc-lightbox__foot">
+                <span class="wc-lightbox__nav wc-lightbox__nav--prev"><span class="v-icon v-icon--chevron-left"></span></span>
+                <p class="wc-lightbox__caption">Кваліфікація чоловіків, доріжки 9–16<span>Фото: прес-служба ВФСБ</span></p>
+                <span class="wc-lightbox__nav wc-lightbox__nav--next"><span class="v-icon v-icon--chevron-right"></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Альбом етапу, що триває: фото ще немає</p>
+            <div class="v-empty">
+              <span class="wc-success__icon" style="background: var(--v-color-primary-subtle); color: var(--v-color-primary-text)"><span class="v-icon wc-icon--camera" aria-hidden="true"></span></span>
+              <p class="v-empty__title">Фото з 3 етапу зʼявляться ввечері</p>
+              <p class="v-empty__text">Фотограф працює біля доріжок. Перші фото опублікуємо після 4 гри кваліфікації, близько 18:00.</p>
+              <div class="v-empty__actions">
+                <a class="v-btn v-btn--secondary" href="tournament.html"><span class="v-live-dot" aria-hidden="true" style="color: var(--v-color-live)"></span>Результати наживо</a>
+              </div>
+            </div>
+            <p class="wc-spec__note">Обкладинка альбому без фото не публікується: у сітці альбомів його немає, доки не додано хоча б 6 фото.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- shell:footer -->
+  <footer class="v-footer v-lanes w-footer">
+    <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="v-container">
+      <div class="w-footer__grid">
+        <div class="w-footer__brand">
+          <a class="w-footer__badge" href="index.html"><img src="../brand/vfsb-badge-inverse.svg" width="88" height="88" alt="ВФСБ: на головну"></a>
+          <p class="w-footer__name">Всеукраїнська федерація спортивного боулінгу</p>
+          <p class="w-footer__about v-footer__muted v-small">Чемпіонати України, офіційний рейтинг спортсменів і клуби з усієї країни. Працюємо з 2005 року.</p>
+        </div>
+        <nav aria-labelledby="ft-competitions">
+          <p class="v-footer__title" id="ft-competitions">Змагання</p>
+          <ul class="v-footer__links">
+            <li><a href="calendar.html">Календар</a></li>
+            <li><a href="tournament.html">Результати</a></li>
+            <li><a href="rating.html">Рейтинг</a></li>
+            <li><a href="clubs.html">Клуби</a></li>
+            <li><a href="registration.html">Заявка на турнір</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="ft-federation">
+          <p class="v-footer__title" id="ft-federation">Федерація</p>
+          <ul class="v-footer__links">
+            <li><a href="news.html">Новини</a></li>
+            <li><a href="gallery.html">Фото</a></li>
+            <li><a href="federation.html">Про федерацію</a></li>
+            <li><a href="federation.html#documents">Документи й положення</a></li>
+          </ul>
+        </nav>
+        <div class="w-footer__contacts">
+          <p class="v-footer__title">Контакти</p>
+          <a class="w-footer__mail" href="mailto:info@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>info@bowling.com.ua</a>
+          <p class="v-footer__muted v-small">Київ, Україна</p>
+          <ul class="w-social" aria-label="Ми в соцмережах">
+            <li><a href="#" aria-label="Facebook"><span class="v-icon w-icon--facebook" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Instagram"><span class="v-icon w-icon--instagram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Telegram"><span class="v-icon w-icon--telegram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="YouTube"><span class="v-icon w-icon--youtube" aria-hidden="true"></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="v-footer__bottom">
+        <span>© ВФСБ 2005–2026</span>
+        <a href="federation.html#privacy">Політика конфіденційності</a>
+        <span>Шрифт e-Ukraine, <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a></span>
+      </div>
+    </div>
+  </footer>
+  <!-- /shell:footer -->
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <dialog class="wc-lightbox" id="lightbox" aria-labelledby="lb-title">
+    <div class="wc-lightbox__bar">
+      <p class="wc-lightbox__album"><strong id="lb-title">27ЧУ · 2 етап, Одеса</strong><span class="wc-lightbox__count" data-lb-count aria-live="polite">1 з 64</span></p>
+      <div class="wc-lightbox__tools">
+        <a class="wc-lightbox__btn" data-lb-download href="../assets/photos/athlete-02.webp" download aria-label="Завантажити фото"><span class="v-icon v-icon--download" aria-hidden="true"></span></a>
+        <button class="wc-lightbox__btn" type="button" data-lb-close aria-label="Закрити перегляд" autofocus><span class="v-icon v-icon--x" aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <div class="wc-lightbox__stage" data-lb-stage>
+      <img data-lb-img src="../assets/photos/athlete-02.webp" alt="" width="1000" height="1497">
+    </div>
+    <div class="wc-lightbox__foot">
+      <button class="wc-lightbox__nav wc-lightbox__nav--prev" type="button" data-lb-prev aria-label="Попереднє фото"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span></button>
+      <div>
+        <p class="wc-lightbox__caption"><span data-lb-cap style="color: inherit">Кваліфікація чоловіків, гра 3</span><span>Фото: прес-служба ВФСБ</span></p>
+        <p class="wc-lightbox__hint wc-lightbox__caption"><span class="wc-kbd">←</span> <span class="wc-kbd">→</span> гортати · <span class="wc-kbd">Esc</span> закрити</p>
+      </div>
+      <button class="wc-lightbox__nav wc-lightbox__nav--next" type="button" data-lb-next aria-label="Наступне фото"><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></button>
+    </div>
+  </dialog>
+
+  <script>
+    /* Lightbox: <dialog> gives Esc, focus containment and the top layer for free.
+       Adds: arrows, Home/End, swipe, backdrop click, deep link #foto-N, focus return. */
+    (function () {
+      var dlg = document.getElementById('lightbox');
+      if (!dlg || typeof dlg.showModal !== 'function') return; // old browsers: thumbnails stay plain links to the image
+      var thumbs = Array.prototype.slice.call(document.querySelectorAll('[data-lb]'));
+      var img = dlg.querySelector('[data-lb-img]');
+      var cap = dlg.querySelector('[data-lb-cap]');
+      var cnt = dlg.querySelector('[data-lb-count]');
+      var dl = dlg.querySelector('[data-lb-download]');
+      var TOTAL = 64, i = 0, opener = null;
+
+      function show(n) {
+        i = (n + thumbs.length) % thumbs.length;
+        var t = thumbs[i], im = t.querySelector('img');
+        img.src = t.getAttribute('data-full');
+        img.alt = im.alt;
+        cap.textContent = t.getAttribute('data-caption');
+        cnt.textContent = (i + 1) + ' з ' + TOTAL;
+        dl.href = t.getAttribute('data-full');
+        history.replaceState(null, '', location.pathname + location.search + '#foto-' + (i + 1));
+      }
+      function open(n, from) {
+        opener = from || null;
+        show(n);
+        if (!dlg.open) dlg.showModal();
+      }
+      thumbs.forEach(function (t, n) {
+        t.addEventListener('click', function () { open(n, t); });
+      });
+      dlg.querySelector('[data-lb-prev]').addEventListener('click', function () { show(i - 1); });
+      dlg.querySelector('[data-lb-next]').addEventListener('click', function () { show(i + 1); });
+      dlg.querySelector('[data-lb-close]').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { show(i - 1); e.preventDefault(); }
+        else if (e.key === 'ArrowRight') { show(i + 1); e.preventDefault(); }
+        else if (e.key === 'Home') { show(0); e.preventDefault(); }
+        else if (e.key === 'End') { show(thumbs.length - 1); e.preventDefault(); }
+      });
+      dlg.addEventListener('click', function (e) {
+        if (e.target === dlg || e.target.hasAttribute('data-lb-stage')) dlg.close();
+      });
+      dlg.addEventListener('close', function () {
+        history.replaceState(null, '', location.pathname + location.search + '#album');
+        (opener || thumbs[i]).focus();
+      });
+      var x0 = null;
+      dlg.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      dlg.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+      function fromHash() {
+        var m = location.hash.match(/^#foto-(\d+)$/);
+        if (m) open(Math.max(1, Math.min(+m[1], thumbs.length)) - 1, thumbs[+m[1] - 1]);
+      }
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рейтинг · ВФСБ Адмін</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Рейтинг: перерахунок після закриття, порівняння зі знімком, публікація, архів знімків і відкат з причиною.">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens/fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vfsb.css">
+<link rel="stylesheet" href="admin.css">
+<script src="../assets/mockup.js"></script>
+<script src="admin.js" defer></script>
+</head>
+<body class="a-body">
+<a class="v-skip-link" href="#main">Перейти до вмісту</a>
+<div class="a-scrim a-scrim--nav" aria-hidden="true"></div>
+<aside class="a-sidebar" id="a-sidebar" aria-label="Розділи адмінки">
+<div style="display:flex;align-items:center;padding-right:12px;border-bottom:1px solid rgb(255 255 255 / 0.1)">
+<a class="a-brand" href="index.html" style="border:0;flex:1"><img src="../brand/vfsb-mark.svg" alt="" width="40" height="40"><span class="a-brand__name">ВФСБ</span><span class="a-brand__tag">Адмін</span><span class="v-sr-only">, на головну адмінки</span></a>
+<button class="v-icon-btn a-sidebar__close" type="button" aria-label="Закрити меню" title="Закрити меню" data-a-nav-toggle><span class="v-icon v-icon--x" aria-hidden="true"></span></button>
+</div>
+<nav class="a-nav" aria-label="Головне меню">
+<div class="a-nav__group">
+<ul>
+<li><a class="a-nav__link" href="index.html"><span class="v-icon v-icon--home" aria-hidden="true"></span><span>Огляд</span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Змагання">Змагання</p><ul aria-labelledby="nav-Змагання">
+<li><a class="a-nav__link" href="tournaments.html"><span class="v-icon v-icon--trophy" aria-hidden="true"></span><span>Турніри</span></a></li>
+<li><a class="a-nav__link" href="registrations.html"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span><span>Заявки</span><span class="a-nav__count">7<span class="v-sr-only"> нових заявок</span></span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--user" aria-hidden="true"></span><span>Спортсмени</span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--shield" aria-hidden="true"></span><span>Клуби</span></a></li>
+<li><a class="a-nav__link" href="rating.html" aria-current="page"><span class="v-icon v-icon--chart" aria-hidden="true"></span><span>Рейтинг</span><span class="a-nav__count">1<span class="v-sr-only"> перерахунок чекає затвердження</span></span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Сайт">Сайт</p><ul aria-labelledby="nav-Сайт">
+<li><a class="a-nav__link" href="news-edit.html"><span class="v-icon v-icon--news" aria-hidden="true"></span><span>Новини</span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--image" aria-hidden="true"></span><span>Галерея</span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Доступ">Доступ</p><ul aria-labelledby="nav-Доступ">
+<li><a class="a-nav__link" href="users.html"><span class="v-icon a-icon--key" aria-hidden="true"></span><span>Користувачі та ролі</span></a></li>
+</ul></div>
+</nav>
+<div class="a-sidebar__foot"><ul class="a-list" style="list-style:none"><li style="border:0"><a class="a-nav__link" href="#" data-a-missing><span class="v-icon a-icon--globe" aria-hidden="true"></span><span>Відкрити сайт<span class="v-sr-only"> (нова вкладка)</span></span><span class="v-icon a-icon--external" aria-hidden="true"></span></a></li><li style="border:0"><a class="a-nav__link" href="#" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span><span>Довідка</span></a></li></ul><p class="a-sidebar__meta">Система змагань ВФСБ · макет 0.1</p></div>
+</aside>
+<div class="a-main">
+<header class="a-topbar">
+  <button class="v-icon-btn a-burger" type="button" aria-label="Меню розділів" aria-controls="a-sidebar" aria-expanded="false" data-a-nav-toggle><span class="v-icon v-icon--menu" aria-hidden="true"></span></button>
+  <div class="a-context"><button class="a-context__btn" type="button" aria-haspopup="true" aria-expanded="false" data-a-popover="pop-context"><span class="a-context__text"><span class="a-context__label">Чемпіонат</span><span class="a-context__name">27-й Чемпіонат України <span class="a-context__meta">· сезон 2026–27 · 7 етапів</span></span></span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></button><div class="a-popover" id="pop-context" hidden><p class="a-popover__label">Перемкнути турнір</p><a class="a-menu-item" href="results.html"><span class="a-menu-item__text"><span><b>27ЧУ · 3 етап</b></span><small>Київ · 28–30.11</small></span><span class="v-badge v-badge--live v-badge--slant "><span class="v-live-dot" aria-hidden="true"></span>Триває</span></a><a class="a-menu-item" href="lane-draw.html"><span class="a-menu-item__text"><span><b>Зимовий кубок ВФСБ</b></span><small>Запоріжжя · 12–13.12</small></span><span class="v-badge v-badge--info"><span class="v-icon a-icon--lanes" aria-hidden="true"></span>Жеребкування</span></a><a class="a-menu-item" href="registrations.html"><span class="a-menu-item__text"><span><b>27ЧУ · 4 етап</b></span><small>Дніпро · 24–25.01.2027</small></span><span class="v-badge v-badge--success"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span>Реєстрація відкрита</span></a><a class="a-menu-item" href="tournament-edit.html"><span class="a-menu-item__text"><span><b>27ЧУ · 5 етап</b></span><small>Харків · 21–22.02.2027</small></span><span class="v-badge v-badge--outline"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Чернетка</span></a><div class="a-menu-sep"></div><a class="a-menu-item" href="tournaments.html"><span class="v-icon v-icon--trophy" aria-hidden="true"></span><span class="a-menu-item__text">Усі турніри сезону</span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a></div></div>
+  <span class="a-topbar__spacer"></span>
+  <span class="v-sync v-sync--saved" title="Звʼязок із сервером є. Ваші зміни збережено о 14:30:12."><span class="v-icon v-icon--check" aria-hidden="true"></span><span class="a-sync-text--long">Онлайн · усе збережено</span><span class="a-sync-text--short">Збережено</span><span class="v-sr-only">. Останнє збереження о 14:30:12</span></span>
+  <button class="v-icon-btn a-help" type="button" aria-label="Довідка до цієї сторінки" title="Довідка до цієї сторінки" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span></button>
+  <div class="a-user">
+    <button class="a-user__btn" type="button" aria-haspopup="true" aria-expanded="false" data-a-popover="pop-user">
+      <span class="v-avatar v-avatar--sm" aria-hidden="true">ГМ</span>
+      <span class="a-user__text"><span class="a-user__name">Ганна Мороз</span><span class="a-user__role">Головний секретар змагань</span></span>
+      <span class="v-sr-only">, Головний секретар змагань. Меню користувача</span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span>
+    </button>
+    <div class="a-popover a-popover--right" id="pop-user" hidden>
+      <p class="a-popover__label">Ваша роль</p>
+      <p style="padding:0 12px 8px;font-size:var(--v-text-sm);line-height:var(--v-leading-sm)"><b>Головний секретар змагань</b><br><span class="v-muted">Ролі призначає виконавчий директор.</span></p>
+      <div class="a-menu-sep"></div>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon v-icon--user" aria-hidden="true"></span><span class="a-menu-item__text">Мій профіль</span></a>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span><span class="a-menu-item__text">Довідка для ролі</span></a>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon a-icon--logout" aria-hidden="true"></span><span class="a-menu-item__text">Вийти</span></a>
+    </div>
+  </div>
+</header>
+<main id="main" class="a-content" tabindex="-1">
+
+<nav aria-label="Ви тут"><ol class="a-crumbs"><li><a href="index.html">Огляд</a></li><li><span aria-current="page">Рейтинг</span></li></ol></nav>
+<div class="a-pagehead">
+  <div class="a-pagehead__row">
+    <div class="a-pagehead__main">
+      <p class="a-overline">27-й Чемпіонат України · сезон 2026–27</p>
+      <h1 class="a-title">Рейтинг</h1>
+      <p class="a-pagehead__meta"><span class="v-badge v-badge--final"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційний</span><span>після 2 етапу · 26.10.2026, 20:15</span><span><span class="v-icon v-icon--user" aria-hidden="true"></span>Чоловіки 57 · жінки 41</span></p>
+    </div>
+    <div class="a-pagehead__actions">
+      <a class="v-btn v-btn--ghost" href="#" data-a-missing>Рейтинг на сайті<span class="v-icon a-icon--external" aria-hidden="true"></span></a>
+      <button class="v-btn v-btn--secondary" type="button" ><span class="v-icon v-icon--download" aria-hidden="true"></span>Експорт для перевірки</button>
+    </div>
+  </div>
+</div>
+
+<section class="a-panel" aria-labelledby="draft-t" style="border-color:var(--v-color-accent-text);box-shadow:inset 0 4px 0 var(--v-color-accent)">
+  <div class="a-panel__head" style="padding-top:20px">
+    <div class="a-stack a-stack--xs"><div class="a-badges"><span class="v-badge v-badge--preliminary"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Чернетка · ще не на сайті</span></div>
+    <h2 class="a-panel__title" id="draft-t" style="font-size:1.25rem">Перерахунок після виправлення 2 етапу</h2>
+    <p class="a-panel__sub">2 етап відкрито повторно 28.11.2026 (суддя В. Кузьменко): гра 5 Максима Ткаченка 189 → 219. Повторно закрито 29.11.2026 о 11:05; перерахунок зайняв 0,8 с.</p></div>
+    <div class="a-pagehead__actions">
+      <button class="v-btn v-btn--secondary" type="button" ><span class="v-icon a-icon--eye" aria-hidden="true"></span>Опублікувати як попередній</button>
+      <button class="v-btn v-btn--accent" type="button" data-a-open="dlg-publish"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Затвердити й опублікувати</button>
+    </div>
+  </div>
+  <div class="a-panel__body a-panel__body--tight" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;border-bottom:1px solid var(--v-color-border)">
+    <div class="v-segmented" role="radiogroup" aria-label="Група"><label class="v-segmented__option"><input type="radio" name="g" checked><span>Чоловіки · 3 зміни</span></label><label class="v-segmented__option"><input type="radio" name="g"><span>Жінки · без змін</span></label></div>
+    <div class="v-segmented" role="radiogroup" aria-label="Які рядки показати"><label class="v-segmented__option"><input type="radio" name="w"><span>Лише зміни</span></label><label class="v-segmented__option"><input type="radio" name="w" checked><span>Топ-12</span></label><label class="v-segmented__option"><input type="radio" name="w"><span>Усі 57</span></label></div>
+    <p class="a-meta" style="margin-left:auto">Порівняння з офіційним від 26.10.2026, 20:15</p>
+  </div>
+  <div class="v-table-wrap" role="region" aria-labelledby="diff-cap" tabindex="0" style="border:0;border-radius:0">
+<table class="v-table a-table a-diff" style="min-width:820px">
+<caption id="diff-cap" class="v-sr-only">Чоловіки: рейтинг після виправлення 2 етапу порівняно з офіційним від 26.10.2026</caption>
+<thead><tr><th scope="col" class="v-col-place">Місце</th><th scope="col" class="v-col-delta">±</th><th scope="col">Спортсмен</th>
+<th scope="col" class="is-num"><abbr title="Бали за 1 етап">1 ет.</abbr></th><th scope="col" class="is-num"><abbr title="Бали за 2 етап">2 ет.</abbr></th><th scope="col" class="is-num"><abbr title="Етапи 3–7 ще не зіграні, рахуються як 0">3–7</abbr></th>
+<th scope="col" class="is-num">Сума</th><th scope="col" class="is-num"><abbr title="Сума без двох найгірших результатів; за нею ранжування">Рейтинг</abbr></th></tr></thead>
+<tbody><tr class="">
+<td class="v-col-place"><span class="a-place-pair">1</span></td>
+<td class="v-col-delta"><span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span>0</span></td>
+<td><div class="v-athlete"><div class="v-athlete__text"><span class="v-athlete__name">Дмитро Шевчук</span><span class="v-athlete__club">«Леви 300», Львів</span></div></div></td>
+<td class="is-num">36</td>
+<td class="is-num">34</td>
+<td class="is-num a-muted-cell">0 × 5</td>
+<td class="is-num">70</td>
+<td class="is-num is-total">70</td>
+</tr><tr class="">
+<td class="v-col-place"><span class="a-place-pair">2</span></td>
+<td class="v-col-delta"><span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span>0</span></td>
+<td><div class="v-athlete"><div class="v-athlete__text"><span class="v-athlete__name">Андрій Мельник</span><span class="v-athlete__club">«Чорне море», Одеса</span></div></div></td>
+<td class="is-num">32</td>
+<td class="is-num">36</td>
+<td class="is-num a-muted-cell">0 × 5</td>
+<td class="is-num">68</td>
+<td class="is-num is-total">68</td>
+</tr><tr class="">
+<td class="v-col-place"><span class="a-place-pair">3</span></td>
+<td class="v-col-delta"><span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span>0</span></td>
+<td><div class="v-athlete"><div class="v-athlete__text"><span class="v-athlete__name">Олександр Коваленко</span><span class="v-athlete__club">«Страйк», Київ</span></div></div></td>
+<td class="is-num">34</td>
+<td class="is-num">32</td>
+<td class="is-num a-muted-cell">0 × 5</td>
+<td class="is-num">66</td>
+<td class="is-num is-total">66</td>
+</tr><tr class="is-changed">
+<td class="v-col-place"><span class="a-place-pair"><del><span class="v-sr-only">було </span>4=</del><span class="a-change__arrow" aria-hidden="true">→</span><span><span class="v-sr-only">стало </span>4</span></span></td>
+<td class="v-col-delta"><span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span>0</span></td>
+<td><div class="v-athlete"><div class="v-athlete__text"><span class="v-athlete__name">Максим Ткаченко</span><span class="v-athlete__club">«Слобожанщина», Харків · <b style="color:var(--v-color-text);font-weight:500">2 етап: гра 5 виправлена 189 → 219, місце 6 → 5</b></span></div></div></td>
+<td class="is-num">29</td>
+<td class="is-num"><span class="a-change"><del>28</del><span class="a-change__arrow" aria-hidden="true">→</span><ins>29</ins></span></td>
+<td class="is-num a-muted-cell">0 × 5</td>
+<td class="is-num"><span class="a-change"><del>57</del><span class="a-change__arrow" aria-hidden="true">→</span><ins>58</ins></span></td>
+<td class="is-num is-total"><span class="a-change"><del>57</del><span class="a-change__arrow" aria-hidden="true">→</span><ins>58</ins></span></td>
+</tr><tr class="is-changed">
+<td class="v-col-place"><span class="a-place-pair"><del><span class="v-sr-only">було </span>4=</del><span class="a-change__arrow" aria-hidden="true">→</span><span><span class="v-sr-only">стало </span>5</span></span></td>
+<td class="v-col-delta"><span class="v-delta v-delta--down"><span class="v-sr-only">Опустився на</span>1</span></td>
+<td><div class="v-athlete"><div class="v-athlete__text"><span class="v-athlete__name">Ігор Бондаренко</span><span class="v-athlete__club">«Дніпро Боул», Дніпро · <b style="color:var(--v-color-text);font-weight:500">Ткаченко обійшов його на 1 бал</b></span></div></div></td>
+<td class="is-num">30</td>
+<td class="is-num">27</td>
+<td class="is-num a-muted-cell">0 × 5</td>
+<td class="is-num">57</td>
+<td class="is-num is-total">57</td>
+</tr><tr class="is-changed">
+<td class="v-col-place"><span class="a-place-pair">6</span></td>
+<td class="v-col-delta"><span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span>0</span></td>
+<td><div class="v-athlete"><div class="v-athlete__text"><span class="v-athlete__name">Віталій Олійник</span><span class="v-athlete__club">«Хортиця», Запоріжжя · <b style="color:var(--v-color-text);font-weight:500">2 етап: місце 5 → 6 через виправлення Ткаченка</b></span></div></div></td>
+<td class="is-num">27</td>
+<td class="is-num"><span class="a-change"><del>29</del><span class="a-change__arrow" aria-hidden="true">→</span><ins>28</ins></span></td>
+<td class="is-num a-muted-cell">0 × 5</td>
+<td class="is-num"><span class="a-change"><del>56</del><span class="a-change__arrow" aria-hidden="true">→</span><ins>55</ins></span></td>
+<td class="is-num is-total"><span class="a-change"><del>56</del><span class="a-change__arrow" aria-hidden="true">→</span><ins>55</ins></span></td>
+</tr><tr class="">
+<td class="v-col-place"><span class="a-place-pair">7=</span></td>
+<td class="v-col-delta"><span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span>0</span></td>
+<td><div class="v-athlete"><div class="v-athlete__text"><span class="v-athlete__name">Євген Савченко<span class="a-tie" title="Рівний рейтинг: правило не визначено"><span class="v-icon a-icon--help v-icon--sm" aria-hidden="true"></span>Рівно</span></span><span class="v-athlete__club">«Чорне море», Одеса</span></div></div></td>
+<td class="is-num">24</td>
+<td class="is-num">30</td>
+<td class="is-num a-muted-cell">0 × 5</td>
+<td class="is-num">54</td>
+<td class="is-num is-total">54</td>
+</tr><tr class="">
+<td class="v-col-place"><span class="a-place-pair">7=</span></td>
+<td class="v-col-delta"><span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span>0</span></td>
+<td><div class="v-athlete"><div class="v-athlete__text"><span class="v-athlete__name">Сергій Кравченко<span class="a-tie" title="Рівний рейтинг: правило не визначено"><span class="v-icon a-icon--help v-icon--sm" aria-hidden="true"></span>Рівно</span></span><span class="v-athlete__club">«Страйк», Київ</span></div></div></td>
+<td class="is-num">28</td>
+<td class="is-num">26</td>
+<td class="is-num a-muted-cell">0 × 5</td>
+<td class="is-num">54</td>
+<td class="is-num is-total">54</td>
+</tr><tr class="">
+<td class="v-col-place"><span class="a-place-pair">9</span></td>
+<td class="v-col-delta"><span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span>0</span></td>
+<td><div class="v-athlete"><div class="v-athlete__text"><span class="v-athlete__name">Тарас Гуменюк</span><span class="v-athlete__club">«Галицький кегель», Івано-Франківськ</span></div></div></td>
+<td class="is-num">25</td>
+<td class="is-num">24</td>
+<td class="is-num a-muted-cell">0 × 5</td>
+<td class="is-num">49</td>
+<td class="is-num is-total">49</td>
+</tr><tr class="">
+<td class="v-col-place"><span class="a-place-pair">10</span></td>
+<td class="v-col-delta"><span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span>0</span></td>
+<td><div class="v-athlete"><div class="v-athlete__text"><span class="v-athlete__name">Богдан Ярошенко</span><span class="v-athlete__club">«Леви 300», Львів</span></div></div></td>
+<td class="is-num">23</td>
+<td class="is-num">25</td>
+<td class="is-num a-muted-cell">0 × 5</td>
+<td class="is-num">48</td>
+<td class="is-num is-total">48</td>
+</tr><tr class="">
+<td class="v-col-place"><span class="a-place-pair">11</span></td>
+<td class="v-col-delta"><span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span>0</span></td>
+<td><div class="v-athlete"><div class="v-athlete__text"><span class="v-athlete__name">Роман Лисенко</span><span class="v-athlete__club">«Поділля», Вінниця</span></div></div></td>
+<td class="is-num">26</td>
+<td class="is-num">19</td>
+<td class="is-num a-muted-cell">0 × 5</td>
+<td class="is-num">45</td>
+<td class="is-num is-total">45</td>
+</tr><tr class="">
+<td class="v-col-place"><span class="a-place-pair">12</span></td>
+<td class="v-col-delta"><span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span>0</span></td>
+<td><div class="v-athlete"><div class="v-athlete__text"><span class="v-athlete__name">Артем Литвиненко</span><span class="v-athlete__club">«Дніпро Боул», Дніпро</span></div></div></td>
+<td class="is-num">21</td>
+<td class="is-num">23</td>
+<td class="is-num a-muted-cell">0 × 5</td>
+<td class="is-num">44</td>
+<td class="is-num is-total">44</td>
+</tr></tbody></table></div>
+  <div class="a-panel__foot"><span>Змінилося: 1 спортсмен опустився, 2 змінили бали. Нових спортсменів немає.</span><span>«Рейтинг» = сума без 2 найгірших; етапи 3–7 поки 0</span></div>
+</section>
+
+<div class="a-cols" style="--a-col-min:360px;margin-top:16px">
+<aside class="a-note" role="note"><span class="a-note__tag"><span class="v-icon a-icon--help" aria-hidden="true"></span>Відкрите питання 1 (рейтинг)</span><div>Хто вище при рівному рейтингу — не вирішено. Поки система ставить спільне місце (7=) і позначає «Рівно»; правило — налаштування чемпіонату, не код. <a href='../../docs/open-questions.md#rating'>open-questions.md, «Рейтинг», п. 1</a>.</div></aside>
+<aside class="a-note" role="note"><span class="a-note__tag"><span class="v-icon a-icon--help" aria-hidden="true"></span>Відкриті питання 5 і 4b</span><div>Чи потрібен «попередній» рейтинг і що робить його офіційним; чи можна змінювати таблицю балів і правило «мінус 2 найгірші». Тому обидва — налаштування чемпіонату, і минулі сезони рахуються за своїми правилами. <a href="../../docs/open-questions.md#4b-is-the-rating-itself-configurable">open-questions.md, п. 4b</a>.</div></aside>
+</div>
+
+<div class="a-split a-split--380" style="margin-top:24px">
+<section class="a-panel" aria-labelledby="arch-t">
+  <div class="a-panel__head"><h2 class="a-panel__title" id="arch-t"><span class="v-icon v-icon--history" aria-hidden="true"></span>Знімки рейтингу</h2><span class="a-panel__sub">Кожен перерахунок — датований знімок; нічого не видаляється</span></div>
+  <div class="a-panel__body a-panel__body--tight" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border-bottom:1px solid var(--v-color-border);background:var(--v-color-surface-sunken)">
+    <span class="v-icon a-icon--compare" aria-hidden="true"></span><span>Порівняти вибрані:</span><b>29.11.2026 · 11:05</b><span class="a-meta">з</span><b>26.10.2026 · 20:15</b>
+    <span style="margin-left:auto"><button class="v-btn v-btn--secondary v-btn--sm" type="button" ><span class="v-icon a-icon--compare" aria-hidden="true"></span>Порівняти</button></span>
+  </div>
+  <ul class="a-list"><li class="a-snap"><input class="a-snap__radio" type="checkbox" checked aria-label="Порівняти: Після 2 етапу (виправлення), 29.11.2026 · 11:05">
+<div><p class="a-snap__title">Після 2 етапу (виправлення) <span class="a-num" style="font-weight:500;color:var(--v-color-text-muted)">· 29.11.2026 · 11:05</span></p><p class="a-snap__meta">Перераховано автоматично після повторного закриття 2 етапу · 98 спортсменів</p><div class="a-snap__badges"><span class="v-badge v-badge--preliminary"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Чернетка</span></div></div>
+<div class="a-pagehead__actions" style="flex-direction:column;align-items:flex-end;gap:4px"><button class="v-btn v-btn--ghost v-btn--sm" type="button" ><span class="v-icon a-icon--eye" aria-hidden="true"></span>Переглянути</button></div></li><li class="a-snap is-current"><input class="a-snap__radio" type="checkbox" checked aria-label="Порівняти: Після 2 етапу, 26.10.2026 · 20:15">
+<div><p class="a-snap__title">Після 2 етапу <span class="a-num" style="font-weight:500;color:var(--v-color-text-muted)">· 26.10.2026 · 20:15</span></p><p class="a-snap__meta">Затвердила Г. Мороз · зараз на сайті</p><div class="a-snap__badges"><span class="v-badge v-badge--final"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційний</span><span class="v-badge v-badge--outline">Поточний</span></div></div>
+<div class="a-pagehead__actions" style="flex-direction:column;align-items:flex-end;gap:4px"><button class="v-btn v-btn--ghost v-btn--sm" type="button" ><span class="v-icon a-icon--eye" aria-hidden="true"></span>Переглянути</button></div></li><li class="a-snap"><input class="a-snap__radio" type="checkbox" aria-label="Порівняти: Після 2 етапу, 26.10.2026 · 18:40">
+<div><p class="a-snap__title">Після 2 етапу <span class="a-num" style="font-weight:500;color:var(--v-color-text-muted)">· 26.10.2026 · 18:40</span></p><p class="a-snap__meta">Попередній · замінено офіційним о 20:15</p><div class="a-snap__badges"><span class="v-badge v-badge--preliminary"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Попередній</span></div></div>
+<div class="a-pagehead__actions" style="flex-direction:column;align-items:flex-end;gap:4px"><button class="v-btn v-btn--ghost v-btn--sm" type="button" ><span class="v-icon a-icon--eye" aria-hidden="true"></span>Переглянути</button></div></li><li class="a-snap"><input class="a-snap__radio" type="checkbox" aria-label="Порівняти: Після 1 етапу (повторно), 22.09.2026 · 10:12">
+<div><p class="a-snap__title">Після 1 етапу (повторно) <span class="a-num" style="font-weight:500;color:var(--v-color-text-muted)">· 22.09.2026 · 10:12</span></p><p class="a-snap__meta">Затвердила Г. Мороз після відкату</p><div class="a-snap__badges"><span class="v-badge v-badge--final"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційний</span></div></div>
+<div class="a-pagehead__actions" style="flex-direction:column;align-items:flex-end;gap:4px"><button class="v-btn v-btn--ghost v-btn--sm" type="button" ><span class="v-icon a-icon--eye" aria-hidden="true"></span>Переглянути</button><button class="v-btn v-btn--ghost v-btn--sm" type="button" data-a-open="dlg-rollback" style="--_fg:var(--v-color-danger)"><span class="v-icon a-icon--rotate-ccw" aria-hidden="true"></span>Відкотити до цього…</button></div></li><li class="a-snap is-revoked"><input class="a-snap__radio" type="checkbox" aria-label="Порівняти: Після 1 етапу, 21.09.2026 · 21:05">
+<div><p class="a-snap__title">Після 1 етапу <span class="a-num" style="font-weight:500;color:var(--v-color-text-muted)">· 21.09.2026 · 21:05</span></p><p class="a-snap__meta">Відкликано 22.09.2026 о 09:40 · Г. Мороз · причина: «Спортсменку помилково зараховано до групи «Чоловіки»»</p><div class="a-snap__badges"><span class="v-badge v-badge--error"><span class="v-icon a-icon--rotate-ccw" aria-hidden="true"></span>Відкликано</span></div></div>
+<div class="a-pagehead__actions" style="flex-direction:column;align-items:flex-end;gap:4px"><button class="v-btn v-btn--ghost v-btn--sm" type="button" ><span class="v-icon a-icon--eye" aria-hidden="true"></span>Переглянути</button></div></li><li class="a-snap"><input class="a-snap__radio" type="checkbox" aria-label="Порівняти: Підсумковий 26ЧУ, сезон 2025–26, 30.06.2026 · 18:00">
+<div><p class="a-snap__title">Підсумковий 26ЧУ, сезон 2025–26 <span class="a-num" style="font-weight:500;color:var(--v-color-text-muted)">· 30.06.2026 · 18:00</span></p><p class="a-snap__meta">Архів сезону · лише перегляд</p><div class="a-snap__badges"><span class="v-badge v-badge--final"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційний</span></div></div>
+<div class="a-pagehead__actions" style="flex-direction:column;align-items:flex-end;gap:4px"><button class="v-btn v-btn--ghost v-btn--sm" type="button" ><span class="v-icon a-icon--eye" aria-hidden="true"></span>Переглянути</button></div></li></ul>
+</section>
+<section class="a-panel" aria-labelledby="rules-t">
+<div class="a-panel__head"><h2 class="a-panel__title" id="rules-t"><span class="v-icon a-icon--sliders" aria-hidden="true"></span>Правила рейтингу</h2><span class="a-panel__sub">27ЧУ · зберігаються для чемпіонату</span></div>
+<div class="a-panel__body a-stack a-stack--sm">
+<p class="a-h3" style="margin:0">Бали за місце в турнірі</p>
+<dl class="a-points"><div><dt>1 м.</dt><dd>36</dd></div><div><dt>2 м.</dt><dd>34</dd></div><div><dt>3 м.</dt><dd>32</dd></div><div><dt>4 м.</dt><dd>30</dd></div><div><dt>5 м.</dt><dd>29</dd></div><div><dt>6 м.</dt><dd>28</dd></div><div><dt>7 м.</dt><dd>27</dd></div><div><dt>8 м.</dt><dd>26</dd></div><div><dt>9 м.</dt><dd>25</dd></div><div><dt>10 м.</dt><dd>24</dd></div><div><dt>11 м.</dt><dd>23</dd></div><div><dt>12 м.</dt><dd>22</dd></div></dl>
+<p class="a-meta">Далі на 1 бал менше за кожне місце: 33-тє місце — 1 бал. 34-те і нижче — 0 (не підтверджено).</p>
+<hr class="a-hr">
+<dl class="a-dl"><div><dt>Етапів у чемпіонаті</dt><dd>7</dd></div><div><dt>Не рахуються найгірші</dt><dd>2 результати</dd></div><div><dt>Пропущений етап</dt><dd>0 балів</dd></div></dl>
+<div class="v-field"><label class="v-label" for="tie">Рівний рейтинг</label><div class="v-select-wrap"><select class="v-select" id="tie" aria-describedby="tie-h"><option>Спільне місце (тимчасово)</option><option>Більше перемог і кращих місць</option><option>Вищий середній бал сезону</option><option>Кращий результат останнього етапу</option></select></div><p class="v-hint" id="tie-h">Діє на всі групи чемпіонату. Зміна правила одразу перераховує чернетку.</p></div>
+<label class="v-check"><input type="checkbox" checked><span>Після закриття турніру показувати перерахунок на сайті як «Попередній», доки його не затвердять</span></label>
+</div></section>
+</div>
+<section class="a-board" aria-label="Стани рейтингу (для перегляду макета)"><div class="a-board__head"><h2 class="a-board__title">Стани рейтингу</h2><p class="a-meta">Для перегляду макета.</p></div><div class="a-board__grid">
+<div class="a-specimen"><p class="a-specimen__cap">Затвердження: новий датований знімок</p><dialog class="a-dialog a-dialog--primary" id="dlg-publish" aria-labelledby="dlg-pub-t" open>
+<div class="a-dialog__head"><span class="a-dialog__icon"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span></span><h2 class="a-dialog__title" id="dlg-pub-t">Затвердити рейтинг після виправлення 2 етапу?</h2><button class="v-icon-btn " type="button" aria-label="Закрити" title="Закрити" data-a-close><span class="v-icon v-icon--x" aria-hidden="true"></span></button></div>
+<div class="a-dialog__body"><ul class="a-consequences"><li>Буде створено офіційний знімок від 29.11.2026, 14:31.</li><li>Сайт покаже «Офіційний рейтинг · оновлено 29.11.2026, 14:31» і стрілки руху відносно 26.10.2026.</li><li>Знімок від 26.10.2026 залишиться в архіві; до нього можна відкотитися.</li></ul></div>
+<div class="a-dialog__foot"><button class="v-btn v-btn--ghost" type="button" data-a-close>Скасувати</button><button class="v-btn v-btn--primary" type="button" data-a-close data-a-toast="Рейтинг опубліковано|Офіційний знімок 29.11.2026, 14:31"><span class="v-icon v-icon--check" aria-hidden="true"></span>Затвердити й опублікувати</button></div></dialog></div>
+<div class="a-specimen"><p class="a-specimen__cap">Відкат: лише з причиною</p><dialog class="a-dialog a-dialog--danger" id="dlg-rollback" aria-labelledby="dlg-rb-t" open>
+<div class="a-dialog__head"><span class="a-dialog__icon"><span class="v-icon a-icon--rotate-ccw" aria-hidden="true"></span></span><h2 class="a-dialog__title" id="dlg-rb-t">Відкотити рейтинг до 22.09.2026, 10:12?</h2><button class="v-icon-btn " type="button" aria-label="Закрити" title="Закрити" data-a-close><span class="v-icon v-icon--x" aria-hidden="true"></span></button></div>
+<div class="a-dialog__body"><ul class="a-consequences"><li>Сайт покаже рейтинг «Після 1 етапу (повторно)» з позначкою, що його відновлено.</li><li>Знімок від 26.10.2026 стане «Відкликано», але залишиться в архіві з причиною.</li><li>Результати турнірів не зміняться: відкат стосується лише рейтингу.</li></ul>
+<div class="v-field"><label class="v-label" for="rb-why">Причина<span class="v-label__req" aria-hidden="true"> *</span></label><textarea class="v-textarea" id="rb-why" style="min-height:80px" placeholder="Що не так із поточним рейтингом"></textarea><p class="v-hint">Причину побачать у журналі; на сайті — лише позначку «відновлено».</p></div></div>
+<div class="a-dialog__foot"><button class="v-btn v-btn--ghost" type="button" data-a-close>Скасувати</button><button class="v-btn v-btn--danger" type="button" aria-disabled="true"><span class="v-icon a-icon--rotate-ccw" aria-hidden="true"></span>Відкотити</button></div></dialog></div>
+<div class="a-specimen"><p class="a-specimen__cap">Перерахунок триває</p><div class="a-panel"><div class="a-panel__body a-stack a-stack--sm" aria-busy="true">
+<span class="a-autosave is-saving" role="status"><span class="v-spinner" aria-hidden="true"></span>Перераховуємо рейтинг: 98 спортсменів…</span>
+<div class="a-progress" role="progressbar" aria-label="Перерахунок рейтингу" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><span style="--a-val:60%"></span></div>
+<p class="a-meta">Зазвичай до 1 хвилини. Можна піти зі сторінки — чернетка зʼявиться тут і в «Огляді».</p></div></div></div>
+<div class="a-specimen"><p class="a-specimen__cap">Перерахунок не вдався: старий рейтинг лишається</p><div class="v-alert v-alert--error" role="alert"><span class="v-icon v-icon--alert-circle v-alert__icon" aria-hidden="true"></span><div class="v-alert__content"><p class="v-alert__title">Перерахунок не вдався</p><p class="v-alert__text">У 2 етапі є спортсмен без групи (Степан Кулик). Офіційний рейтинг на сайті не змінився.</p><div class="v-alert__actions"><button class="v-btn v-btn--secondary v-btn--sm" type="button" >Відкрити 2 етап</button><button class="v-btn v-btn--ghost v-btn--sm" type="button" ><span class="v-icon v-icon--sync" aria-hidden="true"></span>Спробувати ще</button></div></div></div></div>
+</div></section>
+</main>
+</div>
+</body>
+</html>

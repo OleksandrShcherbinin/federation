@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Огляд · ВФСБ Адмін</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Огляд адмінки: турнір наживо, завдання, терміни реєстрації, виправлення.">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens/fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vfsb.css">
+<link rel="stylesheet" href="admin.css">
+<script src="../assets/mockup.js"></script>
+<script src="admin.js" defer></script>
+</head>
+<body class="a-body">
+<a class="v-skip-link" href="#main">Перейти до вмісту</a>
+<div class="a-scrim a-scrim--nav" aria-hidden="true"></div>
+<aside class="a-sidebar" id="a-sidebar" aria-label="Розділи адмінки">
+<div style="display:flex;align-items:center;padding-right:12px;border-bottom:1px solid rgb(255 255 255 / 0.1)">
+<a class="a-brand" href="index.html" style="border:0;flex:1"><img src="../brand/vfsb-mark.svg" alt="" width="40" height="40"><span class="a-brand__name">ВФСБ</span><span class="a-brand__tag">Адмін</span><span class="v-sr-only">, на головну адмінки</span></a>
+<button class="v-icon-btn a-sidebar__close" type="button" aria-label="Закрити меню" title="Закрити меню" data-a-nav-toggle><span class="v-icon v-icon--x" aria-hidden="true"></span></button>
+</div>
+<nav class="a-nav" aria-label="Головне меню">
+<div class="a-nav__group">
+<ul>
+<li><a class="a-nav__link" href="index.html" aria-current="page"><span class="v-icon v-icon--home" aria-hidden="true"></span><span>Огляд</span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Змагання">Змагання</p><ul aria-labelledby="nav-Змагання">
+<li><a class="a-nav__link" href="tournaments.html"><span class="v-icon v-icon--trophy" aria-hidden="true"></span><span>Турніри</span></a></li>
+<li><a class="a-nav__link" href="registrations.html"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span><span>Заявки</span><span class="a-nav__count">7<span class="v-sr-only"> нових заявок</span></span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--user" aria-hidden="true"></span><span>Спортсмени</span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--shield" aria-hidden="true"></span><span>Клуби</span></a></li>
+<li><a class="a-nav__link" href="rating.html"><span class="v-icon v-icon--chart" aria-hidden="true"></span><span>Рейтинг</span><span class="a-nav__count">1<span class="v-sr-only"> перерахунок чекає затвердження</span></span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Сайт">Сайт</p><ul aria-labelledby="nav-Сайт">
+<li><a class="a-nav__link" href="news-edit.html"><span class="v-icon v-icon--news" aria-hidden="true"></span><span>Новини</span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--image" aria-hidden="true"></span><span>Галерея</span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Доступ">Доступ</p><ul aria-labelledby="nav-Доступ">
+<li><a class="a-nav__link" href="users.html"><span class="v-icon a-icon--key" aria-hidden="true"></span><span>Користувачі та ролі</span></a></li>
+</ul></div>
+</nav>
+<div class="a-sidebar__foot"><ul class="a-list" style="list-style:none"><li style="border:0"><a class="a-nav__link" href="#" data-a-missing><span class="v-icon a-icon--globe" aria-hidden="true"></span><span>Відкрити сайт<span class="v-sr-only"> (нова вкладка)</span></span><span class="v-icon a-icon--external" aria-hidden="true"></span></a></li><li style="border:0"><a class="a-nav__link" href="#" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span><span>Довідка</span></a></li></ul><p class="a-sidebar__meta">Система змагань ВФСБ · макет 0.1</p></div>
+</aside>
+<div class="a-main">
+<header class="a-topbar">
+  <button class="v-icon-btn a-burger" type="button" aria-label="Меню розділів" aria-controls="a-sidebar" aria-expanded="false" data-a-nav-toggle><span class="v-icon v-icon--menu" aria-hidden="true"></span></button>
+  <div class="a-context"><button class="a-context__btn" type="button" aria-haspopup="true" aria-expanded="false" data-a-popover="pop-context"><span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span><span class="a-context__text"><span class="a-context__label">Турнір</span><span class="a-context__name">27ЧУ · 3 етап <span class="a-context__meta">· Київ · 28–30.11</span></span></span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></button><div class="a-popover" id="pop-context" hidden><p class="a-popover__label">Перемкнути турнір</p><a class="a-menu-item" href="results.html" aria-current="true"><span class="a-menu-item__text"><span><b>27ЧУ · 3 етап</b></span><small>Київ · 28–30.11</small></span><span class="v-badge v-badge--live v-badge--slant "><span class="v-live-dot" aria-hidden="true"></span>Триває</span></a><a class="a-menu-item" href="lane-draw.html"><span class="a-menu-item__text"><span><b>Зимовий кубок ВФСБ</b></span><small>Запоріжжя · 12–13.12</small></span><span class="v-badge v-badge--info"><span class="v-icon a-icon--lanes" aria-hidden="true"></span>Жеребкування</span></a><a class="a-menu-item" href="registrations.html"><span class="a-menu-item__text"><span><b>27ЧУ · 4 етап</b></span><small>Дніпро · 24–25.01.2027</small></span><span class="v-badge v-badge--success"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span>Реєстрація відкрита</span></a><a class="a-menu-item" href="tournament-edit.html"><span class="a-menu-item__text"><span><b>27ЧУ · 5 етап</b></span><small>Харків · 21–22.02.2027</small></span><span class="v-badge v-badge--outline"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Чернетка</span></a><div class="a-menu-sep"></div><a class="a-menu-item" href="tournaments.html"><span class="v-icon v-icon--trophy" aria-hidden="true"></span><span class="a-menu-item__text">Усі турніри сезону</span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a></div></div>
+  <span class="a-topbar__spacer"></span>
+  <span class="v-sync v-sync--saved" title="Звʼязок із сервером є. Ваші зміни збережено о 14:30:12."><span class="v-icon v-icon--check" aria-hidden="true"></span><span class="a-sync-text--long">Онлайн · усе збережено</span><span class="a-sync-text--short">Збережено</span><span class="v-sr-only">. Останнє збереження о 14:30:12</span></span>
+  <button class="v-icon-btn a-help" type="button" aria-label="Довідка до цієї сторінки" title="Довідка до цієї сторінки" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span></button>
+  <div class="a-user">
+    <button class="a-user__btn" type="button" aria-haspopup="true" aria-expanded="false" data-a-popover="pop-user">
+      <span class="v-avatar v-avatar--sm" aria-hidden="true">ГМ</span>
+      <span class="a-user__text"><span class="a-user__name">Ганна Мороз</span><span class="a-user__role">Головний секретар змагань</span></span>
+      <span class="v-sr-only">, Головний секретар змагань. Меню користувача</span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span>
+    </button>
+    <div class="a-popover a-popover--right" id="pop-user" hidden>
+      <p class="a-popover__label">Ваша роль</p>
+      <p style="padding:0 12px 8px;font-size:var(--v-text-sm);line-height:var(--v-leading-sm)"><b>Головний секретар змагань</b><br><span class="v-muted">Ролі призначає виконавчий директор.</span></p>
+      <div class="a-menu-sep"></div>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon v-icon--user" aria-hidden="true"></span><span class="a-menu-item__text">Мій профіль</span></a>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span><span class="a-menu-item__text">Довідка для ролі</span></a>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon a-icon--logout" aria-hidden="true"></span><span class="a-menu-item__text">Вийти</span></a>
+    </div>
+  </div>
+</header>
+<main id="main" class="a-content" tabindex="-1">
+
+<div class="a-pagehead">
+  <div class="a-pagehead__row">
+    <div class="a-pagehead__main">
+      <p class="a-overline">Неділя, 29.11.2026 · 14:30</p>
+      <h1 class="a-title">Добрий день, Ганно</h1>
+      <p class="a-pagehead__meta"><span>Триває 3 етап: жіноча зміна грає 4-ту гру з 6. Чоловіча кваліфікація завершена.</span></p>
+    </div>
+    <div class="a-pagehead__actions">
+      <a class="v-btn v-btn--secondary" href="tournament-edit.html" ><span class="v-icon v-icon--plus" aria-hidden="true"></span>Створити турнір</a>
+    </div>
+  </div>
+</div>
+
+<section class="a-live" aria-labelledby="live-title">
+  <div class="a-live__grid">
+    <div class="a-live__info">
+      <div class="a-live__head"><div class="a-badges"><span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span><span class="v-badge" style="--_bg:rgb(255 255 255 / 0.1);--_fg:#EEF2F8">Зміна 2 · Жінки</span></div></div>
+      <h2 class="a-live__title" id="live-title" style="margin-top:12px">27ЧУ · 3 етап</h2>
+      <div class="a-live__meta" style="margin-top:8px">
+        <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Київ, боулінг-центр «Страйк Арена» · доріжки 1–16</span>
+        <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span>28–30.11.2026 · фінали 30.11 о 12:00</span>
+        <span><span class="v-icon v-icon--clock" aria-hidden="true"></span>Зміна 2 почалася о 13:00</span>
+      </div>
+    </div>
+    <div class="a-live__count">
+      <div class="a-live__head"><p class="a-live__label">Результатів введено</p><div class="v-speed a-live__speed" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <p class="a-live__big" style="margin-top:6px">412 <small>з 480</small></p>
+      <div class="a-stackbar" style="margin-top:14px" role="img" aria-label="Збережено 411, конфлікт 1, на пристроях 3, ще не зіграно 65">
+        <span class="a-seg--saved" style="--a-n:411"></span><span class="a-seg--conflict" style="--a-n:1"></span><span class="a-seg--pending" style="--a-n:3"></span><span class="a-seg--missing" style="--a-n:65"></span>
+      </div>
+      <ul class="a-legend">
+        <li><span class="a-legend__swatch a-seg--saved"></span><b>411</b> збережено</li>
+        <li><span class="a-legend__swatch a-seg--conflict"></span><b>1</b> конфлікт</li>
+        <li><span class="a-legend__swatch a-seg--pending"></span><b>3</b> на пристроях</li>
+        <li><span class="a-legend__swatch a-seg--missing"></span><b>65</b> ще не зіграно</li>
+      </ul>
+    </div>
+    <div class="a-kpi-mini a-live__kpis">
+      <div><b>4 з 6</b><span>гра зараз</span></div>
+      <div><b>80</b><span>учасників: 48 + 32</span></div>
+      <div class="is-pending"><b>3</b><span>на пристроях, чекають звʼязку</span></div>
+      <div class="is-error"><b>1</b><span>конфлікт: доріжка 6, гра 4</span></div>
+    </div>
+    <div class="a-live__dev">
+      <p class="a-live__label">Пристрої біля доріжок</p>
+      <ul class="a-list" style="margin-top:4px"><li class="a-device"><span class="v-icon a-icon--tablet" aria-hidden="true"></span><div><p class="a-device__name">Планшет 1</p><p class="a-device__meta">Доріжки 1–4 · В. Кузьменко</p></div><span class="a-device__state"><span class="a-state a-state--ok">Онлайн</span><span class="a-device__time">14:30</span></span></li><li class="a-device"><span class="v-icon a-icon--tablet" aria-hidden="true"></span><div><p class="a-device__name">Планшет 2</p><p class="a-device__meta">Доріжки 5–8 · І. Ковтун</p></div><span class="a-device__state"><span class="a-state a-state--ok">Онлайн</span><span class="a-device__time">14:29</span></span></li><li class="a-device"><span class="v-icon a-icon--tablet" aria-hidden="true"></span><div><p class="a-device__name">Планшет 3</p><p class="a-device__meta">Доріжки 9–12 · М. Тимошенко</p></div><span class="a-device__state"><span class="a-state a-state--warn">Офлайн 9 хв</span><span class="a-device__time">3 у черзі</span></span></li><li class="a-device"><span class="v-icon a-icon--smartphone" aria-hidden="true"></span><div><p class="a-device__name">Телефон</p><p class="a-device__meta">Доріжки 13–16 · Г. Мороз</p></div><span class="a-device__state"><span class="a-state a-state--ok">Онлайн</span><span class="a-device__time">14:30</span></span></li></ul>
+    </div>
+  </div>
+  <div class="a-live__actions">
+    <a class="v-btn v-btn--accent" href="results.html" ><span class="v-icon a-icon--clipboard" aria-hidden="true"></span>Контроль результатів</a>
+    <a class="v-btn v-btn--secondary" href="lane/index.html" ><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Ввести результат</a>
+    <a class="v-btn v-btn--ghost" href="#" data-a-missing>Публічна сторінка<span class="v-icon a-icon--external" aria-hidden="true"></span></a>
+    <span class="a-live__meta" style="margin-left:auto;align-self:center"><span><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>На сайті оновлено о <b style="color:#fff;font-variant-numeric:tabular-nums">14:29:40</b> · затримка до 1 хв</span></span>
+  </div>
+</section>
+
+<aside class="a-note" role="note"><span class="a-note__tag"><span class="v-icon a-icon--sliders" aria-hidden="true"></span>Як рахується черга з пристроїв</span><div>Пристрій зберігає результати локально і при кожному звʼязку повідомляє серверу лічильник черги. Якщо пристрій зовсім без звʼязку, тут показано останнє відоме значення і час. Хто вводить результати (секретар і судді) — <b>відкрите питання 2</b>, <a href="../../docs/open-questions.md#2-who-enters-and-corrects-results">open-questions.md, п. 2</a>.</div></aside>
+
+<div class="a-split a-split--thirds" style="margin-top:24px">
+  <section class="a-panel" aria-labelledby="tasks-title">
+    <div class="a-panel__head"><h2 class="a-panel__title" id="tasks-title"><span class="v-icon v-icon--alert-triangle" aria-hidden="true"></span>Потребує уваги <span class="a-tab-count">6</span></h2><span class="a-panel__sub">Завдання всіх ролей; ваші позначено роллю</span></div>
+    <ul class="a-list"><li class="a-task a-task--error"><span class="a-task__icon"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span></span>
+<div><p class="a-task__title">Конфлікт результатів: доріжка 6, гра 4</p><p class="a-task__meta"><span>Два пристрої надіслали різні значення: 198 і 189</span><span><span class="a-role">Головний секретар</span></span></p></div><a class="v-btn v-btn--primary" href="results.html" >Розвʼязати</a></li><li class="a-task a-task--pending"><span class="a-task__icon"><span class="v-icon v-icon--sync" aria-hidden="true"></span></span>
+<div><p class="a-task__title">Планшет 3 не на звʼязку 9 хв</p><p class="a-task__meta"><span>3 результати збережено на пристрої, надішлються автоматично</span><span>Доріжки 9–12 · М. Тимошенко</span></p></div><a class="v-btn v-btn--secondary" href="results.html" >Деталі</a></li><li class="a-task a-task--warning"><span class="a-task__icon"><span class="v-icon a-icon--card" aria-hidden="true"></span></span>
+<div><p class="a-task__title">5 заявок очікують підтвердження оплати</p><p class="a-task__meta"><span>27ЧУ · 4 етап, Дніпро</span><span><span class="a-role">Адміністратор</span></span></p></div><a class="v-btn v-btn--secondary" href="registrations.html" >Відкрити заявки</a></li><li class="a-task a-task--primary"><span class="a-task__icon"><span class="v-icon a-icon--lanes" aria-hidden="true"></span></span>
+<div><p class="a-task__title">Жеребкування Зимового кубка не опубліковано</p><p class="a-task__meta"><span>Старт 12.12.2026 · 1 заявку відкликано після жеребкування</span><span><span class="a-role">Головний секретар</span></span></p></div><a class="v-btn v-btn--secondary" href="lane-draw.html" >Перевірити</a></li><li class="a-task a-task--primary"><span class="a-task__icon"><span class="v-icon v-icon--chart" aria-hidden="true"></span></span>
+<div><p class="a-task__title">Рейтинг після виправлення 2 етапу чекає затвердження</p><p class="a-task__meta"><span>Змінилися 2 позиції серед чоловіків</span><span><span class="a-role">Головний секретар</span></span></p></div><a class="v-btn v-btn--secondary" href="rating.html" >Переглянути зміни</a></li><li class="a-task a-task--primary"><span class="a-task__icon"><span class="v-icon v-icon--pencil" aria-hidden="true"></span></span>
+<div><p class="a-task__title">Чернетка 5 етапу: бракує реквізитів і положення</p><p class="a-task__meta"><span>Автозбережено сьогодні о 14:28</span><span><span class="a-role">Головний секретар</span></span></p></div><a class="v-btn v-btn--secondary" href="tournament-edit.html" >Продовжити</a></li></ul>
+  </section>
+  <section class="a-panel" aria-labelledby="dl-title">
+    <div class="a-panel__head"><h2 class="a-panel__title" id="dl-title"><span class="v-icon v-icon--calendar" aria-hidden="true"></span>Реєстрація і терміни</h2></div>
+    <ul class="a-list"><li class="a-deadline"><div class="a-deadline__top"><span class="v-badge v-badge--warning"><span class="v-icon v-icon--lock" aria-hidden="true"></span>Реєстрацію закрито</span><p class="a-deadline__name">Зимовий кубок ВФСБ</p><p class="a-deadline__when">Реєстрацію закрито 25.11.2026 · <b style='color:var(--v-color-text)'>Старт 12.12.2026</b></p></div><div class="a-progress" role="img" aria-label="40 учасників з 48 місць"><span style="--a-val:83%"></span></div><p class="a-deadline__when">40 учасників з 48 місць</p></li><li class="a-deadline"><div class="a-deadline__top"><span class="v-badge v-badge--success"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span>Реєстрація відкрита</span><p class="a-deadline__name">27ЧУ · 4 етап, Дніпро</p><p class="a-deadline__when">Реєстрація до 10.01.2027, 23:59 · <b style='color:var(--v-color-text)'>Залишилось 42 дні</b></p></div><div class="a-progress" role="img" aria-label="58 заявок на 64 місця · 3 у листі очікування"><span style="--a-val:91%"></span></div><p class="a-deadline__when">58 заявок на 64 місця · 3 у листі очікування</p></li><li class="a-deadline"><div class="a-deadline__top"><span class="v-badge v-badge--outline"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Чернетка</span><p class="a-deadline__name">27ЧУ · 5 етап, Харків</p><p class="a-deadline__when">Відкриття реєстрації 01.12.2026, 10:00 · <b style='color:var(--v-color-text)'>Через 2 дні</b></p></div><p class="a-deadline__when">Чернетка: не опубліковано</p></li><li class="a-deadline"><div class="a-deadline__top"><span class="v-badge v-badge--outline"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Чернетка</span><p class="a-deadline__name">Кубок України 2027, Київ</p><p class="a-deadline__when">Відкриття реєстрації 01.02.2027</p></div><p class="a-deadline__when">Чернетка</p></li></ul>
+    <div class="a-panel__foot"><a class="v-link-more" href="tournaments.html">Усі турніри <span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a></div>
+  </section>
+</div>
+
+<div class="a-split a-split--thirds" style="margin-top:24px">
+  <div class="a-stack">
+  <section class="a-panel" aria-labelledby="corr-title">
+    <div class="a-panel__head"><h2 class="a-panel__title" id="corr-title"><span class="v-icon v-icon--history" aria-hidden="true"></span>Останні виправлення</h2><span class="a-panel__sub">Кожна зміна: хто, коли, було → стало, чому</span></div>
+    <div class="v-table-wrap" role="region" aria-labelledby="corr-title" tabindex="0">
+      <table class="v-table a-table">
+        <caption class="v-sr-only">Останні виправлення результатів</caption>
+        <thead><tr><th scope="col" class="is-num">Час</th><th scope="col">Спортсмен і хто виправив</th><th scope="col" class="is-num">Було → стало</th><th scope="col">Причина</th></tr></thead>
+        <tbody><tr><td class="is-num a-muted-cell">14:26</td><td><span class="a-person__name" style="font-weight:700">Юлія Петренко · гра 3</span><span class="a-cell-sub">Г. Мороз</span></td>
+<td class="is-num"><span class="a-change"><del><span class="v-sr-only">було </span>214</del><span class="a-change__arrow" aria-hidden="true">→</span><ins><span class="v-sr-only">стало </span>241</ins></span></td><td class="a-muted-cell">Переставлені цифри, звірено з табло доріжки 7</td></tr><tr><td class="is-num a-muted-cell">13:58</td><td><span class="a-person__name" style="font-weight:700">Марія Бойко · гра 2</span><span class="a-cell-sub">В. Кузьменко</span></td>
+<td class="is-num"><span class="a-change"><del><span class="v-sr-only">було </span>187</del><span class="a-change__arrow" aria-hidden="true">→</span><ins><span class="v-sr-only">стало </span>178</ins></span></td><td class="a-muted-cell">Помилка підрахунку 10-го фрейму</td></tr><tr><td class="is-num a-muted-cell">12:40</td><td><span class="a-person__name" style="font-weight:700">Наталія Марченко · гра 2</span><span class="a-cell-sub">Г. Мороз</span></td>
+<td class="is-num"><span class="a-change"><del><span class="v-sr-only">було </span>250</del><span class="a-change__arrow" aria-hidden="true">→</span><ins><span class="v-sr-only">стало </span>205</ins></span></td><td class="a-muted-cell">Конфлікт пристроїв, звірено з табло</td></tr><tr><td class="is-num a-muted-cell">11:47</td><td><span class="a-person__name" style="font-weight:700">Дмитро Шевчук · гра 5</span><span class="a-cell-sub">І. Ковтун</span></td>
+<td class="is-num"><span class="a-change"><del><span class="v-sr-only">було </span>236</del><span class="a-change__arrow" aria-hidden="true">→</span><ins><span class="v-sr-only">стало </span>263</ins></span></td><td class="a-muted-cell">Введено не той рядок протоколу</td></tr></tbody>
+      </table>
+    </div>
+    <div class="a-panel__foot"><span>Сьогодні 4 виправлення, усі в журналі змін</span><a class="v-link-more" href="results.html">Журнал змін <span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a></div>
+  </section>
+  <section aria-labelledby="quick-title">
+      <h2 class="a-section-title" id="quick-title">Швидкі дії</h2>
+      <nav class="a-quick" aria-labelledby="quick-title"><a href="tournament-edit.html"><span class="v-icon v-icon--plus" aria-hidden="true"></span>Створити турнір</a><a href="lane-draw.html"><span class="v-icon a-icon--lanes" aria-hidden="true"></span>Жеребкування</a><a href="#" data-a-missing><span class="v-icon a-icon--print" aria-hidden="true"></span>Стартовий лист PDF</a><a href="news-edit.html"><span class="v-icon v-icon--news" aria-hidden="true"></span>Написати новину</a><a href="rating.html"><span class="v-icon v-icon--chart" aria-hidden="true"></span>Рейтинг</a><a href="registrations.html"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span>Заявки 4 етапу</a></nav>
+  </section>
+  </div>
+  <div class="a-stack">
+    <section class="a-panel" aria-labelledby="season-title">
+      <div class="a-panel__head"><h2 class="a-panel__title" id="season-title"><span class="v-icon v-icon--trophy" aria-hidden="true"></span>Сезон 2026–27</h2><span class="a-panel__sub">27ЧУ · 2 з 7 етапів закрито</span></div>
+      <ol class="a-season" aria-label="Етапи чемпіонату"><li class="is-done"><span class="a-season__bar"></span><span><span class="a-season__name">1 етап · Львів</span><br><span class="a-season__date">20–21.09.2026</span></span><span class="a-season__state">Закрито</span></li><li class="is-done"><span class="a-season__bar"></span><span><span class="a-season__name">2 етап · Одеса</span><br><span class="a-season__date">25–26.10.2026</span></span><span class="a-season__state">Закрито</span></li><li class="is-live"><span class="a-season__bar"></span><span><span class="a-season__name">3 етап · Київ</span><br><span class="a-season__date">28–30.11.2026</span></span><span class="a-season__state">Триває</span></li><li class="is-next"><span class="a-season__bar"></span><span><span class="a-season__name">4 етап · Дніпро</span><br><span class="a-season__date">24–25.01.2027</span></span><span class="a-season__state">Реєстрація</span></li><li class=""><span class="a-season__bar"></span><span><span class="a-season__name">5 етап · Харків</span><br><span class="a-season__date">21–22.02.2027</span></span><span class="a-season__state">Чернетка</span></li><li class=""><span class="a-season__bar"></span><span><span class="a-season__name">6 етап</span><br><span class="a-season__date">Дата й місто уточнюються</span></span><span class="a-season__state">—</span></li><li class=""><span class="a-season__bar"></span><span><span class="a-season__name">7 етап</span><br><span class="a-season__date">Дата й місто уточнюються</span></span><span class="a-season__state">—</span></li></ol>
+      <div class="a-panel__foot"><span>Офіційний рейтинг: після 2 етапу, 26.10.2026, 20:15</span><a class="v-link-more" href="rating.html">Рейтинг <span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a></div>
+    </section>
+  </div>
+</div>
+<section class="a-board" aria-label="Стани огляду (для перегляду макета)"><div class="a-board__head"><h2 class="a-board__title">Стани огляду</h2><p class="a-meta">Для перегляду макета: що показує панель, коли щось пішло не так або ще нічого немає.</p></div><div class="a-board__grid">
+<div class="a-specimen"><p class="a-specimen__cap">Синхронізація в верхній панелі: 5 станів</p><div class="a-panel"><div class="a-panel__body a-stack a-stack--sm">
+<div class="a-badges" style="gap:8px">
+<span class="v-sync v-sync--saved"><span class="v-icon v-icon--check" aria-hidden="true"></span>Онлайн · усе збережено</span>
+<span class="v-sync v-sync--syncing"><span class="v-spinner" aria-hidden="true"></span>Синхронізація…</span>
+<span class="v-sync v-sync--pending"><span class="v-icon v-icon--sync" aria-hidden="true"></span>Очікує синхронізації <span class="v-sync__count">2</span></span>
+<span class="v-sync v-sync--offline"><span class="v-icon v-icon--cloud-off" aria-hidden="true"></span>Офлайн · 2 зміни на пристрої</span>
+<span class="v-sync v-sync--error"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Не надіслано · спробувати ще</span>
+</div>
+<p class="a-meta">Пігулка в верхній панелі завжди видима. Вона про цей пристрій; черги інших пристроїв показує панель турніру.</p></div></div></div>
+<div class="a-specimen"><p class="a-specimen__cap">Компʼютер секретаря без інтернету</p><div class="v-alert v-alert--offline" role="status"><span class="v-icon v-icon--cloud-off v-alert__icon" aria-hidden="true"></span><div class="v-alert__content"><p class="v-alert__title">Немає звʼязку з сервером</p><p class="v-alert__text">Зміни зберігаються на цьому компʼютері й надішлються самі. Дані на екрані станом на 14:21.</p></div></div></div>
+<div class="a-specimen"><p class="a-specimen__cap">Немає турніру наживо</p><div class="v-empty a-empty--compact"><svg class="v-empty__art" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 0V90M112 0V90" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" fill="none"/><path d="M60 14 65 28H55Z" style="fill: var(--v-color-accent)"/><g fill="currentColor"><path d="M45 22 50 36H40Z"/><path d="M75 22 80 36H70Z"/><path d="M30 30 35 44H25Z"/><path d="M90 30 95 44H85Z"/><path d="M15 38 20 52H10Z"/><path d="M105 38 110 52H100Z"/><circle cx="60" cy="74" r="10"/></g></svg><p class="v-empty__title">Зараз немає турніру, що триває</p><p class="v-empty__text">Наступний: Зимовий кубок ВФСБ, 12.12.2026, Запоріжжя. Жеребкування ще не опубліковано.</p><div class="v-empty__actions"><a class="v-btn v-btn--secondary" href="lane-draw.html" >Відкрити жеребкування</a></div></div></div>
+<div class="a-specimen"><p class="a-specimen__cap">Перше завантаження (до 2 с)</p><div class="a-panel" aria-busy="true"><span class="v-sr-only">Завантаження…</span><div class="a-panel__head"><span class="v-skeleton v-skeleton--title" style="--v-skeleton-w:40%"></span></div><div class="a-skel-rows"><div><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:60%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:40%"></span></div><div><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:60%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:40%"></span></div><div><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:60%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:40%"></span></div><div><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:60%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:40%"></span></div></div></div></div>
+</div></section>
+</main>
+</div>
+</body>
+</html>

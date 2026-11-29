@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0B3D91" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101D36" media="(prefers-color-scheme: dark)">
+  <title>Бренд ВФСБ · тимчасова тема</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/e-Ukraine-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/e-UkraineHead-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens/fonts.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../assets/vfsb.css">
+  <script src="../assets/mockup.js"></script>
+  <style>
+    /* ---- Guide-only layout (prefix g-). Not part of the design system. ---- */
+    .g-intro { max-width: 46rem; }
+    .g-h3 { margin: var(--v-space-12) 0 var(--v-space-4); }
+    .g-note { max-width: 46rem; color: var(--v-color-text-muted); }
+    .g-banner {
+      display: flex; gap: var(--v-space-3); align-items: flex-start;
+      padding: var(--v-space-3) var(--v-gutter);
+      background: var(--v-color-accent); color: var(--v-color-on-accent);
+      font-size: var(--v-text-sm); line-height: var(--v-leading-sm); font-weight: 500;
+    }
+    .g-banner .v-icon { --v-icon-size: 20px; margin-top: 0; }
+
+    .g-tiles { display: grid; gap: var(--v-space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+    .g-tiles--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+    .g-tile { margin: 0; display: flex; flex-direction: column; gap: var(--v-space-2); min-width: 0; }
+    .g-stage {
+      position: relative; isolation: isolate; display: grid; place-items: center;
+      aspect-ratio: 4 / 3; padding: var(--v-space-6); overflow: hidden;
+      border-radius: var(--v-radius-lg); border: 1px solid var(--v-color-border);
+    }
+    .g-stage > object, .g-stage > .g-logo { position: relative; width: 56%; max-width: 210px; height: auto; aspect-ratio: 1; }
+    .g-stage--lockup { aspect-ratio: auto; min-height: 160px; padding: var(--v-space-8) var(--v-space-6); }
+    .g-stage--lockup > object { width: min(100%, 460px); max-width: none; aspect-ratio: 700 / 120; }
+    .g-tile figcaption { font-size: var(--v-text-sm); line-height: var(--v-leading-sm); color: var(--v-color-text-muted); }
+    .g-tile figcaption strong { color: var(--v-color-text); }
+    .g-bg-light { background: #F5F7FA; }
+    .g-bg-white { background: #FFFFFF; }
+    .g-bg-blue { background: #0B3D91; border-color: transparent; }
+    .g-bg-night { background: #0A1428; border-color: transparent; }
+    .g-bg-yellow { background: #FFD500; border-color: transparent; }
+    .g-bg-photo > .g-photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+    .g-invert { filter: invert(1); }
+
+    .g-hero-logo { display: grid; gap: var(--v-space-6); grid-template-columns: 1fr; align-items: center; }
+    @media (min-width: 768px) { .g-hero-logo { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+    .g-hero-logo__badge { display: grid; place-items: center; padding: var(--v-space-8); background: var(--v-color-surface); border: 1px solid var(--v-color-border); border-radius: var(--v-radius-xl); }
+    .g-hero-logo__badge object { width: min(100%, 360px); aspect-ratio: 1; }
+
+    .g-sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--v-space-6); padding: var(--v-space-6); background: var(--v-color-surface); border: 1px solid var(--v-color-border); border-radius: var(--v-radius-lg); }
+    .g-sizes figure { margin: 0; display: grid; justify-items: center; gap: var(--v-space-2); }
+    .g-sizes figcaption { font-size: var(--v-text-sm); color: var(--v-color-text-muted); font-variant-numeric: tabular-nums; }
+
+    .g-appicon { width: 120px; height: 120px; border-radius: 22.37%; box-shadow: var(--v-shadow-2); }
+    .g-appicon--round { border-radius: 50%; }
+    .g-browser { width: 100%; max-width: 280px; padding: 8px 8px 0; border-radius: 10px 10px 0 0; background: #DCE1E9; }
+    .g-browser__tab { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px 8px 0 0; background: #FFFFFF; color: #151D2B; font-size: 13px; line-height: 16px; }
+    .g-browser__tab img { width: 16px; height: 16px; }
+
+    .g-clearspace { display: grid; place-items: center; padding: var(--v-space-8) var(--v-space-4); background: var(--v-color-surface); border: 1px solid var(--v-color-border); border-radius: var(--v-radius-lg); }
+    .g-clearspace__zone {
+      --d: clamp(140px, 40vw, 200px);
+      position: relative; padding: calc(var(--d) / 4);
+      outline: 2px dashed var(--v-color-primary-text);
+      background-image: repeating-linear-gradient(45deg, rgb(11 61 145 / 0.10) 0 6px, transparent 6px 12px);
+    }
+    .g-clearspace__zone object { display: block; width: var(--d); height: var(--d); border-radius: 50%; background: #FFFFFF; }
+    .g-x { position: absolute; font-weight: 700; font-size: 14px; line-height: 1; color: var(--v-color-primary-text); transform: translate(-50%, -50%); }
+    .g-x--t { left: 50%; top: calc(var(--d) / 8); }
+    .g-x--b { left: 50%; bottom: calc(var(--d) / 8); transform: translate(-50%, 50%); }
+    .g-x--l { top: 50%; left: calc(var(--d) / 8); }
+    .g-x--r { top: 50%; right: calc(var(--d) / 8); transform: translate(50%, -50%); }
+
+    .g-dont .g-stage:not(.g-bg-white) { background: var(--v-color-surface); }
+    code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.875em; padding: 0.1em 0.35em; border-radius: 4px; background: rgb(127 127 127 / 0.16); overflow-wrap: anywhere; }
+    .g-dont__no { display: inline-flex; align-items: center; gap: 4px; margin-right: 4px; color: var(--v-color-error); font-weight: 700; }
+    .g-dont__no .v-icon { --v-icon-size: 16px; }
+
+    .g-swatches { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--v-space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+    .g-swatch { display: flex; flex-direction: column; overflow: hidden; background: var(--v-color-surface); border: 1px solid var(--v-color-border); border-radius: var(--v-radius-md); }
+    .g-swatch__chip { height: 64px; box-shadow: inset 0 -1px 0 rgb(10 20 40 / 0.08); }
+    .g-swatch__info { display: grid; gap: 2px; padding: 8px 10px 10px; font-size: var(--v-text-sm); line-height: var(--v-leading-sm); }
+    .g-swatch__name { font-weight: 700; }
+    .g-swatch__hex { font-variant-numeric: tabular-nums; color: var(--v-color-text-muted); }
+    .g-swatch__ratio { font-variant-numeric: tabular-nums; font-size: var(--v-text-xs); line-height: var(--v-leading-xs); color: var(--v-color-text-muted); }
+    .g-swatch__ratio b { color: var(--v-color-text); }
+    .g-brandpair { display: grid; gap: var(--v-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+    .g-brandchip { display: flex; flex-direction: column; justify-content: space-between; min-height: 180px; padding: var(--v-space-5); border-radius: var(--v-radius-lg); border: 1px solid var(--v-color-border); }
+    .g-brandchip__name { font-family: var(--v-font-display); font-weight: 700; font-size: var(--v-text-xl); line-height: 1.2; }
+    .g-brandchip__meta { font-size: var(--v-text-sm); line-height: var(--v-leading-sm); font-variant-numeric: tabular-nums; }
+
+    .g-pairs th, .g-pairs td { height: 48px; }
+    .g-pair { display: inline-flex; align-items: center; gap: 8px; }
+    .g-pair__sample { display: inline-grid; place-items: center; min-width: 56px; height: 32px; padding: 0 8px; border-radius: 6px; font-weight: 700; font-size: 14px; border: 1px solid rgb(10 20 40 / 0.12); }
+
+    .g-fonts { display: grid; gap: var(--v-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+    .g-font__name { font-size: var(--v-text-sm); color: var(--v-color-text-muted); }
+    .g-font__big { font-size: clamp(3rem, 2rem + 4vw, 5rem); line-height: 1.05; }
+    .g-font__alpha { font-size: var(--v-text-lg); line-height: 1.6; overflow-wrap: anywhere; }
+    .g-scale { display: grid; border-top: 1px solid var(--v-color-border); }
+    .g-scale__row { display: grid; gap: var(--v-space-2) var(--v-space-6); padding: var(--v-space-4) 0; border-bottom: 1px solid var(--v-color-border); }
+    @media (min-width: 768px) { .g-scale__row { grid-template-columns: 220px 1fr; align-items: baseline; } }
+    .g-scale__meta { font-size: var(--v-text-sm); line-height: var(--v-leading-sm); color: var(--v-color-text-muted); font-variant-numeric: tabular-nums; }
+    .g-scale__meta b { display: block; color: var(--v-color-text); }
+    .g-scale__sample { min-width: 0; overflow-wrap: anywhere; }
+    .g-numbers { display: grid; gap: var(--v-space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+    .g-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--v-space-4); max-width: 420px; }
+    .g-figures ol { list-style: none; margin: 0; padding: var(--v-space-3) var(--v-space-4); text-align: right; font-size: var(--v-text-lg); line-height: 1.6; font-weight: 700; background: var(--v-color-surface); border: 1px solid var(--v-color-border); border-radius: var(--v-radius-md); }
+    .g-rules { display: grid; gap: var(--v-space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); list-style: none; margin: 0; padding: 0; }
+    .g-rules li { padding: var(--v-space-4); background: var(--v-color-surface); border: 1px solid var(--v-color-border); border-radius: var(--v-radius-md); }
+    .g-rules b { display: block; margin-bottom: 4px; }
+    .g-specimen { font-family: var(--v-font-display); font-weight: 500; font-size: var(--v-fs-h3); line-height: 1.45; max-width: 44rem; }
+
+    .g-demo { padding: var(--v-space-5); background: var(--v-color-surface); border: 1px solid var(--v-color-border); border-radius: var(--v-radius-lg); }
+    .g-demo--sunken { background: var(--v-color-surface-sunken); }
+    .g-demo-grid { display: grid; gap: var(--v-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+    .g-label { margin-bottom: var(--v-space-3); font-size: var(--v-text-xs); line-height: var(--v-leading-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--v-color-text-muted); }
+
+    .g-entry { max-width: 560px; }
+    .g-entry__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--v-space-2); align-items: center; }
+    .g-phone { max-width: 400px; margin-inline: auto; overflow: hidden; border: 1px solid var(--v-color-border); border-radius: 24px; background: var(--v-color-bg); }
+
+    .g-photos { display: grid; gap: var(--v-space-4); grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .g-photos figure { margin: 0; display: grid; gap: var(--v-space-2); grid-column: span 12; }
+    @media (min-width: 768px) {
+      .g-photos .g-p-wide { grid-column: span 8; }
+      .g-photos .g-p-tall { grid-column: span 4; }
+      .g-photos .g-p-third { grid-column: span 4; }
+    }
+    .g-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--v-radius-lg); }
+    .g-photos .g-r-169 { aspect-ratio: 16 / 9; }
+    .g-photos .g-r-45 { aspect-ratio: 4 / 5; }
+    .g-photos .g-r-11 { aspect-ratio: 1; }
+    .g-photos .g-r-32 { aspect-ratio: 3 / 2; }
+    .g-photos figcaption { font-size: var(--v-text-sm); line-height: var(--v-leading-sm); color: var(--v-color-text-muted); }
+    .g-photos figcaption b { color: var(--v-color-text); }
+    .g-dodont { display: grid; gap: var(--v-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+    .g-dodont ul { margin: 0; padding-left: 1.2em; }
+    .g-dodont li + li { margin-top: 6px; }
+
+    .g-panel { position: relative; overflow: hidden; min-height: 220px; padding: var(--v-space-6); border-radius: var(--v-radius-lg); }
+    .g-panel--night { background-color: #0A1428; color: #FFFFFF; }
+    .g-panel--blue { background-color: #0B3D91; color: #FFFFFF; }
+    .g-panel--light { background-color: var(--v-color-surface); border: 1px solid var(--v-color-border); }
+    .g-300 {
+      position: absolute; right: -0.06em; bottom: -0.22em; margin: 0;
+      font-family: var(--v-font-display); font-weight: 700; font-size: 11rem; line-height: 1;
+      color: transparent; -webkit-text-stroke: 2px rgb(255 214 0 / 0.35); letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums; pointer-events: none; user-select: none;
+    }
+    .g-arrows { width: 100%; max-width: 360px; height: auto; color: #FFFFFF; }
+    .g-motion { display: grid; gap: var(--v-space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+    .g-motion > div { padding: var(--v-space-4); background: var(--v-color-surface); border: 1px solid var(--v-color-border); border-radius: var(--v-radius-md); }
+    .g-motion b { display: block; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body id="top">
+  <a class="v-skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="v-header">
+    <div class="v-container v-header__inner">
+      <a class="v-brand" href="#top" aria-label="ВФСБ, Всеукраїнська федерація спортивного боулінгу: на початок сторінки">
+        <img class="v-brand__mark" src="vfsb-mark.svg" alt="" width="40" height="40">
+        <span class="v-brand__abbr">ВФСБ</span>
+        <span class="v-brand__name">Всеукраїнська федерація спортивного боулінгу</span>
+      </a>
+      <nav class="v-nav" aria-label="Розділи бренд-гайду">
+        <a class="v-nav__link" href="#logo" aria-current="page">Логотип</a>
+        <a class="v-nav__link" href="#colour">Колір</a>
+        <a class="v-nav__link" href="#type">Типографіка</a>
+        <a class="v-nav__link" href="#components">Компоненти</a>
+        <a class="v-nav__link" href="#photo">Фото</a>
+        <a class="v-nav__link" href="#graphics">Графіка</a>
+      </nav>
+      <div class="v-header__actions">
+        <div class="v-lang" role="group" aria-label="Мова сайту">
+          <a href="#top" lang="uk" aria-current="true">УКР</a>
+          <a href="#top" lang="en">ENG</a>
+        </div>
+        <details class="v-menu">
+          <summary class="v-burger" aria-label="Меню">
+            <span class="v-icon v-icon--menu" aria-hidden="true"></span>
+            <span class="v-icon v-icon--x" aria-hidden="true"></span>
+          </summary>
+          <nav class="v-menu__panel" aria-label="Розділи бренд-гайду">
+            <a class="v-menu__link" href="#logo" aria-current="page">Логотип <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="#colour">Колір <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="#type">Типографіка <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="#components">Компоненти <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="#photo">Фото <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="#graphics">Графіка <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <div class="g-banner" role="note">
+    <span class="v-icon v-icon--info" aria-hidden="true"></span>
+    <span><strong>Тимчасова тема.</strong> Ці кольори, шрифти й оновлений знак є пропозицією і чекають затвердження керівництвом федерації. Усі значення змінюються в одному файлі токенів.</span>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="v-hero v-hero--cut" style="--v-hero-pos: 55% 30%; --v-hero-pos-md: 50% 38%;" aria-labelledby="hero-title">
+    <div class="v-hero__media">
+      <img src="../assets/photos/athlete-01.webp" width="1000" height="1500" alt="Спортсменка збірної України в жовтій формі в момент кидка на доріжці" fetchpriority="high">
+    </div>
+    <div class="v-container">
+      <div class="v-hero__content">
+        <div class="v-cluster v-cluster--sm">
+          <span class="v-badge v-badge--accent v-badge--slant">Бренд-гайд</span>
+          <span class="v-badge v-badge--outline" style="--_fg:#FFFFFF; --_bd:rgb(255 255 255 / 0.8);">Версія 0.1 · 29.11.2026</span>
+        </div>
+        <h1 class="v-hero__title" id="hero-title">Енергія гри. <em>Точність</em> рахунку.</h1>
+        <p class="v-hero__lead">Візуальна мова Всеукраїнської федерації спортивного боулінгу для сайту, системи змагань і мобільного застосунку. Синьо-жовта, швидка, а дані завжди на першому місці.</p>
+        <div class="v-hero__actions">
+          <a class="v-btn v-btn--accent v-btn--lg" href="#logo">Логотип</a>
+          <a class="v-btn v-btn--on-dark v-btn--lg" href="#colour">Кольори й токени</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+
+    <!-- ===================== 01 LOGO ===================== -->
+    <section class="v-section" id="logo" aria-labelledby="logo-title">
+      <div class="v-container">
+        <p class="v-overline">01 · Знак</p>
+        <h2 class="v-tick v-mt-2" id="logo-title">Логотип</h2>
+        <p class="v-lead g-intro v-mt-4">Знак федерації, перекреслений начисто. Та сама ідея, що й у 2005 році: кругла емблема, боулер у русі, скошена жовта форма, синє кільце з назвою. Тепер плоский, із силуетом справжнього спортсмена і впізнаваний навіть у 32 пікселях.</p>
+
+        <div class="g-hero-logo v-mt-8">
+          <div class="g-hero-logo__badge">
+            <object data="vfsb-badge.svg" type="image/svg+xml" role="img" aria-label="Емблема Всеукраїнської федерації спортивного боулінгу"><img src="vfsb-mark.svg" alt="Емблема ВФСБ"></object>
+          </div>
+          <div class="v-stack v-stack--md">
+            <div>
+              <h3>Будова</h3>
+              <ul class="v-mt-2" style="padding-left:1.2em">
+                <li><strong>Кільце</strong> синього кольору з назвою федерації шрифтом e-Ukraine Head Bold.</li>
+                <li><strong>Жовта лінія</strong> відділяє кільце від поля: синє й жовте разом, як на прапорі.</li>
+                <li><strong>Паралелограм</strong> нахилений на 20,6° вправо: доріжка й швидкість. Той самий нахил повторюють бейджі, індикатори й декоративні смуги.</li>
+                <li><strong>Боулер</strong>: силует, обведений зі світлини спортсмена федерації у фінальній фазі кидка. Ковзна нога зігнута, задня витягнута назад, мʼяч біля коліна. Голова й мʼяч — два кола, відокремлені тонким просвітом, тож знак читається як піктограма, а не портрет. Ноги виходять за межі паралелограма: рух не вміщається в рамку.</li>
+              </ul>
+            </div>
+            <p class="g-note">Повна емблема від 96 px. Нижче 96 px текст на кільці не читається, тому використовуйте знак без тексту. Опис побудови: <code>designs/brand/logo.md</code>.</p>
+          </div>
+        </div>
+
+        <h3 class="g-h3">Варіанти на різному тлі</h3>
+        <div class="g-tiles">
+          <figure class="g-tile">
+            <div class="g-stage g-bg-light"><object data="vfsb-badge.svg" type="image/svg+xml" role="img" aria-label="Повнокольорова емблема на світлому тлі"></object></div>
+            <figcaption><strong>Повнокольорова</strong> · світле тло #F5F7FA. Основна версія.</figcaption>
+          </figure>
+          <figure class="g-tile">
+            <div class="g-stage g-bg-yellow"><object data="vfsb-badge.svg" type="image/svg+xml" role="img" aria-label="Повнокольорова емблема на жовтому тлі"></object></div>
+            <figcaption><strong>Повнокольорова</strong> · жовте тло #FFD500. Синє кільце тримає форму.</figcaption>
+          </figure>
+          <figure class="g-tile">
+            <div class="g-stage g-bg-blue"><object data="vfsb-badge-inverse.svg" type="image/svg+xml" role="img" aria-label="Інверсна емблема на синьому тлі"></object></div>
+            <figcaption><strong>Інверсна</strong> · синє тло #0B3D91. Кільце прозоре, текст білий.</figcaption>
+          </figure>
+          <figure class="g-tile">
+            <div class="g-stage g-bg-night"><object data="vfsb-badge-inverse.svg" type="image/svg+xml" role="img" aria-label="Інверсна емблема на нічному синьому тлі"></object></div>
+            <figcaption><strong>Інверсна</strong> · нічний синій #0A1428, темна тема.</figcaption>
+          </figure>
+          <figure class="g-tile">
+            <div class="g-stage g-bg-photo">
+              <img class="g-photo" src="../assets/photos/athlete-06.webp" width="1000" height="1500" alt="" loading="lazy" decoding="async" style="object-position: 50% 40%">
+              <object data="vfsb-badge.svg" type="image/svg+xml" role="img" aria-label="Повнокольорова емблема на фотографії"></object>
+            </div>
+            <figcaption><strong>Повнокольорова</strong> · фото. Непрозора емблема читається на будь-якому кадрі.</figcaption>
+          </figure>
+          <figure class="g-tile">
+            <div class="g-stage g-bg-white"><object data="vfsb-badge-mono.svg" type="image/svg+xml" role="img" aria-label="Одноколірна емблема"></object></div>
+            <figcaption><strong>Одноколірна</strong> · печатки, протоколи, тиснення. Один колір фарби.</figcaption>
+          </figure>
+          <figure class="g-tile">
+            <div class="g-stage g-bg-night"><object class="g-invert" data="vfsb-badge-mono.svg" type="image/svg+xml" role="img" aria-label="Одноколірна емблема білим"></object></div>
+            <figcaption><strong>Одноколірна</strong> · білим на темному: гравіювання, вишивка, сувеніри.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="g-h3">Знак без тексту і малі розміри</h3>
+        <div class="g-sizes" aria-label="Знак у розмірах від 96 до 16 пікселів">
+          <figure><img src="vfsb-mark.svg" width="96" height="96" alt=""><figcaption>96 px</figcaption></figure>
+          <figure><img src="vfsb-mark.svg" width="64" height="64" alt=""><figcaption>64 px</figcaption></figure>
+          <figure><img src="vfsb-mark.svg" width="48" height="48" alt=""><figcaption>48 px</figcaption></figure>
+          <figure><img src="vfsb-mark.svg" width="32" height="32" alt=""><figcaption>32 px</figcaption></figure>
+          <figure><img src="vfsb-mark.svg" width="24" height="24" alt=""><figcaption>24 px</figcaption></figure>
+          <figure><img src="favicon.svg" width="16" height="16" alt=""><figcaption>16 px</figcaption></figure>
+        </div>
+
+        <div class="g-tiles v-mt-4">
+          <figure class="g-tile">
+            <div class="g-stage g-bg-light"><img class="g-appicon" src="app-icon.svg" width="120" height="120" alt="Іконка застосунку ВФСБ з маскою iOS"></div>
+            <figcaption><strong>Іконка застосунку</strong> · iOS, заокруглений квадрат.</figcaption>
+          </figure>
+          <figure class="g-tile">
+            <div class="g-stage g-bg-light"><img class="g-appicon g-appicon--round" src="app-icon.svg" width="120" height="120" alt="Іконка застосунку ВФСБ з круглою маскою Android"></div>
+            <figcaption><strong>Іконка застосунку</strong> · Android, кругла маска. Усе важливе в безпечній зоні 66/108.</figcaption>
+          </figure>
+          <figure class="g-tile">
+            <div class="g-stage g-bg-light">
+              <div class="g-browser"><div class="g-browser__tab"><img src="favicon.svg" width="16" height="16" alt=""><span>ВФСБ · Календар турнірів</span></div></div>
+            </div>
+            <figcaption><strong>Фавікон</strong> · SVG, синє коло видно і на світлій, і на темній вкладці.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="g-h3">Горизонтальний блок для шапки</h3>
+        <div class="g-tiles g-tiles--wide">
+          <figure class="g-tile">
+            <div class="g-stage g-stage--lockup g-bg-white"><object data="vfsb-lockup-horizontal.svg" type="image/svg+xml" role="img" aria-label="ВФСБ, Всеукраїнська федерація спортивного боулінгу"></object></div>
+            <figcaption><strong>Світле тло</strong> · документи, сторінки партнерів, світла шапка.</figcaption>
+          </figure>
+          <figure class="g-tile">
+            <div class="g-stage g-stage--lockup g-bg-blue"><object data="vfsb-lockup-horizontal-inverse.svg" type="image/svg+xml" role="img" aria-label="ВФСБ, Всеукраїнська федерація спортивного боулінгу, інверсна версія"></object></div>
+            <figcaption><strong>Синє або темне тло</strong> · шапка сайту, футер. На телефоні в шапці лишається знак і «ВФСБ».</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="g-h3">Охоронне поле і мінімальні розміри</h3>
+        <div class="g-demo-grid">
+          <div class="g-clearspace">
+            <div class="g-clearspace__zone">
+              <object data="vfsb-badge.svg" type="image/svg+xml" role="img" aria-label="Емблема з охоронним полем"></object>
+              <span class="g-x g-x--t" aria-hidden="true">x</span>
+              <span class="g-x g-x--b" aria-hidden="true">x</span>
+              <span class="g-x g-x--l" aria-hidden="true">x</span>
+              <span class="g-x g-x--r" aria-hidden="true">x</span>
+            </div>
+          </div>
+          <div class="v-stack">
+            <p><strong>x = ¼ діаметра емблеми.</strong> У цьому полі немає тексту, інших знаків і країв фото. Для горизонтального блоку x = ½ висоти знака.</p>
+            <div class="v-table-wrap">
+              <table class="v-table v-table--compact">
+                <caption class="v-sr-only">Мінімальні розміри знака</caption>
+                <thead><tr><th scope="col">Версія</th><th scope="col" class="is-num">Екран</th><th scope="col" class="is-num">Друк</th></tr></thead>
+                <tbody>
+                  <tr><td>Повна емблема</td><td class="is-num">96 px</td><td class="is-num">25 мм</td></tr>
+                  <tr><td>Знак без тексту</td><td class="is-num">24 px</td><td class="is-num">8 мм</td></tr>
+                  <tr><td>Фавікон</td><td class="is-num">16 px</td><td class="is-num">—</td></tr>
+                  <tr><td>Горизонтальний блок, висота</td><td class="is-num">32 px</td><td class="is-num">10 мм</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="g-h3">Так не можна</h3>
+        <div class="g-tiles">
+          <figure class="g-tile g-dont">
+            <div class="g-stage"><img class="g-logo" src="vfsb-mark.svg" alt="" style="transform: scaleX(1.45)"></div>
+            <figcaption><span class="g-dont__no"><span class="v-icon v-icon--x" aria-hidden="true"></span>Не можна</span> розтягувати чи стискати знак.</figcaption>
+          </figure>
+          <figure class="g-tile g-dont">
+            <div class="g-stage"><img class="g-logo" src="vfsb-mark.svg" alt="" style="filter: hue-rotate(150deg) saturate(1.3)"></div>
+            <figcaption><span class="g-dont__no"><span class="v-icon v-icon--x" aria-hidden="true"></span>Не можна</span> змінювати кольори, навіть «під подію».</figcaption>
+          </figure>
+          <figure class="g-tile g-dont">
+            <div class="g-stage"><img class="g-logo" src="vfsb-mark.svg" alt="" style="transform: rotate(-24deg)"></div>
+            <figcaption><span class="g-dont__no"><span class="v-icon v-icon--x" aria-hidden="true"></span>Не можна</span> повертати: нахил уже закладений у знак.</figcaption>
+          </figure>
+          <figure class="g-tile g-dont">
+            <div class="g-stage"><img class="g-logo" src="vfsb-mark.svg" alt="" style="filter: drop-shadow(8px 10px 0 #FFD500) drop-shadow(0 0 14px rgb(0 0 0 / 0.55))"></div>
+            <figcaption><span class="g-dont__no"><span class="v-icon v-icon--x" aria-hidden="true"></span>Не можна</span> додавати тіні, обведення, градієнти й об’єм.</figcaption>
+          </figure>
+          <figure class="g-tile g-dont">
+            <div class="g-stage g-bg-white"><object data="vfsb-badge-inverse.svg" type="image/svg+xml" role="img" aria-label="Неправильно: інверсна емблема на білому тлі"></object></div>
+            <figcaption><span class="g-dont__no"><span class="v-icon v-icon--x" aria-hidden="true"></span>Не можна</span> ставити інверсну версію на світле тло: зникає текст.</figcaption>
+          </figure>
+          <figure class="g-tile g-dont">
+            <div class="g-stage"><img class="g-logo" src="vfsb-mark.svg" alt="" style="width:40%; padding:10px; border:6px solid #D4241C; border-radius:18px; box-sizing:content-box"></div>
+            <figcaption><span class="g-dont__no"><span class="v-icon v-icon--x" aria-hidden="true"></span>Не можна</span> вкладати знак у рамки чи плашки іншої форми.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 COLOUR ===================== -->
+    <section class="v-section v-section--surface" id="colour" aria-labelledby="colour-title">
+      <div class="v-container">
+        <p class="v-overline">02 · Колір</p>
+        <h2 class="v-tick v-mt-2" id="colour-title">Колір</h2>
+        <p class="v-lead g-intro v-mt-4">Сучасні синій і жовтий: національні кольори, різкіші й насиченіші. Синій несе довіру й офіційність, жовтий дає енергію й акценти. Жовтий ніколи не буває кольором тексту на світлому тлі: тільки заливкою з темним текстом.</p>
+
+        <div class="g-brandpair v-mt-8">
+          <div class="g-brandchip" style="background:#0B3D91; color:#FFFFFF; border-color:transparent">
+            <span class="g-brandchip__name">Синій ВФСБ</span>
+            <span class="g-brandchip__meta">#0B3D91 · blue-700<br><span data-fg="#FFFFFF" data-bg="#0B3D91" data-ratio="10.04">білий текст 10,04 : 1 · AAA</span></span>
+          </div>
+          <div class="g-brandchip" style="background:#FFD500; color:#0A1428; border-color:transparent">
+            <span class="g-brandchip__name">Жовтий ВФСБ</span>
+            <span class="g-brandchip__meta">#FFD500 · yellow-400<br><span data-fg="#0A1428" data-bg="#FFD500" data-ratio="12.91">нічний текст 12,91 : 1 · AAA</span></span>
+          </div>
+          <div class="g-brandchip" style="background:#0A1428; color:#FFFFFF; border-color:transparent">
+            <span class="g-brandchip__name">Нічний синій</span>
+            <span class="g-brandchip__meta">#0A1428 · night-900 · тло темної теми<br><span data-fg="#EEF2F8" data-bg="#0A1428" data-ratio="16.34">текст 16,34 : 1 · AAA</span></span>
+          </div>
+          <div class="g-brandchip" style="background:#F5F7FA; color:#151D2B">
+            <span class="g-brandchip__name">Світле тло</span>
+            <span class="g-brandchip__meta">#F5F7FA · neutral-50 · тло світлої теми<br><span data-fg="#151D2B" data-bg="#F5F7FA" data-ratio="15.74">текст 15,74 : 1 · AAA</span></span>
+          </div>
+        </div>
+
+        <p class="g-note v-mt-8">Під кожним кольором: контраст із білим (<b>Б</b>, #FFFFFF) і з нічним синім (<b>Н</b>, #0A1428), формула WCAG 2.x, округлення вниз. AAA ≥ 7, AA ≥ 4,5 для тексту, «18+» ≥ 3 (великий текст від 24 px або 18,66 px жирним, межі елементів), «—» лише заливка чи декор.</p>
+
+        <h3 class="g-h3">Синій</h3>
+        <ul class="g-swatches">
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#EDF2FB"></span><span class="g-swatch__info"><span class="g-swatch__name">blue-50</span><span class="g-swatch__hex">#EDF2FB</span><span class="g-swatch__ratio" data-fg="#EDF2FB" data-bg="#FFFFFF" data-ratio="1.12">Б 1,12 · —</span><span class="g-swatch__ratio" data-fg="#EDF2FB" data-bg="#0A1428" data-ratio="16.34">Н <b>16,34 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#D6E2F7"></span><span class="g-swatch__info"><span class="g-swatch__name">blue-100</span><span class="g-swatch__hex">#D6E2F7</span><span class="g-swatch__ratio" data-fg="#D6E2F7" data-bg="#FFFFFF" data-ratio="1.30">Б 1,30 · —</span><span class="g-swatch__ratio" data-fg="#D6E2F7" data-bg="#0A1428" data-ratio="14.06">Н <b>14,06 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#ADC4EE"></span><span class="g-swatch__info"><span class="g-swatch__name">blue-200</span><span class="g-swatch__hex">#ADC4EE</span><span class="g-swatch__ratio" data-fg="#ADC4EE" data-bg="#FFFFFF" data-ratio="1.76">Б 1,76 · —</span><span class="g-swatch__ratio" data-fg="#ADC4EE" data-bg="#0A1428" data-ratio="10.41">Н <b>10,41 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#8FB0EA"></span><span class="g-swatch__info"><span class="g-swatch__name">blue-300</span><span class="g-swatch__hex">#8FB0EA</span><span class="g-swatch__ratio" data-fg="#8FB0EA" data-bg="#FFFFFF" data-ratio="2.19">Б 2,19 · —</span><span class="g-swatch__ratio" data-fg="#8FB0EA" data-bg="#0A1428" data-ratio="8.36">Н <b>8,36 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#5A84D4"></span><span class="g-swatch__info"><span class="g-swatch__name">blue-400</span><span class="g-swatch__hex">#5A84D4</span><span class="g-swatch__ratio" data-fg="#5A84D4" data-bg="#FFFFFF" data-ratio="3.69">Б 3,69 · 18+</span><span class="g-swatch__ratio" data-fg="#5A84D4" data-bg="#0A1428" data-ratio="4.97">Н <b>4,97 · AA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#3565C2"></span><span class="g-swatch__info"><span class="g-swatch__name">blue-500</span><span class="g-swatch__hex">#3565C2</span><span class="g-swatch__ratio" data-fg="#3565C2" data-bg="#FFFFFF" data-ratio="5.53">Б <b>5,53 · AA</b></span><span class="g-swatch__ratio" data-fg="#3565C2" data-bg="#0A1428" data-ratio="3.31">Н 3,31 · 18+</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#1F4EA6"></span><span class="g-swatch__info"><span class="g-swatch__name">blue-600</span><span class="g-swatch__hex">#1F4EA6</span><span class="g-swatch__ratio" data-fg="#1F4EA6" data-bg="#FFFFFF" data-ratio="7.78">Б <b>7,78 · AAA</b></span><span class="g-swatch__ratio" data-fg="#1F4EA6" data-bg="#0A1428" data-ratio="2.35">Н 2,35 · —</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#0B3D91"></span><span class="g-swatch__info"><span class="g-swatch__name">blue-700 · бренд</span><span class="g-swatch__hex">#0B3D91</span><span class="g-swatch__ratio" data-fg="#0B3D91" data-bg="#FFFFFF" data-ratio="10.04">Б <b>10,04 · AAA</b></span><span class="g-swatch__ratio" data-fg="#0B3D91" data-bg="#0A1428" data-ratio="1.82">Н 1,82 · —</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#0A3074"></span><span class="g-swatch__info"><span class="g-swatch__name">blue-800</span><span class="g-swatch__hex">#0A3074</span><span class="g-swatch__ratio" data-fg="#0A3074" data-bg="#FFFFFF" data-ratio="12.44">Б <b>12,44 · AAA</b></span><span class="g-swatch__ratio" data-fg="#0A3074" data-bg="#0A1428" data-ratio="1.47">Н 1,47 · —</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#0A2354"></span><span class="g-swatch__info"><span class="g-swatch__name">blue-900</span><span class="g-swatch__hex">#0A2354</span><span class="g-swatch__ratio" data-fg="#0A2354" data-bg="#FFFFFF" data-ratio="15.20">Б <b>15,20 · AAA</b></span><span class="g-swatch__ratio" data-fg="#0A2354" data-bg="#0A1428" data-ratio="1.20">Н 1,20 · —</span></span></li>
+        </ul>
+
+        <h3 class="g-h3">Жовтий</h3>
+        <ul class="g-swatches">
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#FFFBE6"></span><span class="g-swatch__info"><span class="g-swatch__name">yellow-50</span><span class="g-swatch__hex">#FFFBE6</span><span class="g-swatch__ratio" data-fg="#FFFBE6" data-bg="#FFFFFF" data-ratio="1.03">Б 1,03 · —</span><span class="g-swatch__ratio" data-fg="#FFFBE6" data-bg="#0A1428" data-ratio="17.65">Н <b>17,65 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#FFF4CC"></span><span class="g-swatch__info"><span class="g-swatch__name">yellow-100</span><span class="g-swatch__hex">#FFF4CC</span><span class="g-swatch__ratio" data-fg="#FFF4CC" data-bg="#FFFFFF" data-ratio="1.10">Б 1,10 · —</span><span class="g-swatch__ratio" data-fg="#FFF4CC" data-bg="#0A1428" data-ratio="16.67">Н <b>16,67 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#FFEA99"></span><span class="g-swatch__info"><span class="g-swatch__name">yellow-200</span><span class="g-swatch__hex">#FFEA99</span><span class="g-swatch__ratio" data-fg="#FFEA99" data-bg="#FFFFFF" data-ratio="1.20">Б 1,20 · —</span><span class="g-swatch__ratio" data-fg="#FFEA99" data-bg="#0A1428" data-ratio="15.28">Н <b>15,28 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#FFE066"></span><span class="g-swatch__info"><span class="g-swatch__name">yellow-300</span><span class="g-swatch__hex">#FFE066</span><span class="g-swatch__ratio" data-fg="#FFE066" data-bg="#FFFFFF" data-ratio="1.30">Б 1,30 · —</span><span class="g-swatch__ratio" data-fg="#FFE066" data-bg="#0A1428" data-ratio="14.08">Н <b>14,08 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#FFD500"></span><span class="g-swatch__info"><span class="g-swatch__name">yellow-400 · бренд</span><span class="g-swatch__hex">#FFD500</span><span class="g-swatch__ratio" data-fg="#FFD500" data-bg="#FFFFFF" data-ratio="1.42">Б 1,42 · —</span><span class="g-swatch__ratio" data-fg="#FFD500" data-bg="#0A1428" data-ratio="12.91">Н <b>12,91 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#E6BF00"></span><span class="g-swatch__info"><span class="g-swatch__name">yellow-500</span><span class="g-swatch__hex">#E6BF00</span><span class="g-swatch__ratio" data-fg="#E6BF00" data-bg="#FFFFFF" data-ratio="1.77">Б 1,77 · —</span><span class="g-swatch__ratio" data-fg="#E6BF00" data-bg="#0A1428" data-ratio="10.33">Н <b>10,33 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#B39200"></span><span class="g-swatch__info"><span class="g-swatch__name">yellow-600</span><span class="g-swatch__hex">#B39200</span><span class="g-swatch__ratio" data-fg="#B39200" data-bg="#FFFFFF" data-ratio="2.98">Б 2,98 · —</span><span class="g-swatch__ratio" data-fg="#B39200" data-bg="#0A1428" data-ratio="6.14">Н <b>6,14 · AA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#7A5E00"></span><span class="g-swatch__info"><span class="g-swatch__name">yellow-700 · текст</span><span class="g-swatch__hex">#7A5E00</span><span class="g-swatch__ratio" data-fg="#7A5E00" data-bg="#FFFFFF" data-ratio="6.12">Б <b>6,12 · AA</b></span><span class="g-swatch__ratio" data-fg="#7A5E00" data-bg="#0A1428" data-ratio="2.99">Н 2,99 · —</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#5C4600"></span><span class="g-swatch__info"><span class="g-swatch__name">yellow-800</span><span class="g-swatch__hex">#5C4600</span><span class="g-swatch__ratio" data-fg="#5C4600" data-bg="#FFFFFF" data-ratio="9.00">Б <b>9,00 · AAA</b></span><span class="g-swatch__ratio" data-fg="#5C4600" data-bg="#0A1428" data-ratio="2.03">Н 2,03 · —</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#3D2F00"></span><span class="g-swatch__info"><span class="g-swatch__name">yellow-900</span><span class="g-swatch__hex">#3D2F00</span><span class="g-swatch__ratio" data-fg="#3D2F00" data-bg="#FFFFFF" data-ratio="13.08">Б <b>13,08 · AAA</b></span><span class="g-swatch__ratio" data-fg="#3D2F00" data-bg="#0A1428" data-ratio="1.40">Н 1,40 · —</span></span></li>
+        </ul>
+
+        <h3 class="g-h3">Нейтральні й нічні</h3>
+        <ul class="g-swatches">
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#FFFFFF"></span><span class="g-swatch__info"><span class="g-swatch__name">neutral-0</span><span class="g-swatch__hex">#FFFFFF</span><span class="g-swatch__ratio">Б 1,00 · —</span><span class="g-swatch__ratio" data-fg="#FFFFFF" data-bg="#0A1428" data-ratio="18.36">Н <b>18,36 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#F5F7FA"></span><span class="g-swatch__info"><span class="g-swatch__name">neutral-50</span><span class="g-swatch__hex">#F5F7FA</span><span class="g-swatch__ratio" data-fg="#F5F7FA" data-bg="#FFFFFF" data-ratio="1.07">Б 1,07 · —</span><span class="g-swatch__ratio" data-fg="#F5F7FA" data-bg="#0A1428" data-ratio="17.11">Н <b>17,11 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#EBEEF3"></span><span class="g-swatch__info"><span class="g-swatch__name">neutral-100</span><span class="g-swatch__hex">#EBEEF3</span><span class="g-swatch__ratio" data-fg="#EBEEF3" data-bg="#FFFFFF" data-ratio="1.16">Б 1,16 · —</span><span class="g-swatch__ratio" data-fg="#EBEEF3" data-bg="#0A1428" data-ratio="15.78">Н <b>15,78 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#DCE1E9"></span><span class="g-swatch__info"><span class="g-swatch__name">neutral-200</span><span class="g-swatch__hex">#DCE1E9</span><span class="g-swatch__ratio" data-fg="#DCE1E9" data-bg="#FFFFFF" data-ratio="1.31">Б 1,31 · —</span><span class="g-swatch__ratio" data-fg="#DCE1E9" data-bg="#0A1428" data-ratio="13.98">Н <b>13,98 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#BEC6D3"></span><span class="g-swatch__info"><span class="g-swatch__name">neutral-300</span><span class="g-swatch__hex">#BEC6D3</span><span class="g-swatch__ratio" data-fg="#BEC6D3" data-bg="#FFFFFF" data-ratio="1.72">Б 1,72 · —</span><span class="g-swatch__ratio" data-fg="#BEC6D3" data-bg="#0A1428" data-ratio="10.67">Н <b>10,67 · AAA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#7D8AA0"></span><span class="g-swatch__info"><span class="g-swatch__name">neutral-400 · межі</span><span class="g-swatch__hex">#7D8AA0</span><span class="g-swatch__ratio" data-fg="#7D8AA0" data-bg="#FFFFFF" data-ratio="3.49">Б 3,49 · 18+</span><span class="g-swatch__ratio" data-fg="#7D8AA0" data-bg="#0A1428" data-ratio="5.25">Н <b>5,25 · AA</b></span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#5F6C82"></span><span class="g-swatch__info"><span class="g-swatch__name">neutral-500</span><span class="g-swatch__hex">#5F6C82</span><span class="g-swatch__ratio" data-fg="#5F6C82" data-bg="#FFFFFF" data-ratio="5.31">Б <b>5,31 · AA</b></span><span class="g-swatch__ratio" data-fg="#5F6C82" data-bg="#0A1428" data-ratio="3.45">Н 3,45 · 18+</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#4C586C"></span><span class="g-swatch__info"><span class="g-swatch__name">neutral-600</span><span class="g-swatch__hex">#4C586C</span><span class="g-swatch__ratio" data-fg="#4C586C" data-bg="#FFFFFF" data-ratio="7.19">Б <b>7,19 · AAA</b></span><span class="g-swatch__ratio" data-fg="#4C586C" data-bg="#0A1428" data-ratio="2.55">Н 2,55 · —</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#364152"></span><span class="g-swatch__info"><span class="g-swatch__name">neutral-700</span><span class="g-swatch__hex">#364152</span><span class="g-swatch__ratio" data-fg="#364152" data-bg="#FFFFFF" data-ratio="10.32">Б <b>10,32 · AAA</b></span><span class="g-swatch__ratio" data-fg="#364152" data-bg="#0A1428" data-ratio="1.77">Н 1,77 · —</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#232D3D"></span><span class="g-swatch__info"><span class="g-swatch__name">neutral-800</span><span class="g-swatch__hex">#232D3D</span><span class="g-swatch__ratio" data-fg="#232D3D" data-bg="#FFFFFF" data-ratio="13.86">Б <b>13,86 · AAA</b></span><span class="g-swatch__ratio" data-fg="#232D3D" data-bg="#0A1428" data-ratio="1.32">Н 1,32 · —</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#151D2B"></span><span class="g-swatch__info"><span class="g-swatch__name">neutral-900 · текст</span><span class="g-swatch__hex">#151D2B</span><span class="g-swatch__ratio" data-fg="#151D2B" data-bg="#FFFFFF" data-ratio="16.90">Б <b>16,90 · AAA</b></span><span class="g-swatch__ratio" data-fg="#151D2B" data-bg="#0A1428" data-ratio="1.08">Н 1,08 · —</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#101D36"></span><span class="g-swatch__info"><span class="g-swatch__name">night-800 · поверхня</span><span class="g-swatch__hex">#101D36</span><span class="g-swatch__ratio" data-fg="#101D36" data-bg="#FFFFFF" data-ratio="16.78">Б <b>16,78 · AAA</b></span><span class="g-swatch__ratio" data-fg="#101D36" data-bg="#0A1428" data-ratio="1.09">Н 1,09 · —</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#172846"></span><span class="g-swatch__info"><span class="g-swatch__name">night-700 · підняте</span><span class="g-swatch__hex">#172846</span><span class="g-swatch__ratio" data-fg="#172846" data-bg="#FFFFFF" data-ratio="14.70">Б <b>14,70 · AAA</b></span><span class="g-swatch__ratio" data-fg="#172846" data-bg="#0A1428" data-ratio="1.24">Н 1,24 · —</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#24365A"></span><span class="g-swatch__info"><span class="g-swatch__name">night-600 · лінії</span><span class="g-swatch__hex">#24365A</span><span class="g-swatch__ratio" data-fg="#24365A" data-bg="#FFFFFF" data-ratio="11.99">Б <b>11,99 · AAA</b></span><span class="g-swatch__ratio" data-fg="#24365A" data-bg="#0A1428" data-ratio="1.53">Н 1,53 · —</span></span></li>
+          <li class="g-swatch"><span class="g-swatch__chip" style="background:#6A7DA3"></span><span class="g-swatch__info"><span class="g-swatch__name">night-400 · межі</span><span class="g-swatch__hex">#6A7DA3</span><span class="g-swatch__ratio" data-fg="#6A7DA3" data-bg="#FFFFFF" data-ratio="4.13">Б 4,13 · 18+</span><span class="g-swatch__ratio" data-fg="#6A7DA3" data-bg="#0A1428" data-ratio="4.43">Н 4,43 · 18+</span></span></li>
+        </ul>
+
+        <h3 class="g-h3">Ролі та контраст</h3>
+        <p class="g-note">Компоненти використовують лише ролі (<code>--v-color-*</code>). Значення ролей різні у світлій і темній темі; таблиця показує пари, які реально трапляються в інтерфейсі.</p>
+        <div class="g-demo-grid v-mt-4">
+          <div class="v-table-wrap v-light" tabindex="0" role="region" aria-label="Контраст ролей, світла тема">
+            <table class="v-table v-table--compact g-pairs">
+              <caption>Світла тема</caption>
+              <thead><tr><th scope="col">Роль</th><th scope="col">Пара</th><th scope="col" class="is-num">Контраст</th></tr></thead>
+              <tbody>
+                <tr><td>Текст</td><td><span class="g-pair__sample" style="background:#F5F7FA;color:#151D2B">Аа</span></td><td class="is-num" data-fg="#151D2B" data-bg="#F5F7FA" data-ratio="15.74">15,74</td></tr>
+                <tr><td>Приглушений текст</td><td><span class="g-pair__sample" style="background:#F5F7FA;color:#4C586C">Аа</span></td><td class="is-num" data-fg="#4C586C" data-bg="#F5F7FA" data-ratio="6.70">6,70</td></tr>
+                <tr><td>Допоміжний текст</td><td><span class="g-pair__sample" style="background:#F5F7FA;color:#5F6C82">Аа</span></td><td class="is-num" data-fg="#5F6C82" data-bg="#F5F7FA" data-ratio="4.94">4,94</td></tr>
+                <tr><td>Основна кнопка</td><td><span class="g-pair__sample" style="background:#0B3D91;color:#FFFFFF">Аа</span></td><td class="is-num" data-fg="#FFFFFF" data-bg="#0B3D91" data-ratio="10.04">10,04</td></tr>
+                <tr><td>Акцентна кнопка</td><td><span class="g-pair__sample" style="background:#FFD500;color:#0A1428">Аа</span></td><td class="is-num" data-fg="#0A1428" data-bg="#FFD500" data-ratio="12.91">12,91</td></tr>
+                <tr><td>Жовтий як текст</td><td><span class="g-pair__sample" style="background:#FFFFFF;color:#7A5E00">Аа</span></td><td class="is-num" data-fg="#7A5E00" data-bg="#FFFFFF" data-ratio="6.12">6,12</td></tr>
+                <tr><td>Межа поля вводу</td><td><span class="g-pair__sample" style="background:#FFFFFF;border:2px solid #7D8AA0;color:#151D2B">—</span></td><td class="is-num" data-fg="#7D8AA0" data-bg="#FFFFFF" data-ratio="3.49">3,49</td></tr>
+                <tr><td>Фокус</td><td><span class="g-pair__sample" style="background:#FFFFFF;outline:3px solid #1F4EA6;color:#151D2B">Аа</span></td><td class="is-num" data-fg="#1F4EA6" data-bg="#FFFFFF" data-ratio="7.78">7,78</td></tr>
+                <tr><td>Успіх, рейтинг ▲</td><td><span class="g-pair__sample" style="background:#FFFFFF;color:#12774A">Аа</span></td><td class="is-num" data-fg="#12774A" data-bg="#FFFFFF" data-ratio="5.58">5,58</td></tr>
+                <tr><td>Попередження</td><td><span class="g-pair__sample" style="background:#FFF4CC;color:#7A5E00">Аа</span></td><td class="is-num" data-fg="#7A5E00" data-bg="#FFF4CC" data-ratio="5.56">5,56</td></tr>
+                <tr><td>Помилка, рейтинг ▼</td><td><span class="g-pair__sample" style="background:#FFFFFF;color:#B42318">Аа</span></td><td class="is-num" data-fg="#B42318" data-bg="#FFFFFF" data-ratio="6.57">6,57</td></tr>
+                <tr><td>Інформація</td><td><span class="g-pair__sample" style="background:#FFFFFF;color:#0B6E99">Аа</span></td><td class="is-num" data-fg="#0B6E99" data-bg="#FFFFFF" data-ratio="5.66">5,66</td></tr>
+                <tr><td>Наживо</td><td><span class="g-pair__sample" style="background:#D4241C;color:#FFFFFF">Аа</span></td><td class="is-num" data-fg="#FFFFFF" data-bg="#D4241C" data-ratio="5.16">5,16</td></tr>
+                <tr><td>Офлайн</td><td><span class="g-pair__sample" style="background:#EBEEF3;color:#4C586C">Аа</span></td><td class="is-num" data-fg="#4C586C" data-bg="#EBEEF3" data-ratio="6.18">6,18</td></tr>
+                <tr><td>Очікує синхронізації</td><td><span class="g-pair__sample" style="background:#FEF0E6;color:#B54708">Аа</span></td><td class="is-num" data-fg="#B54708" data-bg="#FEF0E6" data-ratio="4.86">4,86</td></tr>
+                <tr><td>Шапка: індикатор</td><td><span class="g-pair__sample" style="background:#0B3D91;color:#FFD500">▬</span></td><td class="is-num" data-fg="#FFD500" data-bg="#0B3D91" data-ratio="7.06">7,06</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="v-table-wrap v-dark" tabindex="0" role="region" aria-label="Контраст ролей, темна тема">
+            <table class="v-table v-table--compact g-pairs">
+              <caption>Темна тема</caption>
+              <thead><tr><th scope="col">Роль</th><th scope="col">Пара</th><th scope="col" class="is-num">Контраст</th></tr></thead>
+              <tbody>
+                <tr><td>Текст</td><td><span class="g-pair__sample" style="background:#0A1428;color:#EEF2F8">Аа</span></td><td class="is-num" data-fg="#EEF2F8" data-bg="#0A1428" data-ratio="16.34">16,34</td></tr>
+                <tr><td>Текст на поверхні</td><td><span class="g-pair__sample" style="background:#101D36;color:#EEF2F8">Аа</span></td><td class="is-num" data-fg="#EEF2F8" data-bg="#101D36" data-ratio="14.94">14,94</td></tr>
+                <tr><td>Приглушений текст</td><td><span class="g-pair__sample" style="background:#101D36;color:#A5B2C8">Аа</span></td><td class="is-num" data-fg="#A5B2C8" data-bg="#101D36" data-ratio="7.83">7,83</td></tr>
+                <tr><td>Допоміжний текст</td><td><span class="g-pair__sample" style="background:#101D36;color:#8794AD">Аа</span></td><td class="is-num" data-fg="#8794AD" data-bg="#101D36" data-ratio="5.49">5,49</td></tr>
+                <tr><td>Посилання</td><td><span class="g-pair__sample" style="background:#0A1428;color:#8FB0EA">Аа</span></td><td class="is-num" data-fg="#8FB0EA" data-bg="#0A1428" data-ratio="8.36">8,36</td></tr>
+                <tr><td>Основна кнопка</td><td><span class="g-pair__sample" style="background:#3565C2;color:#FFFFFF">Аа</span></td><td class="is-num" data-fg="#FFFFFF" data-bg="#3565C2" data-ratio="5.53">5,53</td></tr>
+                <tr><td>Жовтий як текст</td><td><span class="g-pair__sample" style="background:#101D36;color:#FFD500">Аа</span></td><td class="is-num" data-fg="#FFD500" data-bg="#101D36" data-ratio="11.80">11,80</td></tr>
+                <tr><td>Межа поля вводу</td><td><span class="g-pair__sample" style="background:#101D36;border:2px solid #6A7DA3;color:#EEF2F8">—</span></td><td class="is-num" data-fg="#6A7DA3" data-bg="#101D36" data-ratio="4.05">4,05</td></tr>
+                <tr><td>Фокус</td><td><span class="g-pair__sample" style="background:#0A1428;outline:3px solid #FFD500;color:#EEF2F8">Аа</span></td><td class="is-num" data-fg="#FFD500" data-bg="#0A1428" data-ratio="12.91">12,91</td></tr>
+                <tr><td>Успіх, рейтинг ▲</td><td><span class="g-pair__sample" style="background:#0A1428;color:#4CC38A">Аа</span></td><td class="is-num" data-fg="#4CC38A" data-bg="#0A1428" data-ratio="8.28">8,28</td></tr>
+                <tr><td>Помилка, рейтинг ▼</td><td><span class="g-pair__sample" style="background:#0A1428;color:#FF7A6E">Аа</span></td><td class="is-num" data-fg="#FF7A6E" data-bg="#0A1428" data-ratio="7.22">7,22</td></tr>
+                <tr><td>Інформація</td><td><span class="g-pair__sample" style="background:#0A1428;color:#6CB4E8">Аа</span></td><td class="is-num" data-fg="#6CB4E8" data-bg="#0A1428" data-ratio="8.15">8,15</td></tr>
+                <tr><td>Наживо, текст</td><td><span class="g-pair__sample" style="background:#101D36;color:#FF5A4F">Аа</span></td><td class="is-num" data-fg="#FF5A4F" data-bg="#101D36" data-ratio="5.45">5,45</td></tr>
+                <tr><td>Очікує синхронізації</td><td><span class="g-pair__sample" style="background:#0A1428;color:#FFA25C">Аа</span></td><td class="is-num" data-fg="#FFA25C" data-bg="#0A1428" data-ratio="9.24">9,24</td></tr>
+                <tr><td>Офлайн</td><td><span class="g-pair__sample" style="background:#172846;color:#A5B2C8">Аа</span></td><td class="is-num" data-fg="#A5B2C8" data-bg="#172846" data-ratio="6.86">6,86</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="g-h3">Стани змагань, медалі, зміна рейтингу</h3>
+        <p class="g-note">Колір ніколи не працює сам: кожен стан має слово, а більшість ще й значок чи форму. Медаль завжди містить номер місця, а для читачів екрана ще й назву металу.</p>
+        <div class="g-demo-grid v-mt-4">
+          <div class="g-demo">
+            <p class="g-label">Стан результатів</p>
+            <div class="v-cluster">
+              <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+              <span class="v-badge v-badge--final"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційно</span>
+              <span class="v-badge v-badge--preliminary"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Попередньо</span>
+              <span class="v-badge v-badge--locked"><span class="v-icon v-icon--lock" aria-hidden="true"></span>Закрито</span>
+            </div>
+            <p class="g-label v-mt-6">Звʼязок і збереження</p>
+            <div class="v-cluster">
+              <span class="v-badge v-badge--offline"><span class="v-icon v-icon--cloud-off" aria-hidden="true"></span>Офлайн</span>
+              <span class="v-badge v-badge--pending"><span class="v-icon v-icon--sync" aria-hidden="true"></span>Очікує синхронізації</span>
+              <span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Збережено</span>
+            </div>
+          </div>
+          <div class="g-demo">
+            <p class="g-label">Медалі (метал + номер + назва)</p>
+            <div class="v-cluster v-cluster--lg">
+              <span class="v-medal-label"><span class="v-medal v-medal--gold v-medal--lg">1</span>Золото</span>
+              <span class="v-medal-label"><span class="v-medal v-medal--silver v-medal--lg">2</span>Срібло</span>
+              <span class="v-medal-label"><span class="v-medal v-medal--bronze v-medal--lg">3</span>Бронза</span>
+            </div>
+            <p class="v-small v-muted v-mt-2"><span data-fg="#151D2B" data-bg="#E8B10E" data-ratio="8.63">золото 8,63</span> · <span data-fg="#151D2B" data-bg="#C5CDD8" data-ratio="10.54">срібло 10,54</span> · <span data-fg="#151D2B" data-bg="#D08A4E" data-ratio="5.97">бронза 5,97</span> : 1 для номера.</p>
+            <p class="g-label v-mt-6">Зміна позиції в рейтингу</p>
+            <div class="v-cluster v-cluster--lg">
+              <span class="v-delta v-delta--up"><span class="v-sr-only">Піднявся на</span>3</span>
+              <span class="v-delta v-delta--down"><span class="v-sr-only">Опустився на</span>2</span>
+              <span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span>0</span>
+              <span class="v-delta v-delta--new">Новий</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 TYPE ===================== -->
+    <section class="v-section" id="type" aria-labelledby="type-title">
+      <div class="v-container">
+        <p class="v-overline">03 · Шрифт</p>
+        <h2 class="v-tick v-mt-2" id="type-title">Типографіка</h2>
+        <p class="v-lead g-intro v-mt-4">Державний шрифт e-Ukraine: повна кирилиця, табличні цифри, вільна ліцензія CC BY 4.0. Дві родини, пʼять накреслень, близько 140 КБ разом; сторінка завантажує лише ті, що використовує.</p>
+
+        <div class="g-fonts v-mt-8">
+          <article class="v-card">
+            <div class="v-card__body v-stack v-stack--sm">
+              <p class="v-overline">Заголовки й великі числа</p>
+              <p class="g-font__name">e-Ukraine Head · Medium 500 · Bold 700</p>
+              <p class="g-font__big" style="font-family:var(--v-font-display);font-weight:700">Аа Ґґ Її 279</p>
+              <p class="g-font__alpha" style="font-family:var(--v-font-display);font-weight:500">АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ<br>абвгґдеєжзиіїйклмнопрстуфхцчшщьюя<br>0123456789 «» „“ ʼ — – № ₴</p>
+            </div>
+          </article>
+          <article class="v-card">
+            <div class="v-card__body v-stack v-stack--sm">
+              <p class="v-overline">Текст, інтерфейс, таблиці</p>
+              <p class="g-font__name">e-Ukraine · Regular 400 · Medium 500 · Bold 700</p>
+              <p class="g-font__big"><span style="font-weight:400">Аа</span> <span style="font-weight:500">Єє</span> <span style="font-weight:700">Її</span></p>
+              <p class="g-font__alpha">АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ<br>абвгґдеєжзиіїйклмнопрстуфхцчшщьюя<br>0123456789 «» „“ ʼ — – № ₴</p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="g-h3">Шкала</h3>
+        <p class="g-note">Модульна шкала 1,25 від 16 px. Основний текст не менше 16 px на будь-якому екрані. Заголовки плавно ростуть від 360 до 1280 px.</p>
+        <div class="g-scale v-mt-4">
+          <div class="g-scale__row"><div class="g-scale__meta"><b>Display</b>40 → 76 px · e-Ukraine Head 700</div><div class="g-scale__sample v-display">Кубок федерації</div></div>
+          <div class="g-scale__row"><div class="g-scale__meta"><b>H1</b>31 → 49 px · Head 700</div><div class="g-scale__sample v-h1">7 етап Чемпіонату України</div></div>
+          <div class="g-scale__row"><div class="g-scale__meta"><b>H2</b>25 → 39 px · Head 700</div><div class="g-scale__sample v-h2">Результати кваліфікації</div></div>
+          <div class="g-scale__row"><div class="g-scale__meta"><b>H3</b>20 → 25 px · e-Ukraine 700</div><div class="g-scale__sample v-h3">Особистий залік, жінки</div></div>
+          <div class="g-scale__row"><div class="g-scale__meta"><b>H4</b>20 / 28 px · 700</div><div class="g-scale__sample v-h4">Розклад змін</div></div>
+          <div class="g-scale__row"><div class="g-scale__meta"><b>Lead</b>18 / 28 px · 400</div><div class="g-scale__sample v-lead">48 спортсменів із 12 клубів зіграють по 6 ігор кваліфікації.</div></div>
+          <div class="g-scale__row"><div class="g-scale__meta"><b>Body</b>16 / 24 px · 400</div><div class="g-scale__sample">Реєстрація триває до 25.09.2026. Стартовий внесок сплачується за реквізитами федерації.</div></div>
+          <div class="g-scale__row"><div class="g-scale__meta"><b>Small</b>14 / 20 px · 400</div><div class="g-scale__sample v-small">«Блискавка», Київ · 6 етапів</div></div>
+          <div class="g-scale__row"><div class="g-scale__meta"><b>Overline</b>12 / 16 px · 700, великі, +0,08 em</div><div class="g-scale__sample v-overline">Наживо · Гра 6 з 6</div></div>
+          <div class="g-scale__row"><div class="g-scale__meta"><b>Stat</b>39 → 61 px · Head 700, табличні</div><div class="g-scale__sample v-stat__value">1&nbsp;335</div></div>
+          <div class="g-scale__row"><div class="g-scale__meta"><b>Score</b>64 → 120 px · Head 700, табличні</div><div class="g-scale__sample v-score">279</div></div>
+        </div>
+
+        <h3 class="g-h3">Цифри</h3>
+        <div class="g-numbers">
+          <div class="v-scoreboard"><span class="v-scoreboard__label">Найкраща гра етапу</span><span class="v-scoreboard__value">279</span></div>
+          <div class="v-scoreboard"><span class="v-scoreboard__label">Сума серії</span><span class="v-scoreboard__value">1&nbsp;279</span></div>
+          <div class="v-scoreboard"><span class="v-scoreboard__label">Середній бал</span><span class="v-scoreboard__value">213,17</span></div>
+        </div>
+        <div class="g-figures v-mt-8">
+          <div><p class="g-label">Пропорційні</p><ol style="font-variant-numeric: proportional-nums" aria-label="Пропорційні цифри"><li>111</li><li>279</li><li>1&nbsp;004</li><li>188</li></ol></div>
+          <div><p class="g-label">Табличні (tnum)</p><ol class="v-num" aria-label="Табличні цифри"><li>111</li><li>279</li><li>1&nbsp;004</li><li>188</li></ol></div>
+        </div>
+        <p class="g-note v-mt-4">Усі рахунки, суми, середні, місця, час і дати набираються табличними цифрами: стовпці вирівнюються, а живе оновлення не зсуває рядок.</p>
+
+        <h3 class="g-h3">Українська типографіка</h3>
+        <p class="g-specimen">«Марʼяна Лисенко з клубу „Причорноморʼя“ зіграла 279 — найкращу гру 7 етапу. Фінал стартує 15.09.2026 о 18:30 у Києві; сума серії — 1&nbsp;314, середній бал — 219,00.»</p>
+        <ul class="g-rules v-mt-6">
+          <li><b>Лапки</b>«ялинки» для основних, „лапки“ для вкладених. Не "прямі".</li>
+          <li><b>Апостроф</b>ʼ (U+02BC): Марʼяна, обʼєкт, звʼязок. Не ' і не `.</li>
+          <li><b>Тире й діапазони</b>Тире з пробілами в реченні: гра — 279. Коротке без пробілів у діапазоні: 0–300.</li>
+          <li><b>Мінус</b>−3 (U+2212), а не дефіс: однакова ширина з «+3».</li>
+          <li><b>Дати й час</b>15.09.2026 у таблицях, 15 вересня 2026 року в тексті. Час 24-годинний: 18:30.</li>
+          <li><b>Числа</b>1&nbsp;279 з нерозривним пробілом, 219,00 з десятковою комою. Середній бал з двома знаками.</li>
+          <li><b>Скорочення</b>м. Київ, № 7, 60 с, 6 ігор. Між числом і словом нерозривний пробіл.</li>
+          <li><b>Великі літери</b>Лише для коротких міток із розрядкою +0,08 em. Заголовки і кнопки звичайним регістром.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 04 COMPONENTS ===================== -->
+    <section class="v-section v-section--surface" id="components" aria-labelledby="components-title">
+      <div class="v-container">
+        <p class="v-overline">04 · Система</p>
+        <h2 class="v-tick v-mt-2" id="components-title">Компоненти</h2>
+        <p class="v-lead g-intro v-mt-4">Усе нижче зібрано з <code>vfsb.css</code> і токенів. Перемкніть тему кнопкою праворуч унизу, щоб перевірити темний режим.</p>
+
+        <!-- Buttons -->
+        <h3 class="g-h3">Кнопки</h3>
+        <div class="g-demo v-stack v-stack--md">
+          <div class="v-cluster">
+            <button class="v-btn v-btn--accent" type="button">Зареєструватися</button>
+            <button class="v-btn v-btn--primary" type="button">Зберегти</button>
+            <button class="v-btn v-btn--secondary" type="button">Стартовий лист</button>
+            <button class="v-btn v-btn--ghost" type="button"><span class="v-icon v-icon--download" aria-hidden="true"></span>Протокол PDF</button>
+            <button class="v-btn v-btn--danger" type="button">Закрити турнір</button>
+          </div>
+          <div class="v-cluster">
+            <button class="v-btn v-btn--primary v-btn--sm" type="button">Малий 36</button>
+            <button class="v-btn v-btn--primary" type="button">Звичайний 44</button>
+            <button class="v-btn v-btn--primary v-btn--lg" type="button">Великий 52</button>
+            <button class="v-btn v-btn--primary v-btn--xl" type="button">Біля доріжки 56</button>
+          </div>
+          <div class="v-cluster">
+            <button class="v-btn v-btn--primary" type="button" disabled>Неактивна</button>
+            <button class="v-btn v-btn--primary" type="button" aria-busy="true"><span class="v-spinner" aria-hidden="true"></span>Зберігаємо…</button>
+            <button class="v-btn v-btn--secondary v-btn--icon" type="button" aria-label="Редагувати"><span class="v-icon v-icon--pencil" aria-hidden="true"></span></button>
+            <a class="v-link-more" href="#components">Усі результати <span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a>
+            <a class="v-link" href="#components">Положення про рейтинг</a>
+          </div>
+        </div>
+
+        <!-- Chips, tabs, segmented -->
+        <h3 class="g-h3">Фільтри, вкладки, перемикач</h3>
+        <div class="g-demo v-stack v-stack--md">
+          <div class="v-cluster v-cluster--sm" role="group" aria-label="Фільтр за клубом">
+            <button class="v-chip" type="button" aria-pressed="true"><span class="v-icon v-icon--check" aria-hidden="true"></span>Усі клуби</button>
+            <button class="v-chip" type="button" aria-pressed="false">«Блискавка» <span class="v-chip__count">8</span></button>
+            <button class="v-chip" type="button" aria-pressed="false">«Леополіс» <span class="v-chip__count">6</span></button>
+            <button class="v-chip" type="button" aria-pressed="false">«Причорноморʼя» <span class="v-chip__count">5</span></button>
+          </div>
+          <div class="v-tabs" role="tablist" aria-label="Розділи турніру">
+            <button class="v-tab" role="tab" type="button" aria-selected="true">Результати <span class="v-badge v-badge--live">Наживо</span></button>
+            <button class="v-tab" role="tab" type="button" aria-selected="false">Учасники</button>
+            <button class="v-tab" role="tab" type="button" aria-selected="false">Жеребкування</button>
+            <button class="v-tab" role="tab" type="button" aria-selected="false">Фінал</button>
+            <button class="v-tab" role="tab" type="button" aria-selected="false">Фото</button>
+          </div>
+          <div class="v-segmented" role="radiogroup" aria-label="Група">
+            <label class="v-segmented__option"><input type="radio" name="grp" value="m" checked><span>Чоловіки</span></label>
+            <label class="v-segmented__option"><input type="radio" name="grp" value="w"><span>Жінки</span></label>
+            <label class="v-segmented__option"><input type="radio" name="grp" value="j"><span>Юніори</span></label>
+          </div>
+        </div>
+
+        <!-- Cards -->
+        <h3 class="g-h3">Картки турнірів і новин</h3>
+        <div class="v-grid">
+          <article class="v-card v-card--interactive">
+            <div class="v-event v-event--live">
+              <div class="v-date" aria-hidden="true"><span class="v-date__day">15</span><span class="v-date__month">вер</span></div>
+              <div class="v-stack v-stack--sm">
+                <span class="v-badge v-badge--live v-badge--slant" style="align-self:flex-start"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+                <h4 class="v-card__title"><a class="v-card__link" href="#components">7 етап Чемпіонату України 2026</a></h4>
+                <div class="v-card__meta">
+                  <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2026-09-15">15</time>–<time datetime="2026-09-16">16.09.2026</time></span>
+                  <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Київ</span>
+                  <span><span class="v-icon v-icon--user" aria-hidden="true"></span>48 учасників</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="v-card v-card--interactive">
+            <div class="v-event v-event--upcoming">
+              <div class="v-date" aria-hidden="true"><span class="v-date__day">04</span><span class="v-date__month">жовт</span></div>
+              <div class="v-stack v-stack--sm">
+                <span class="v-badge v-badge--info" style="align-self:flex-start">Реєстрація відкрита</span>
+                <h4 class="v-card__title"><a class="v-card__link" href="#components">Кубок федерації 2026</a></h4>
+                <div class="v-card__meta">
+                  <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2026-10-04">04.10.2026</time></span>
+                  <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Львів</span>
+                </div>
+              </div>
+            </div>
+            <div class="v-card__footer"><span class="v-small v-muted">До 25.09.2026</span><a class="v-btn v-btn--accent v-btn--sm" href="#components">Зареєструватися</a></div>
+          </article>
+          <article class="v-card v-card--interactive">
+            <div class="v-event v-event--final">
+              <div class="v-date" aria-hidden="true"><span class="v-date__day">23</span><span class="v-date__month">серп</span></div>
+              <div class="v-stack v-stack--sm">
+                <span class="v-badge v-badge--final" style="align-self:flex-start"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційно</span>
+                <h4 class="v-card__title"><a class="v-card__link" href="#components">6 етап Чемпіонату України 2026</a></h4>
+                <div class="v-card__meta">
+                  <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2026-08-23">23.08.2026</time></span>
+                  <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Одеса</span>
+                  <span><span class="v-icon v-icon--trophy" aria-hidden="true"></span>Олена Ковальчук</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="v-card v-card--interactive">
+            <div class="v-card__media" style="--v-media-pos: 50% 18%">
+              <img src="../assets/photos/athlete-02.webp" width="1000" height="1500" alt="Спортсмен у синьо-жовтій формі після кидка, рука піднята вгору" loading="lazy" decoding="async">
+              <span class="v-badge v-badge--accent v-badge--slant">Новини</span>
+            </div>
+            <div class="v-card__body">
+              <div class="v-card__meta"><time datetime="2026-09-16">16.09.2026</time></div>
+              <h4 class="v-card__title"><a class="v-card__link" href="#components">Євген Поліщук зіграв 279 на 7 етапі в Києві</a></h4>
+              <p class="v-small v-muted">Найкраща гра сезону. Підсумковий протокол кваліфікації вже на сайті.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Stats -->
+        <h3 class="g-h3">Великі числа</h3>
+        <div class="v-grid v-grid--sm">
+          <div class="v-stat"><span class="v-stat__label">Учасників</span><span class="v-stat__value">48</span><span class="v-stat__meta">12 клубів</span></div>
+          <div class="v-stat v-stat--accent"><span class="v-stat__label">Найкраща гра</span><span class="v-stat__value">279</span><span class="v-stat__meta">Євген Поліщук</span></div>
+          <div class="v-stat v-stat--primary"><span class="v-stat__label">Ігор зіграно</span><span class="v-stat__value">283<span class="v-stat__unit">з 288</span></span><span class="v-stat__meta">Гра 6 триває</span></div>
+          <div class="v-stat"><span class="v-stat__label">Середній бал етапу</span><span class="v-stat__value">211,36</span><span class="v-stat__meta"><span class="v-delta v-delta--up"><span class="v-sr-only">Більше на</span>4,12</span> до 6 етапу</span></div>
+        </div>
+
+        <!-- Results table -->
+        <h3 class="g-h3">Таблиця результатів (наживо)</h3>
+        <p class="g-note">На 360 px таблиця не прокручується вбік: лишаються місце, спортсмен і сума, середній бал стає під сумою, а ігри розкриваються дотиком («Ігри»). Від 768 px видно всі стовпці. Заголовок прилипає під шапкою сайту.</p>
+        <div class="v-table-meta">
+          <div class="v-cluster v-cluster--sm">
+            <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+            <span>Кваліфікація · гра 6 з 6</span>
+          </div>
+          <span class="v-updated"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Оновлено о <time datetime="2026-09-15T14:32:05+03:00">14:32:05</time> · автооновлення кожні 60 с</span>
+        </div>
+        <div class="v-table-wrap v-table-wrap--page">
+          <table class="v-table v-table--zebra">
+            <caption class="v-sr-only">7 етап Чемпіонату України 2026, особистий залік, кваліфікація. Перші 8 із 48.</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="v-col-place">Місце</th>
+                <th scope="col">Спортсмен</th>
+                <th scope="col" class="v-col-game is-num v-hide-sm"><abbr title="Гра 1">Г1</abbr></th>
+                <th scope="col" class="v-col-game is-num v-hide-sm"><abbr title="Гра 2">Г2</abbr></th>
+                <th scope="col" class="v-col-game is-num v-hide-sm"><abbr title="Гра 3">Г3</abbr></th>
+                <th scope="col" class="v-col-game is-num v-hide-sm"><abbr title="Гра 4">Г4</abbr></th>
+                <th scope="col" class="v-col-game is-num v-hide-sm"><abbr title="Гра 5">Г5</abbr></th>
+                <th scope="col" class="v-col-game is-num v-hide-sm"><abbr title="Гра 6">Г6</abbr></th>
+                <th scope="col" class="is-num">Сума</th>
+                <th scope="col" class="is-num v-hide-sm"><abbr title="Середній бал">Сер.</abbr></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="v-col-place"><span class="v-medal v-medal--gold">1<span class="v-sr-only">, золото</span></span></td>
+                <td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Олена Ковальчук</a><span class="v-athlete__club">«Блискавка», Київ</span>
+                  <details class="v-games"><summary class="v-games__toggle">Ігри <span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></summary><dl class="v-games__list"><div><dt><span class="v-sr-only">Гра </span>1</dt><dd>224</dd></div><div><dt><span class="v-sr-only">Гра </span>2</dt><dd>211</dd></div><div><dt><span class="v-sr-only">Гра </span>3</dt><dd>247</dd></div><div><dt><span class="v-sr-only">Гра </span>4</dt><dd>198</dd></div><div><dt><span class="v-sr-only">Гра </span>5</dt><dd>236</dd></div><div><dt><span class="v-sr-only">Гра </span>6</dt><dd>219</dd></div></dl></details></div></div></td>
+                <td class="v-col-game is-num v-hide-sm">224</td><td class="v-col-game is-num v-hide-sm">211</td><td class="v-col-game is-num v-hide-sm">247</td><td class="v-col-game is-num v-hide-sm">198</td><td class="v-col-game is-num v-hide-sm">236</td><td class="v-col-game is-num v-hide-sm">219</td>
+                <td class="is-num is-total">1&nbsp;335<span class="v-sub-num"><abbr title="Середній бал">сер.</abbr> 222,50</span></td>
+                <td class="is-num v-hide-sm">222,50</td>
+              </tr>
+              <tr>
+                <td class="v-col-place"><span class="v-medal v-medal--silver">2<span class="v-sr-only">, срібло</span></span></td>
+                <td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Андрій Мельник</a><span class="v-athlete__club">«Леополіс», Львів</span>
+                  <details class="v-games"><summary class="v-games__toggle">Ігри <span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></summary><dl class="v-games__list"><div><dt><span class="v-sr-only">Гра </span>1</dt><dd>215</dd></div><div><dt><span class="v-sr-only">Гра </span>2</dt><dd>233</dd></div><div><dt><span class="v-sr-only">Гра </span>3</dt><dd>201</dd></div><div><dt><span class="v-sr-only">Гра </span>4</dt><dd>226</dd></div><div><dt><span class="v-sr-only">Гра </span>5</dt><dd>209</dd></div><div><dt><span class="v-sr-only">Гра </span>6</dt><dd>244</dd></div></dl></details></div></div></td>
+                <td class="v-col-game is-num v-hide-sm">215</td><td class="v-col-game is-num v-hide-sm">233</td><td class="v-col-game is-num v-hide-sm">201</td><td class="v-col-game is-num v-hide-sm">226</td><td class="v-col-game is-num v-hide-sm">209</td><td class="v-col-game is-num v-hide-sm">244</td>
+                <td class="is-num is-total">1&nbsp;328<span class="v-sub-num"><abbr title="Середній бал">сер.</abbr> 221,33</span></td>
+                <td class="is-num v-hide-sm">221,33</td>
+              </tr>
+              <tr>
+                <td class="v-col-place"><span class="v-medal v-medal--bronze">3<span class="v-sr-only">, бронза</span></span></td>
+                <td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Марʼяна Лисенко</a><span class="v-athlete__club">«Причорноморʼя», Одеса</span>
+                  <details class="v-games"><summary class="v-games__toggle">Ігри <span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></summary><dl class="v-games__list"><div><dt><span class="v-sr-only">Гра </span>1</dt><dd>199</dd></div><div><dt><span class="v-sr-only">Гра </span>2</dt><dd>245</dd></div><div><dt><span class="v-sr-only">Гра </span>3</dt><dd>212</dd></div><div><dt><span class="v-sr-only">Гра </span>4</dt><dd>230</dd></div><div><dt><span class="v-sr-only">Гра </span>5</dt><dd>207</dd></div><div><dt><span class="v-sr-only">Гра </span>6</dt><dd>221</dd></div></dl></details></div></div></td>
+                <td class="v-col-game is-num v-hide-sm">199</td><td class="v-col-game is-num v-hide-sm">245</td><td class="v-col-game is-num v-hide-sm">212</td><td class="v-col-game is-num v-hide-sm">230</td><td class="v-col-game is-num v-hide-sm">207</td><td class="v-col-game is-num v-hide-sm">221</td>
+                <td class="is-num is-total">1&nbsp;314<span class="v-sub-num"><abbr title="Середній бал">сер.</abbr> 219,00</span></td>
+                <td class="is-num v-hide-sm">219,00</td>
+              </tr>
+              <tr class="is-highlight">
+                <td class="v-col-place"><span class="v-place">4</span></td>
+                <td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Тарас Шевчук</a><span class="v-athlete__club">«Слобожанський страйк», Харків</span>
+                  <details class="v-games"><summary class="v-games__toggle">Ігри <span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></summary><dl class="v-games__list"><div><dt><span class="v-sr-only">Гра </span>1</dt><dd>236</dd></div><div><dt><span class="v-sr-only">Гра </span>2</dt><dd>188</dd></div><div><dt><span class="v-sr-only">Гра </span>3</dt><dd>219</dd></div><div><dt><span class="v-sr-only">Гра </span>4</dt><dd>241</dd></div><div><dt><span class="v-sr-only">Гра </span>5</dt><dd>205</dd></div><div><dt><span class="v-sr-only">Гра </span>6</dt><dd>214</dd></div></dl></details></div></div></td>
+                <td class="v-col-game is-num v-hide-sm">236</td><td class="v-col-game is-num v-hide-sm">188<a class="v-corrected" href="#components" title="Виправлено 15.09.2026 о 13:05: 198 → 188, помилка введення">випр.</a></td><td class="v-col-game is-num v-hide-sm">219</td><td class="v-col-game is-num v-hide-sm">241</td><td class="v-col-game is-num v-hide-sm">205</td><td class="v-col-game is-num v-hide-sm">214</td>
+                <td class="is-num is-total">1&nbsp;303<span class="v-sub-num"><abbr title="Середній бал">сер.</abbr> 217,17</span></td>
+                <td class="is-num v-hide-sm">217,17</td>
+              </tr>
+              <tr>
+                <td class="v-col-place"><span class="v-place">5</span></td>
+                <td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Олександра-Вікторія Задорожна-Коваленко</a><span class="v-athlete__club">Спортивний клуб «Запорізька Січ», Запоріжжя</span>
+                  <details class="v-games"><summary class="v-games__toggle">Ігри <span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></summary><dl class="v-games__list"><div><dt><span class="v-sr-only">Гра </span>1</dt><dd>203</dd></div><div><dt><span class="v-sr-only">Гра </span>2</dt><dd>217</dd></div><div><dt><span class="v-sr-only">Гра </span>3</dt><dd>226</dd></div><div><dt><span class="v-sr-only">Гра </span>4</dt><dd>195</dd></div><div><dt><span class="v-sr-only">Гра </span>5</dt><dd>238</dd></div><div><dt><span class="v-sr-only">Гра </span>6</dt><dd>211</dd></div></dl></details></div></div></td>
+                <td class="v-col-game is-num v-hide-sm">203</td><td class="v-col-game is-num v-hide-sm">217</td><td class="v-col-game is-num v-hide-sm">226</td><td class="v-col-game is-num v-hide-sm">195</td><td class="v-col-game is-num v-hide-sm">238</td><td class="v-col-game is-num v-hide-sm">211</td>
+                <td class="is-num is-total">1&nbsp;290<span class="v-sub-num"><abbr title="Середній бал">сер.</abbr> 215,00</span></td>
+                <td class="is-num v-hide-sm">215,00</td>
+              </tr>
+              <tr class="is-updated">
+                <td class="v-col-place"><span class="v-place">6</span></td>
+                <td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Євген Поліщук</a><span class="v-athlete__club">«Дніпровська хвиля», Дніпро</span>
+                  <details class="v-games"><summary class="v-games__toggle">Ігри <span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></summary><dl class="v-games__list"><div><dt><span class="v-sr-only">Гра </span>1</dt><dd>190</dd></div><div><dt><span class="v-sr-only">Гра </span>2</dt><dd>222</dd></div><div><dt><span class="v-sr-only">Гра </span>3</dt><dd>208</dd></div><div><dt><span class="v-sr-only">Гра </span>4</dt><dd>279</dd></div><div><dt><span class="v-sr-only">Гра </span>5</dt><dd>186</dd></div><div><dt><span class="v-sr-only">Гра </span>6</dt><dd>202</dd></div></dl></details></div></div></td>
+                <td class="v-col-game is-num v-hide-sm">190</td><td class="v-col-game is-num v-hide-sm">222</td><td class="v-col-game is-num v-hide-sm">208</td><td class="v-col-game is-num v-hide-sm is-best">279<span class="v-sr-only">, найкраща гра етапу</span></td><td class="v-col-game is-num v-hide-sm">186</td><td class="v-col-game is-num v-hide-sm">202</td>
+                <td class="is-num is-total">1&nbsp;287<span class="v-sub-num"><abbr title="Середній бал">сер.</abbr> 214,50</span></td>
+                <td class="is-num v-hide-sm">214,50</td>
+              </tr>
+              <tr>
+                <td class="v-col-place"><span class="v-place">7</span></td>
+                <td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Ірина Бондаренко</a><span class="v-athlete__club">«Поділля», Вінниця</span>
+                  <details class="v-games"><summary class="v-games__toggle">Ігри <span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></summary><dl class="v-games__list"><div><dt><span class="v-sr-only">Гра </span>1</dt><dd>211</dd></div><div><dt><span class="v-sr-only">Гра </span>2</dt><dd>205</dd></div><div><dt><span class="v-sr-only">Гра </span>3</dt><dd>199</dd></div><div><dt><span class="v-sr-only">Гра </span>4</dt><dd>218</dd></div><div><dt><span class="v-sr-only">Гра </span>5</dt><dd>224</dd></div><div><dt><span class="v-sr-only">Гра </span>6</dt><dd>207</dd></div></dl></details></div></div></td>
+                <td class="v-col-game is-num v-hide-sm">211</td><td class="v-col-game is-num v-hide-sm">205</td><td class="v-col-game is-num v-hide-sm">199</td><td class="v-col-game is-num v-hide-sm">218</td><td class="v-col-game is-num v-hide-sm">224</td><td class="v-col-game is-num v-hide-sm">207</td>
+                <td class="is-num is-total">1&nbsp;264<span class="v-sub-num"><abbr title="Середній бал">сер.</abbr> 210,67</span></td>
+                <td class="is-num v-hide-sm">210,67</td>
+              </tr>
+              <tr>
+                <td class="v-col-place"><span class="v-place">8</span></td>
+                <td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Ігор Ґудзь</a><span class="v-athlete__club">«Блискавка», Київ · зіграно 4 з 6</span>
+                  <details class="v-games"><summary class="v-games__toggle">Ігри <span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></summary><dl class="v-games__list"><div><dt><span class="v-sr-only">Гра </span>1</dt><dd>198</dd></div><div><dt><span class="v-sr-only">Гра </span>2</dt><dd>214</dd></div><div><dt><span class="v-sr-only">Гра </span>3</dt><dd>221</dd></div><div><dt><span class="v-sr-only">Гра </span>4</dt><dd>187</dd></div><div><dt><span class="v-sr-only">Гра </span>5</dt><dd class="is-missing">—</dd></div><div><dt><span class="v-sr-only">Гра </span>6</dt><dd class="is-missing">—</dd></div></dl></details></div></div></td>
+                <td class="v-col-game is-num v-hide-sm">198</td><td class="v-col-game is-num v-hide-sm">214</td><td class="v-col-game is-num v-hide-sm">221</td><td class="v-col-game is-num v-hide-sm">187</td><td class="v-col-game is-num v-hide-sm is-missing">—<span class="v-sr-only">ще не зіграна</span></td><td class="v-col-game is-num v-hide-sm is-missing">—<span class="v-sr-only">ще не зіграна</span></td>
+                <td class="is-num is-total">820<span class="v-sub-num"><abbr title="Середній бал">сер.</abbr> 205,00</span></td>
+                <td class="is-num v-hide-sm">205,00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="v-small v-muted v-mt-2">Рядок 4: обраний спортсмен (жовта смужка). Рядок 6: щойно оновлено (короткий спалах, вимикається при зменшеному русі). «випр.»: результат виправлено, позначка веде до журналу змін.</p>
+
+        <!-- Rating table -->
+        <h3 class="g-h3">Таблиця рейтингу</h3>
+        <div class="v-table-meta">
+          <div class="v-cluster v-cluster--sm">
+            <span class="v-badge v-badge--final"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційний рейтинг</span>
+            <span>Після 6 етапу з 7 · чоловіки</span>
+          </div>
+          <span class="v-updated"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Станом на <time datetime="2026-09-15T18:40+03:00">15.09.2026, 18:40</time></span>
+        </div>
+        <div class="v-table-wrap v-table-wrap--page">
+          <table class="v-table">
+            <caption class="v-sr-only">Рейтинг ВФСБ, чоловіки, після 6 етапу Чемпіонату України 2026. Зміна позиції відносно рейтингу від 24.08.2026.</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="v-col-place">Місце</th>
+                <th scope="col" class="v-col-delta"><span aria-hidden="true">±</span><span class="v-sr-only">Зміна позиції</span></th>
+                <th scope="col">Спортсмен</th>
+                <th scope="col" class="is-num v-hide-sm">Етапи</th>
+                <th scope="col" class="is-num v-hide-sm">Сума</th>
+                <th scope="col" class="is-num"><abbr title="Сума без двох найгірших результатів">Рейтинг</abbr></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="v-col-place"><span class="v-medal v-medal--gold">1<span class="v-sr-only">, золото</span></span></td><td class="v-col-delta"><span class="v-delta v-delta--up"><span class="v-sr-only">Піднявся на</span>1</span></td><td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Андрій Мельник</a><span class="v-athlete__club">«Леополіс», Львів</span></div></div></td><td class="is-num v-hide-sm">6</td><td class="is-num v-hide-sm">202</td><td class="is-num is-total">172</td></tr>
+              <tr><td class="v-col-place"><span class="v-medal v-medal--silver">2<span class="v-sr-only">, срібло</span></span></td><td class="v-col-delta"><span class="v-delta v-delta--down"><span class="v-sr-only">Опустився на</span>1</span></td><td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Тарас Шевчук</a><span class="v-athlete__club">«Слобожанський страйк», Харків</span></div></div></td><td class="is-num v-hide-sm">6</td><td class="is-num v-hide-sm">194</td><td class="is-num is-total">167</td></tr>
+              <tr><td class="v-col-place"><span class="v-medal v-medal--bronze">3<span class="v-sr-only">, бронза</span></span></td><td class="v-col-delta"><span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span>0</span></td><td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Євген Поліщук</a><span class="v-athlete__club">«Дніпровська хвиля», Дніпро</span></div></div></td><td class="is-num v-hide-sm">6</td><td class="is-num v-hide-sm">191</td><td class="is-num is-total">162</td></tr>
+              <tr><td class="v-col-place"><span class="v-place">4</span></td><td class="v-col-delta"><span class="v-delta v-delta--up"><span class="v-sr-only">Піднявся на</span>3</span></td><td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Ігор Ґудзь</a><span class="v-athlete__club">«Блискавка», Київ</span></div></div></td><td class="is-num v-hide-sm">5</td><td class="is-num v-hide-sm">161</td><td class="is-num is-total">161</td></tr>
+              <tr><td class="v-col-place"><span class="v-place">5</span></td><td class="v-col-delta"><span class="v-delta v-delta--down"><span class="v-sr-only">Опустився на</span>1</span></td><td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Богдан Савчук</a><span class="v-athlete__club">«Поділля», Вінниця</span></div></div></td><td class="is-num v-hide-sm">6</td><td class="is-num v-hide-sm">175</td><td class="is-num is-total">149</td></tr>
+              <tr><td class="v-col-place"><span class="v-place">6</span></td><td class="v-col-delta"><span class="v-delta v-delta--up"><span class="v-sr-only">Піднявся на</span>12</span></td><td><div class="v-athlete"><div class="v-athlete__text"><a class="v-athlete__name" href="#components">Ярослав Гнатюк</a><span class="v-athlete__club">«Леополіс», Львів</span></div></div></td><td class="is-num v-hide-sm">4</td><td class="is-num v-hide-sm">132</td><td class="is-num is-total">132</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="v-small v-muted v-mt-2">«Рейтинг» = сума без двох найгірших результатів, за нею ранжування. Назви стовпців потребують підтвердження головним секретарем.</p>
+
+        <!-- Forms and admin entry -->
+        <h3 class="g-h3">Форми і введення результатів біля доріжки</h3>
+        <div class="g-demo-grid">
+          <div class="g-demo v-stack v-stack--md">
+            <div class="v-field">
+              <label class="v-label" for="f-name">Прізвище та імʼя <span class="v-label__req" aria-hidden="true">*</span></label>
+              <input class="v-input" id="f-name" type="text" value="Марʼяна Лисенко" autocomplete="name" required>
+            </div>
+            <div class="v-field">
+              <label class="v-label" for="f-club">Клуб</label>
+              <div class="v-select-wrap">
+                <select class="v-select" id="f-club">
+                  <option>«Причорноморʼя», Одеса</option>
+                  <option>«Блискавка», Київ</option>
+                  <option>«Леополіс», Львів</option>
+                </select>
+              </div>
+            </div>
+            <div class="v-field">
+              <label class="v-label" for="f-search">Пошук спортсмена</label>
+              <div class="v-input-icon">
+                <span class="v-icon v-icon--search" aria-hidden="true"></span>
+                <input class="v-input" id="f-search" type="search" placeholder="Прізвище, наприклад Ковальчук">
+              </div>
+            </div>
+            <div class="v-field">
+              <label class="v-label" for="f-birth">Дата народження <span class="v-label__req" aria-hidden="true">*</span></label>
+              <input class="v-input" id="f-birth" type="text" inputmode="numeric" value="31.02.2010" aria-invalid="true" aria-describedby="f-birth-err f-birth-hint">
+              <p class="v-error-text" id="f-birth-err"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Такої дати не існує. Введіть у форматі ДД.ММ.РРРР, наприклад 15.09.2010.</p>
+              <p class="v-hint" id="f-birth-hint">Не показується на сайті. Бачать лише секретар і адміністратор.</p>
+            </div>
+            <label class="v-check"><input type="checkbox" checked><span>Погоджуюся з положенням про турнір</span></label>
+          </div>
+
+          <div class="g-demo g-entry v-stack v-stack--md" aria-label="Приклад екрана введення результатів">
+            <div class="g-entry__head">
+              <div>
+                <p class="v-overline v-overline--muted">Доріжка 7 · зміна 2</p>
+                <p class="v-h4">Ірина Бондаренко</p>
+              </div>
+              <span class="v-sync v-sync--pending"><span class="v-icon v-icon--sync" aria-hidden="true"></span>Очікує синхронізації <span class="v-sync__count">1</span></span>
+            </div>
+            <div class="v-alert v-alert--offline" role="status">
+              <span class="v-icon v-icon--cloud-off v-alert__icon" aria-hidden="true"></span>
+              <div class="v-alert__content">
+                <p class="v-alert__title">Немає звʼязку</p>
+                <p class="v-alert__text">Результати зберігаються на цьому пристрої й надішлються самі, щойно зʼявиться інтернет. Не закривайте вкладку.</p>
+              </div>
+            </div>
+            <div class="v-score-grid">
+              <div class="v-score-field is-saved"><label class="v-score-field__label" for="g1">Гра 1</label><input class="v-score-input" id="g1" inputmode="numeric" pattern="[0-9]*" value="211" autocomplete="off"><span class="v-score-field__status"><span class="v-icon v-icon--check" aria-hidden="true"></span>Збережено</span></div>
+              <div class="v-score-field is-saved"><label class="v-score-field__label" for="g2">Гра 2</label><input class="v-score-input" id="g2" inputmode="numeric" pattern="[0-9]*" value="205" autocomplete="off"><span class="v-score-field__status"><span class="v-icon v-icon--check" aria-hidden="true"></span>Збережено</span></div>
+              <div class="v-score-field is-saved"><label class="v-score-field__label" for="g3">Гра 3</label><input class="v-score-input" id="g3" inputmode="numeric" pattern="[0-9]*" value="199" autocomplete="off"><span class="v-score-field__status"><span class="v-icon v-icon--check" aria-hidden="true"></span>Збережено</span></div>
+              <div class="v-score-field is-pending"><label class="v-score-field__label" for="g4">Гра 4</label><input class="v-score-input" id="g4" inputmode="numeric" pattern="[0-9]*" value="218" autocomplete="off"><span class="v-score-field__status"><span class="v-icon v-icon--clock" aria-hidden="true"></span>На пристрої</span></div>
+              <div class="v-score-field is-error"><label class="v-score-field__label" for="g5">Гра 5</label><input class="v-score-input" id="g5" inputmode="numeric" pattern="[0-9]*" value="310" autocomplete="off" aria-invalid="true" aria-describedby="g5-err"><span class="v-score-field__status" id="g5-err"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Від 0 до 300</span></div>
+              <div class="v-score-field"><label class="v-score-field__label" for="g6">Гра 6</label><input class="v-score-input" id="g6" inputmode="numeric" pattern="[0-9]*" placeholder="—" autocomplete="off"><span class="v-score-field__status"></span></div>
+            </div>
+            <div class="v-alert v-alert--error" role="alert">
+              <span class="v-icon v-icon--alert-circle v-alert__icon" aria-hidden="true"></span>
+              <div class="v-alert__content">
+                <p class="v-alert__title">Гра 5 не збережена</p>
+                <p class="v-alert__text">310 більше за максимум. Введіть ціле число від 0 до 300.</p>
+              </div>
+            </div>
+            <div class="v-cluster">
+              <button class="v-btn v-btn--primary v-btn--xl" type="button" style="flex:1">Зберегти гру 6</button>
+              <button class="v-btn v-btn--secondary v-btn--xl" type="button">Далі</button>
+            </div>
+            <p class="v-small v-muted">Поля відкривають цифрову клавіатуру. Кнопки й поля 56–64 px: зручно в рукавичках, поспіхом і при слабкому світлі.</p>
+          </div>
+        </div>
+
+        <!-- Alerts and toasts -->
+        <h3 class="g-h3">Повідомлення</h3>
+        <div class="g-demo-grid">
+          <div class="v-stack v-stack--sm">
+            <div class="v-alert v-alert--info" role="status"><span class="v-icon v-icon--info v-alert__icon" aria-hidden="true"></span><div class="v-alert__content"><p class="v-alert__title">Турнір ще не почався</p><p class="v-alert__text">Перша зміна стартує 04.10.2026 о 10:00. Поки що дивіться список учасників і розклад.</p></div></div>
+            <div class="v-alert v-alert--success" role="status"><span class="v-icon v-icon--check-circle v-alert__icon" aria-hidden="true"></span><div class="v-alert__content"><p class="v-alert__title">Заявку надіслано</p><p class="v-alert__text">Адміністратор підтвердить її після оплати стартового внеску.</p></div><button class="v-icon-btn v-alert__close" type="button" aria-label="Закрити"><span class="v-icon v-icon--x" aria-hidden="true"></span></button></div>
+            <div class="v-alert v-alert--warning" role="status"><span class="v-icon v-icon--alert-triangle v-alert__icon" aria-hidden="true"></span><div class="v-alert__content"><p class="v-alert__title">Рейтинг попередній</p><p class="v-alert__text">Офіційний рейтинг зʼявиться після перевірки протоколу, сьогодні до 23:00.</p></div></div>
+          </div>
+          <div class="v-stack v-stack--sm">
+            <div class="v-alert v-alert--error" role="alert"><span class="v-icon v-icon--alert-circle v-alert__icon" aria-hidden="true"></span><div class="v-alert__content"><p class="v-alert__title">Турнір не можна закрити</p><p class="v-alert__text">Бракує 5 ігор: Ігор Ґудзь (гри 5 і 6), Богдан Савчук (гра 6), Юлія Олійник (гри 5 і 6).</p><div class="v-alert__actions"><a class="v-btn v-btn--secondary v-btn--sm" href="#components">Показати пропуски</a></div></div></div>
+            <div class="v-toast v-toast--success v-toast--static" role="status"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span><p class="v-toast__text"><strong>Гру 4 збережено</strong>Ірина Бондаренко · 218</p><button class="v-toast__action" type="button">Скасувати</button></div>
+            <div class="v-toast v-toast--pending v-toast--static" role="status"><span class="v-icon v-icon--sync" aria-hidden="true"></span><p class="v-toast__text"><strong>3 результати чекають звʼязку</strong>Надішлемо автоматично</p><button class="v-toast__action" type="button">Деталі</button></div>
+          </div>
+        </div>
+
+        <!-- Small pieces -->
+        <h3 class="g-h3">Аватари, синхронізація, сторінки</h3>
+        <div class="g-demo-grid">
+          <div class="g-demo v-stack v-stack--md">
+            <div class="v-cluster">
+              <span class="v-avatar v-avatar--xl v-avatar--ring"><img src="../assets/photos/athlete-04.webp" width="1000" height="1500" alt="" loading="lazy" decoding="async" style="--v-avatar-pos: 20% 26%"></span>
+              <span class="v-avatar v-avatar--lg"><img src="../assets/photos/athlete-05.webp" width="1000" height="1500" alt="" loading="lazy" decoding="async" style="--v-avatar-pos: 44% 24%"></span>
+              <span class="v-avatar v-avatar--lg" aria-hidden="true">ОК</span>
+              <span class="v-avatar" aria-hidden="true">ІҐ</span>
+              <span class="v-avatar v-avatar--sm" aria-hidden="true">МЛ</span>
+              <span class="v-avatar v-avatar--lg v-avatar--club" aria-hidden="true"><span class="v-icon v-icon--shield" style="--v-icon-size:28px"></span></span>
+            </div>
+            <div class="v-cluster v-cluster--sm">
+              <span class="v-sync v-sync--saved"><span class="v-icon v-icon--check" aria-hidden="true"></span>Усе збережено</span>
+              <span class="v-sync v-sync--syncing"><span class="v-spinner" aria-hidden="true"></span>Синхронізація…</span>
+              <span class="v-sync v-sync--offline"><span class="v-icon v-icon--cloud-off" aria-hidden="true"></span>Офлайн</span>
+              <span class="v-sync v-sync--error"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Не надіслано</span>
+            </div>
+          </div>
+          <div class="g-demo v-stack v-stack--md">
+            <nav class="v-pagination" aria-label="Сторінки новин">
+              <a class="v-pagination__step" href="#components"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span><span class="v-hide-sm">Попередня</span><span class="v-only-sm v-sr-only">Попередня</span></a>
+              <a class="v-pagination__item" href="#components">1</a>
+              <a class="v-pagination__item" href="#components" aria-current="page">2</a>
+              <a class="v-pagination__item" href="#components">3</a>
+              <span class="v-pagination__gap" aria-hidden="true">…</span>
+              <a class="v-pagination__item" href="#components">12</a>
+              <span class="v-pagination__status">2 з 12</span>
+              <a class="v-pagination__step" href="#components"><span class="v-hide-sm">Наступна</span><span class="v-only-sm v-sr-only">Наступна</span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            </nav>
+            <div class="v-updated"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Оновлено о <time datetime="2026-09-15T14:32:05+03:00">14:32:05</time></div>
+          </div>
+        </div>
+
+        <!-- Loading and empty -->
+        <h3 class="g-h3">Завантаження і порожній стан</h3>
+        <div class="g-demo-grid">
+          <div class="g-demo v-stack v-stack--sm" aria-busy="true" aria-label="Завантаження таблиці">
+            <span class="v-sr-only">Завантаження…</span>
+            <span class="v-skeleton v-skeleton--title"></span>
+            <span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 40%"></span>
+            <div class="v-cluster v-mt-4"><span class="v-skeleton v-skeleton--circle"></span><span class="v-stack v-stack--xs" style="flex:1"><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 70%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 45%"></span></span></div>
+            <div class="v-cluster"><span class="v-skeleton v-skeleton--circle"></span><span class="v-stack v-stack--xs" style="flex:1"><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 60%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 35%"></span></span></div>
+            <div class="v-cluster"><span class="v-skeleton v-skeleton--circle"></span><span class="v-stack v-stack--xs" style="flex:1"><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 75%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 50%"></span></span></div>
+          </div>
+          <div class="v-empty">
+            <svg class="v-empty__art" viewBox="0 0 120 90" aria-hidden="true">
+              <path d="M8 0V90M112 0V90" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+              <path d="M60 14 65 28H55Z" style="fill: var(--v-color-accent)"/>
+              <g fill="currentColor">
+                <path d="M45 22 50 36H40Z"/><path d="M75 22 80 36H70Z"/>
+                <path d="M30 30 35 44H25Z"/><path d="M90 30 95 44H85Z"/>
+                <path d="M15 38 20 52H10Z"/><path d="M105 38 110 52H100Z"/>
+                <circle cx="60" cy="74" r="10"/>
+              </g>
+            </svg>
+            <p class="v-empty__title">Результатів ще немає</p>
+            <p class="v-empty__text">Турнір почнеться 04.10.2026 о 10:00. Поки що дивіться список учасників і розклад змін.</p>
+            <div class="v-empty__actions"><a class="v-btn v-btn--secondary" href="#components">Учасники</a><a class="v-btn v-btn--ghost" href="#components">Розклад</a></div>
+          </div>
+        </div>
+
+        <!-- Bottom nav -->
+        <h3 class="g-h3">Нижня навігація (застосунок, адмінка на телефоні)</h3>
+        <div class="g-phone">
+          <nav class="v-bottom-nav v-bottom-nav--static" aria-label="Приклад нижньої навігації">
+            <a class="v-bottom-nav__item" href="#components"><span class="v-icon v-icon--home" aria-hidden="true"></span>Головна</a>
+            <a class="v-bottom-nav__item" href="#components"><span class="v-icon v-icon--calendar" aria-hidden="true"></span>Календар</a>
+            <a class="v-bottom-nav__item" href="#components" aria-current="page"><span class="v-icon v-icon--trophy" aria-hidden="true"></span>Результати</a>
+            <a class="v-bottom-nav__item" href="#components"><span class="v-icon v-icon--chart" aria-hidden="true"></span>Рейтинг</a>
+            <a class="v-bottom-nav__item" href="#components"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Введення<span class="v-bottom-nav__badge">3</span></a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 PHOTO ===================== -->
+    <section class="v-section" id="photo" aria-labelledby="photo-title">
+      <div class="v-container">
+        <p class="v-overline">05 · Фото</p>
+        <h2 class="v-tick v-mt-2" id="photo-title">Фотографія</h2>
+        <p class="v-lead g-intro v-mt-4">Справжні спортсмени у справжній момент гри. Кидок, баланс, напруга перед випуском мʼяча, форма збірної в національних кольорах. Без постановочних рукостискань і стокових усмішок.</p>
+
+        <div class="g-photos v-mt-8">
+          <figure class="g-p-wide">
+            <img class="g-r-169" src="../assets/photos/athlete-02.webp" width="1000" height="1500" alt="Спортсмен у синьо-жовтій формі завершує кидок, рука піднята вгору" loading="lazy" decoding="async" style="object-position: 50% 24%">
+            <figcaption><b>Пік руху, 16:9.</b> Для героя сторінки і слайдера. Обличчя у верхній третині, повітря з боку руху. <code>object-position: 50% 24%</code></figcaption>
+          </figure>
+          <figure class="g-p-tall">
+            <img class="g-r-45" src="../assets/photos/athlete-05.webp" width="1000" height="1500" alt="Спортсменка в синій формі випускає мʼяч на доріжку" loading="lazy" decoding="async" style="object-position: 46% 52%">
+            <figcaption><b>Мʼяч у кадрі, 4:5.</b> Картки новин і соцмережі. <code>46% 52%</code></figcaption>
+          </figure>
+          <figure class="g-p-third">
+            <img class="g-r-11" src="../assets/photos/athlete-07.webp" width="1000" height="1500" alt="Спортсмен у жовтій формі в замаху з мʼячем над головою" loading="lazy" decoding="async" style="object-position: 50% 24%">
+            <figcaption><b>Замах, 1:1.</b> Аватари профілів і превʼю. <code>50% 24%</code></figcaption>
+          </figure>
+          <figure class="g-p-third">
+            <img class="g-r-11" src="../assets/photos/athlete-04.webp" width="1000" height="1500" alt="Спортсмен у синьо-жовтій формі в момент випуску, опорна нога відведена назад" loading="lazy" decoding="async" style="object-position: 44% 56%">
+            <figcaption><b>Баланс, 1:1.</b> Класична поза випуску, як у фігури в знаку. <code>44% 56%</code></figcaption>
+          </figure>
+          <figure class="g-p-third">
+            <img class="g-r-11" src="../assets/photos/athlete-03.webp" width="1000" height="1500" alt="Спортсменка в синьо-жовтій формі після кидка" loading="lazy" decoding="async" style="object-position: 52% 34%">
+            <figcaption><b>Погляд на кеглі, 1:1.</b> Зосередженість, а не позування. <code>52% 34%</code></figcaption>
+          </figure>
+        </div>
+
+        <div class="g-dodont v-mt-8">
+          <div class="g-demo">
+            <p class="g-label" style="color:var(--v-color-success)">Так</p>
+            <ul>
+              <li>Момент дії: замах, випуск, баланс після кидка.</li>
+              <li>Форма збірної і клубів, синьо-жовті акценти в кадрі.</li>
+              <li>Природне світло центру, теплий клен доріжки.</li>
+              <li>Повітря з боку, куди рухається спортсмен; там же текст.</li>
+              <li>Текст на фото тільки на темній підкладці не менше 60 % (білий текст від 4,8 : 1).</li>
+              <li>WebP або AVIF, 1600 px по довшій стороні для героя, 800 px для карток, <code>srcset</code> і <code>loading="lazy"</code> поза першим екраном.</li>
+            </ul>
+          </div>
+          <div class="g-demo">
+            <p class="g-label" style="color:var(--v-color-error)">Ні</p>
+            <ul>
+              <li>Постановочні групові фото як головне зображення.</li>
+              <li>Спалах у лоб, пересвічені обличчя, сильні фільтри.</li>
+              <li>Текст або логотип поверх облич.</li>
+              <li>Стокові фото чужих спортсменів і боулінг-клубів.</li>
+              <li>Фото юніорів без письмової згоди батьків; підписи з датою народження.</li>
+              <li>Обрізання, що «ріже» руку з мʼячем або голову.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="g-note v-mt-4">Перед публікацією фото спортсменів потрібна їхня згода; для неповнолітніх згода батьків. Підписи містять лише імʼя, клуб і подію.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 06 GRAPHICS ===================== -->
+    <section class="v-section v-section--surface" id="graphics" aria-labelledby="graphics-title">
+      <div class="v-container">
+        <p class="v-overline">06 · Графіка й рух</p>
+        <h2 class="v-tick v-mt-2" id="graphics-title">Графічна мова</h2>
+        <p class="v-lead g-intro v-mt-4">Кілька стриманих прийомів, що повторюють знак: нахил 20,6°, смуги швидкості, дошки й стрілки доріжки, число 300. Вони декоративні, ніколи не несуть інформації й не заважають таблицям.</p>
+
+        <div class="g-demo-grid v-mt-8">
+          <div class="g-panel g-panel--night">
+            <p class="g-label" style="color:#A5B2C8">Смуги швидкості</p>
+            <div class="v-stack v-stack--md v-mt-4">
+              <div class="v-speed" style="--v-speed-h: 24px" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="v-speed" style="--v-speed-h: 12px" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="v-speed v-speed--reverse" style="--v-speed-h: 8px; --v-speed-color: #FFFFFF" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+            <p class="v-small v-mt-6" style="color:#D6E2F7">Три паралелограми, від довгого до короткого, з тим самим нахилом 0,375, що й у знаку. Біля заголовків, у героях, на межах секцій.</p>
+          </div>
+          <div class="g-panel g-panel--blue v-lanes">
+            <p class="g-label" style="color:#D6E2F7">Дошки і стрілки доріжки</p>
+            <svg class="g-arrows v-mt-4" viewBox="0 0 240 120" aria-hidden="true">
+              <path d="M120 16 128 40H112Z" fill="#FFD500"/>
+              <g fill="#FFFFFF" fill-opacity="0.85">
+                <path d="M96 30 104 54H88Z"/><path d="M144 30 152 54H136Z"/>
+                <path d="M72 44 80 68H64Z"/><path d="M168 44 176 68H160Z"/>
+                <path d="M48 58 56 82H40Z"/><path d="M192 58 200 82H184Z"/>
+              </g>
+            </svg>
+            <p class="v-small v-mt-4" style="color:#D6E2F7">Сім стрілок прицілу, як на справжній доріжці, і тонкі лінії кленових дощок (<code>.v-lanes</code>, 5 % непрозорості). Для порожніх станів, футера, заставок.</p>
+          </div>
+          <div class="g-panel g-panel--night">
+            <p class="g-label" style="color:#A5B2C8">300 · ідеальна гра</p>
+            <p class="v-h3 v-mt-4" style="max-width:14em">Число 300 як водяний знак: контур, жовтий, 35 % непрозорості.</p>
+            <p class="v-small v-mt-2" style="color:#D6E2F7;max-width:22em">Тільки в героях і на заставках подій, ніколи за таблицею.</p>
+            <p class="g-300" aria-hidden="true">300</p>
+          </div>
+        </div>
+
+        <h3 class="g-h3">Рух</h3>
+        <div class="g-motion">
+          <div><b>80 мс · instant</b><span class="v-small v-muted">Натискання кнопки</span></div>
+          <div><b>140 мс · fast</b><span class="v-small v-muted">Наведення, фокус, перемикачі</span></div>
+          <div><b>220 мс · base</b><span class="v-small v-muted">Картки, тости, меню</span></div>
+          <div><b>360 мс · slow</b><span class="v-small v-muted">Великі панелі</span></div>
+          <div><b>1600 мс · pulse</b><span class="v-small v-muted"><span class="v-badge v-badge--live"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span> пульс точки</span></div>
+          <div><b>2400 мс · flash</b><span class="v-small v-muted">Спалах оновленого рядка</span></div>
+        </div>
+        <p class="g-note v-mt-4">Анімуємо лише <code>transform</code>, <code>opacity</code> і колір. Якщо в системі ввімкнено «Зменшити рух», тривалості стають нульовими, пульс і мерехтіння скелетона зупиняються, а стани показуються статично словом і значком.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="v-footer v-lanes">
+    <div class="v-container">
+      <div class="v-footer__grid">
+        <div class="v-stack v-stack--sm">
+          <a class="v-brand" href="#top" style="margin:0">
+            <img class="v-brand__mark" src="vfsb-mark.svg" alt="" width="48" height="48" style="width:48px;height:48px">
+            <span class="v-brand__abbr">ВФСБ</span>
+          </a>
+          <p class="v-footer__muted v-small">Всеукраїнська федерація спортивного боулінгу. Чемпіонати України, офіційний рейтинг і клуби з 2005 року.</p>
+        </div>
+        <nav aria-label="Змагання">
+          <p class="v-footer__title">Змагання</p>
+          <ul class="v-footer__links">
+            <li><a href="#top">Календар</a></li>
+            <li><a href="#top">Результати</a></li>
+            <li><a href="#top">Рейтинг</a></li>
+            <li><a href="#top">Клуби</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Федерація">
+          <p class="v-footer__title">Федерація</p>
+          <ul class="v-footer__links">
+            <li><a href="#top">Новини</a></li>
+            <li><a href="#top">Фото</a></li>
+            <li><a href="#top">Документи й положення</a></li>
+            <li><a href="#top">Контакти</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="v-footer__title">Наживо зараз</p>
+          <p><span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span></p>
+          <p class="v-mt-2">7 етап Чемпіонату України · Київ</p>
+          <a class="v-btn v-btn--accent v-mt-4" href="#components">Дивитися результати</a>
+        </div>
+      </div>
+      <div class="v-footer__bottom">
+        <span>© 2005–2026 ВФСБ · тимчасова тема, очікує затвердження</span>
+        <span>Шрифти e-Ukraine та e-Ukraine Head, <a href="https://thedigital.gov.ua/fonts">Мінцифри України</a>, ліцензія <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

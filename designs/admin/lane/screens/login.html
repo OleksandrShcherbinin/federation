@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uk" class="al-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Вхід · Введення результатів · ВФСБ</title>
+  <link rel="stylesheet" href="../../../tokens/fonts.css">
+  <link rel="stylesheet" href="../../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../../assets/vfsb.css">
+  <link rel="stylesheet" href="../lane.css">
+  <script src="../../../assets/mockup.js"></script>
+</head>
+<body class="al-body">
+<!--
+  Screen 1 · Sign in (REQ-012 AC-5, US-06 roles, quality.md "Admin functions are
+  available only by role"). States: default (password), ?state=code (one-time code).
+  The session must survive going offline: a long-lived device session, refreshed
+  silently when online; results entered offline never depend on a live session.
+-->
+<div class="al-app">
+
+  <div class="al-brandpanel">
+    <img class="al-brandpanel__badge" src="../../../brand/vfsb-badge-inverse.svg" width="68" height="68" alt="Емблема Всеукраїнської федерації спортивного боулінгу">
+    <p class="al-brandpanel__k">ВФСБ · система змагань</p>
+    <h1 class="al-brandpanel__title">Введення результатів</h1>
+    <p class="al-brandpanel__text">Для головного секретаря й суддів. Працює біля доріжок навіть без інтернету.</p>
+    <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+
+  <main class="al-main al-pad al-form" id="main">
+    <!-- Password -->
+    <form class="v-stack" action="pick.html" data-when="default" aria-label="Вхід з паролем">
+      <div class="v-segmented v-segmented--block" role="radiogroup" aria-label="Спосіб входу">
+        <label class="v-segmented__option"><input type="radio" name="how" value="pw" checked><span>Пароль</span></label>
+        <label class="v-segmented__option"><input type="radio" name="how" value="code"><span>Код у SMS</span></label>
+      </div>
+      <div class="v-field">
+        <label class="v-label" for="login">Телефон або email</label>
+        <input class="v-input" id="login" type="text" inputmode="email" autocomplete="username" value="+380 67 214 30 00">
+      </div>
+      <div class="v-field">
+        <label class="v-label" for="pw">Пароль</label>
+        <div class="al-pw">
+          <input class="v-input" id="pw" type="password" autocomplete="current-password" value="vfsb-2026-kyiv">
+          <button class="v-icon-btn al-pw__eye" type="button" aria-label="Показати пароль" aria-pressed="false"><span class="v-icon al-icon--eye" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="al-check-row">
+        <label class="v-check"><input type="checkbox" checked aria-describedby="keep-hint"><span><b>Залишатися в системі на цьому телефоні</b></span></label>
+        <p class="v-hint" id="keep-hint">Вхід діє 7 днів і не зникає, коли пропадає інтернет.</p>
+      </div>
+      <button class="v-btn v-btn--accent v-btn--block al-btn-xl" type="submit">Увійти<span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></button>
+      <p class="al-foot">Доступ надає виконавчий директор.</p>
+    </form>
+
+    <!-- One-time code -->
+    <form class="v-stack" action="pick.html" data-when="code" aria-label="Вхід з одноразовим кодом" hidden>
+      <div class="v-segmented v-segmented--block" role="radiogroup" aria-label="Спосіб входу">
+        <label class="v-segmented__option"><input type="radio" name="how2" value="pw"><span>Пароль</span></label>
+        <label class="v-segmented__option"><input type="radio" name="how2" value="code" checked><span>Код у SMS</span></label>
+      </div>
+      <div class="v-field">
+        <span class="v-label" id="otp-label">Код з SMS</span>
+        <p class="v-hint" id="otp-hint">Надіслали на +380 67 ··· 30 00 о 09:12. Код діє 10 хвилин.</p>
+        <div class="al-otp" role="group" aria-labelledby="otp-label" aria-describedby="otp-hint">
+          <span class="is-filled">4</span><span class="is-filled">8</span><span class="is-filled">1</span><span class="is-filled">0</span><span class="is-current" aria-label="Пʼята цифра"></span><span aria-label="Шоста цифра"></span>
+        </div>
+      </div>
+      <p class="v-small v-muted">Не прийшов код? Надіслати ще раз можна через <b class="v-num">0:42</b>.</p>
+      <div class="al-check-row">
+        <label class="v-check"><input type="checkbox" checked aria-describedby="keep-hint2"><span><b>Залишатися в системі на цьому телефоні</b></span></label>
+        <p class="v-hint" id="keep-hint2">Вхід діє 7 днів і не зникає, коли пропадає інтернет.</p>
+      </div>
+      <button class="v-btn v-btn--accent v-btn--block al-btn-xl" type="submit">Увійти<span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></button>
+      <p class="al-foot">Доступ надає виконавчий директор.</p>
+    </form>
+  </main>
+</div>
+<script src="../lane.js"></script>
+</body>
+</html>

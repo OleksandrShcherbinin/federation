@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дмитро Шевчук, «Леви 300»: рейтинг і результати · ВФСБ</title>
+  <meta name="description" content="Дмитро Шевчук («Леви 300», Львів): місце в рейтингу ВФСБ, результати етапів Чемпіонату України, історія турнірів.">
+  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens/fonts.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../assets/vfsb.css">
+  <link rel="stylesheet" href="web.css">
+  <script src="../assets/mockup.js"></script>
+  <script src="web.js" defer></script>
+</head>
+<body>
+  <a class="v-skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- =====================================================================
+       SITE HEADER (shared shell, identical on every public page).
+       Set aria-current="page" on the nav + menu link of the current section.
+       ===================================================================== -->
+  <header class="v-header w-header">
+    <div class="v-container v-header__inner w-header__inner">
+      <a class="w-logo-link" href="index.html">
+        <img class="w-logo" src="../brand/vfsb-lockup-compact-inverse.svg" width="345" height="120" alt="ВФСБ, Всеукраїнська федерація спортивного боулінгу: на головну">
+      </a>
+
+      <!-- Desktop navigation (from 1280 px) -->
+      <nav class="v-nav w-nav" aria-label="Основні розділи">
+        <a class="v-nav__link" href="calendar.html">Календар</a>
+        <a class="v-nav__link" href="tournament.html">Результати</a>
+        <a class="v-nav__link" href="rating.html">Рейтинг</a>
+        <a class="v-nav__link" href="clubs.html">Клуби</a>
+        <a class="v-nav__link" href="news.html">Новини</a>
+        <a class="v-nav__link" href="gallery.html">Фото</a>
+        <a class="v-nav__link" href="federation.html">Федерація</a>
+      </nav>
+
+      <div class="v-header__actions w-header__actions">
+        <!-- Live pill: shown only while a tournament is live; stays visible on phones -->
+        <a class="w-live" href="tournament.html">
+          <span class="w-live__badge"><span class="v-live-dot" aria-hidden="true"></span>Наживо<span class="w-live__sep" aria-hidden="true">·</span>3 етап</span><span class="v-sr-only">: результати 27-го Чемпіонату України</span>
+        </a>
+        <div class="v-lang w-header__lang" role="group" aria-label="Мова сайту">
+          <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+          <a href="#" lang="en" hreflang="en">ENG</a>
+        </div>
+        <a class="v-btn v-btn--accent v-btn--sm w-header__cta" href="registration.html">Заявка на турнір</a>
+
+        <!-- Burger + full-screen menu (below 1280 px). <details> works without JS. -->
+        <details class="v-menu w-menu">
+          <summary class="v-burger" aria-label="Меню">
+            <span class="v-icon v-icon--menu" aria-hidden="true"></span>
+            <span class="v-icon v-icon--x" aria-hidden="true"></span>
+          </summary>
+          <div class="v-menu__panel w-menu__panel">
+            <a class="w-menu__live" href="tournament.html">
+              <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+              <strong>27ЧУ · 3 етап · Київ</strong>
+              <span class="v-small">Кваліфікація · гра 4 з 6</span>
+              <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span>
+            </a>
+            <nav aria-label="Основні розділи (меню)">
+            <a class="v-menu__link" href="calendar.html">Календар <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="tournament.html">Результати <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="rating.html">Рейтинг <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="clubs.html">Клуби <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="news.html">Новини <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="gallery.html">Фото <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="federation.html">Федерація <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            </nav>
+            <div class="w-menu__foot">
+              <a class="v-btn v-btn--accent v-btn--lg v-btn--block" href="registration.html">Заявка на турнір</a>
+              <div class="v-lang" role="group" aria-label="Мова сайту">
+                <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+                <a href="#" lang="en" hreflang="en">ENG</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- ======================= END SITE HEADER ======================= -->
+
+  <main id="main" tabindex="-1" class="w-page-main">
+    <div class="v-pagehead w-pagehead">
+      <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="v-container">
+        <nav class="w-crumbs" aria-label="Навігаційний ланцюжок">
+          <ol><li><a href="index.html">Головна</a></li><li><a href="rating.html">Рейтинг</a></li><li><span aria-current="page">Дмитро Шевчук</span></li></ol>
+        </nav>
+        <div class="w-profile">
+          <span class="v-avatar" aria-hidden="true">ДШ</span>
+          <div>
+            <p class="v-overline">Спортсмен · чоловіки</p>
+            <h1>Дмитро Шевчук</h1>
+            <p class="w-profile__club"><a href="clubs.html">«Леви 300»</a><span>Львів</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="v-container">
+      <!-- ===== Key numbers: season 2026-27 ===== -->
+      <div class="w-kpis w-overlap" role="list" aria-label="Сезон 2026–27">
+        <div class="v-stat v-stat--primary" role="listitem"><span class="v-stat__label">Місце в рейтингу</span><span class="v-stat__value">1<span class="v-stat__unit">з 33</span></span><span class="v-stat__meta"><span class="v-delta v-delta--up" style="color:inherit"><span class="v-sr-only">Піднявся на </span>1</span> на 26.10.2026</span></div>
+        <div class="v-stat" role="listitem"><span class="v-stat__label">Очки рейтингу</span><span class="v-stat__value">70</span><span class="v-stat__meta">після 2 етапу з 7</span></div>
+        <div class="v-stat" role="listitem"><span class="v-stat__label">Середній бал</span><span class="v-stat__value">225,08</span><span class="v-stat__meta">2 етапи сезону</span></div>
+        <div class="v-stat" role="listitem"><span class="v-stat__label">Найкраща гра</span><span class="v-stat__value">258</span><span class="v-stat__meta">2 етап, Одеса</span></div>
+        <div class="v-stat" role="listitem"><span class="v-stat__label">Ігор зіграно</span><span class="v-stat__value">12</span><span class="v-stat__meta">+ 3 на етапі, що триває</span></div>
+      </div>
+
+      <div class="w-ath-layout">
+        <!-- ===== Season by stage ===== -->
+        <section aria-labelledby="season-title">
+          <div class="w-shead">
+            <h2 class="v-tick" id="season-title"><span>Сезон <span class="v-nowrap">2026–27</span> за етапами</span></h2>
+            <span class="v-small v-muted">Рейтинг = очки 7 етапів − 2 найгірші</span>
+          </div>
+          <ol class="w-stagestrip" role="list">
+            <li class="w-stagecard">
+              <span class="w-stagecard__label">1 етап · Львів</span>
+              <span class="w-stagecard__place">2 <small>місце</small></span>
+              <span class="w-stagecard__pts">34 очки</span>
+              <span class="w-stagecard__meta">сер. 219,67 · 20–21.09</span>
+            </li>
+            <li class="w-stagecard">
+              <span class="w-stagecard__label">2 етап · Одеса</span>
+              <span class="w-stagecard__place">1 <small>місце</small></span>
+              <span class="w-stagecard__pts">36 очок</span>
+              <span class="w-stagecard__meta">сер. 230,50 · 25–26.10</span>
+            </li>
+            <li class="w-stagecard w-stagecard--live">
+              <span class="w-stagecard__label"><span class="v-live-dot" aria-hidden="true" style="color: var(--v-color-live); margin-right:4px"></span>3 етап · Київ</span>
+              <span class="w-stagecard__place">1 <small>після 3 ігор</small></span>
+              <span class="w-stagecard__pts">Наживо</span>
+              <span class="w-stagecard__meta">сер. 227,33 · <a class="v-link" href="tournament.html">таблиця</a></span>
+            </li>
+            <li class="w-stagecard w-stagecard--future">
+              <span class="w-stagecard__label">4 етап · Дніпро</span>
+              <span class="w-stagecard__place">—</span>
+              <span class="w-stagecard__meta">24–25.01.2027</span>
+            </li>
+            <li class="w-stagecard w-stagecard--future">
+              <span class="w-stagecard__label">5 етап · Харків</span>
+              <span class="w-stagecard__place">—</span>
+              <span class="w-stagecard__meta">21–22.02.2027</span>
+            </li>
+            <li class="w-stagecard w-stagecard--future">
+              <span class="w-stagecard__label">6 етап · Запоріжжя</span>
+              <span class="w-stagecard__place">—</span>
+              <span class="w-stagecard__meta">25–26.04.2027</span>
+            </li>
+            <li class="w-stagecard w-stagecard--future">
+              <span class="w-stagecard__label">7 етап · Ів.-Франківськ</span>
+              <span class="w-stagecard__place">—</span>
+              <span class="w-stagecard__meta">23–24.05.2027</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- ===== Chart + rating trend ===== -->
+        <div class="w-ath-two">
+          <section class="w-chart-card" aria-labelledby="chart-title">
+            <h2 id="chart-title">Середній бал за етапами</h2>
+            <p>Кваліфікація кожного етапу Чемпіонату України, два сезони</p>
+            <div class="w-chart" data-chart>
+<svg viewBox="0 0 720 236" class="w-chart__svg w-chart__svg--wide" role="img" aria-labelledby="ch-title-wide ch-desc-wide"><title id="ch-title-wide">Середній бал Дмитра Шевчука за етапами</title><desc id="ch-desc-wide">Сезон 2025–26: від 207,50 до 226,17, 6 етап пропущено. Сезон 2026–27: 219,67 і 230,50 — найвищий результат; на 3 етапі, що триває, 227,33 після 3 ігор.</desc><g class="grid"><line x1="34" x2="704" y1="186.0" y2="186.0"/><line x1="34" x2="704" y1="140.3" y2="140.3"/><line x1="34" x2="704" y1="94.6" y2="94.6"/><line x1="34" x2="704" y1="48.9" y2="48.9"/></g><g class="axis"><text x="28" y="190.0" text-anchor="end" style="font-size:12px">200</text><text x="28" y="144.3" text-anchor="end" style="font-size:12px">210</text><text x="28" y="98.6" text-anchor="end" style="font-size:12px">220</text><text x="28" y="52.9" text-anchor="end" style="font-size:12px">230</text></g><path class="area" d="M34.0,186 L34.0,134.2 L106.4,99.9 L178.9,151.7 L251.3,66.4 L323.8,90.0 L323.8,186 Z"/><polyline class="line" points="34.0,134.2 106.4,99.9 178.9,151.7 251.3,66.4 323.8,90.0"/><path class="area" d="M468.7,186 L468.7,77.8 L559.1,96.1 L631.6,46.6 L631.6,186 Z"/><polyline class="line" points="468.7,77.8 559.1,96.1 631.6,46.6"/><line class="line" x1="631.6" y1="46.6" x2="704.0" y2="61.1" stroke-dasharray="4 4"/><g class="xlab"><text x="34.0" y="204" text-anchor="middle" style="font-size:12px">1</text><text x="106.4" y="204" text-anchor="middle" style="font-size:12px">2</text><text x="178.9" y="204" text-anchor="middle" style="font-size:12px">3</text><text x="251.3" y="204" text-anchor="middle" style="font-size:12px">4</text><text x="323.8" y="204" text-anchor="middle" style="font-size:12px">5</text><text x="396.2" y="204" text-anchor="middle" style="font-size:12px">6</text><text x="468.7" y="204" text-anchor="middle" style="font-size:12px">7</text><text x="559.1" y="204" text-anchor="middle" style="font-size:12px">1</text><text x="631.6" y="204" text-anchor="middle" style="font-size:12px">2</text><text x="704.0" y="204" text-anchor="middle" style="font-size:12px">3</text><text class="gap-mark" x="396.2" y="167.7" text-anchor="middle" style="font-size:12px">пропуск</text><path class="bracket" d="M26.0 212v5H476.7v-5"/><text class="season" x="251.3" y="232" text-anchor="middle" style="font-size:12px">26ЧУ · 2025–26</text><path class="bracket" d="M551.1 212v5H712.0v-5"/><text class="season" x="631.6" y="232" text-anchor="middle" style="font-size:12px">27ЧУ · 2026–27</text></g><circle class="hit" cx="34.0" cy="134.2" r="14" tabindex="0" data-tip="211,33|1 етап 26ЧУ, Київ|4 місце" aria-label="1 етап 26ЧУ, Київ: середній 211,33, 4 місце"/><circle class="dot" cx="34.0" cy="134.2" r="4"/><circle class="hit" cx="106.4" cy="99.9" r="14" tabindex="0" data-tip="218,83|2 етап 26ЧУ, Вінниця|2 місце" aria-label="2 етап 26ЧУ, Вінниця: середній 218,83, 2 місце"/><circle class="dot" cx="106.4" cy="99.9" r="4"/><circle class="hit" cx="178.9" cy="151.7" r="14" tabindex="0" data-tip="207,50|3 етап 26ЧУ, Запоріжжя|6 місце" aria-label="3 етап 26ЧУ, Запоріжжя: середній 207,50, 6 місце"/><circle class="dot" cx="178.9" cy="151.7" r="4"/><circle class="hit" cx="251.3" cy="66.4" r="14" tabindex="0" data-tip="226,17|4 етап 26ЧУ, Дніпро|1 місце" aria-label="4 етап 26ЧУ, Дніпро: середній 226,17, 1 місце"/><circle class="dot" cx="251.3" cy="66.4" r="4"/><circle class="hit" cx="323.8" cy="90.0" r="14" tabindex="0" data-tip="221,00|5 етап 26ЧУ, Харків|3 місце" aria-label="5 етап 26ЧУ, Харків: середній 221,00, 3 місце"/><circle class="dot" cx="323.8" cy="90.0" r="4"/><circle class="hit" cx="468.7" cy="77.8" r="14" tabindex="0" data-tip="223,67|7 етап 26ЧУ, Київ|2 місце" aria-label="7 етап 26ЧУ, Київ: середній 223,67, 2 місце"/><circle class="dot" cx="468.7" cy="77.8" r="4"/><circle class="hit" cx="559.1" cy="96.1" r="14" tabindex="0" data-tip="219,67|1 етап 27ЧУ, Львів|2 місце" aria-label="1 етап 27ЧУ, Львів: середній 219,67, 2 місце"/><circle class="dot" cx="559.1" cy="96.1" r="4"/><circle class="hit" cx="631.6" cy="46.6" r="14" tabindex="0" data-tip="230,50|2 етап 27ЧУ, Одеса|1 місце" aria-label="2 етап 27ЧУ, Одеса: середній 230,50, 1 місце"/><circle class="dot is-last" cx="631.6" cy="46.6" r="5"/><circle class="hit" cx="704.0" cy="61.1" r="14" tabindex="0" data-tip="227,33|3 етап 27ЧУ, Київ|наживо, після 3 ігор" aria-label="3 етап 27ЧУ, Київ: середній 227,33, наживо, після 3 ігор"/><circle class="dot is-live" cx="704.0" cy="61.1" r="5" style="fill: var(--v-color-surface); stroke: var(--w-chart-line); stroke-width:2"/><text class="endlabel" x="631.6" y="34.6" text-anchor="middle" style="font-size:13px">230,50</text><text class="gap-mark" x="704.0" y="81.1" text-anchor="middle" style="font-size:12px">наживо</text></svg><svg viewBox="0 0 380 236" class="w-chart__svg w-chart__svg--narrow" role="img" aria-labelledby="ch-title-narrow ch-desc-narrow"><title id="ch-title-narrow">Середній бал Дмитра Шевчука за етапами</title><desc id="ch-desc-narrow">Сезон 2025–26: від 207,50 до 226,17, 6 етап пропущено. Сезон 2026–27: 219,67 і 230,50 — найвищий результат; на 3 етапі, що триває, 227,33 після 3 ігор.</desc><g class="grid"><line x1="34" x2="364" y1="186.0" y2="186.0"/><line x1="34" x2="364" y1="140.3" y2="140.3"/><line x1="34" x2="364" y1="94.6" y2="94.6"/><line x1="34" x2="364" y1="48.9" y2="48.9"/></g><g class="axis"><text x="28" y="190.0" text-anchor="end" style="font-size:14px">200</text><text x="28" y="144.3" text-anchor="end" style="font-size:14px">210</text><text x="28" y="98.6" text-anchor="end" style="font-size:14px">220</text><text x="28" y="52.9" text-anchor="end" style="font-size:14px">230</text></g><path class="area" d="M34.0,186 L34.0,134.2 L68.7,99.9 L103.3,151.7 L138.0,66.4 L172.7,90.0 L172.7,186 Z"/><polyline class="line" points="34.0,134.2 68.7,99.9 103.3,151.7 138.0,66.4 172.7,90.0"/><path class="area" d="M242.0,186 L242.0,77.8 L294.7,96.1 L329.3,46.6 L329.3,186 Z"/><polyline class="line" points="242.0,77.8 294.7,96.1 329.3,46.6"/><line class="line" x1="329.3" y1="46.6" x2="364.0" y2="61.1" stroke-dasharray="4 4"/><g class="xlab"><text x="34.0" y="204" text-anchor="middle" style="font-size:14px">1</text><text x="68.7" y="204" text-anchor="middle" style="font-size:14px">2</text><text x="103.3" y="204" text-anchor="middle" style="font-size:14px">3</text><text x="138.0" y="204" text-anchor="middle" style="font-size:14px">4</text><text x="172.7" y="204" text-anchor="middle" style="font-size:14px">5</text><text x="207.3" y="204" text-anchor="middle" style="font-size:14px">6</text><text x="242.0" y="204" text-anchor="middle" style="font-size:14px">7</text><text x="294.7" y="204" text-anchor="middle" style="font-size:14px">1</text><text x="329.3" y="204" text-anchor="middle" style="font-size:14px">2</text><text x="364.0" y="204" text-anchor="middle" style="font-size:14px">3</text><text class="gap-mark" x="207.3" y="167.7" text-anchor="middle" style="font-size:13px">пропуск</text><path class="bracket" d="M26.0 212v5H250.0v-5"/><text class="season" x="138.0" y="232" text-anchor="middle" style="font-size:14px">26ЧУ · 2025–26</text><path class="bracket" d="M286.7 212v5H372.0v-5"/><text class="season" x="329.3" y="232" text-anchor="middle" style="font-size:14px">27ЧУ · 2026–27</text></g><circle class="hit" cx="34.0" cy="134.2" r="14" tabindex="0" data-tip="211,33|1 етап 26ЧУ, Київ|4 місце" aria-label="1 етап 26ЧУ, Київ: середній 211,33, 4 місце"/><circle class="dot" cx="34.0" cy="134.2" r="4"/><circle class="hit" cx="68.7" cy="99.9" r="14" tabindex="0" data-tip="218,83|2 етап 26ЧУ, Вінниця|2 місце" aria-label="2 етап 26ЧУ, Вінниця: середній 218,83, 2 місце"/><circle class="dot" cx="68.7" cy="99.9" r="4"/><circle class="hit" cx="103.3" cy="151.7" r="14" tabindex="0" data-tip="207,50|3 етап 26ЧУ, Запоріжжя|6 місце" aria-label="3 етап 26ЧУ, Запоріжжя: середній 207,50, 6 місце"/><circle class="dot" cx="103.3" cy="151.7" r="4"/><circle class="hit" cx="138.0" cy="66.4" r="14" tabindex="0" data-tip="226,17|4 етап 26ЧУ, Дніпро|1 місце" aria-label="4 етап 26ЧУ, Дніпро: середній 226,17, 1 місце"/><circle class="dot" cx="138.0" cy="66.4" r="4"/><circle class="hit" cx="172.7" cy="90.0" r="14" tabindex="0" data-tip="221,00|5 етап 26ЧУ, Харків|3 місце" aria-label="5 етап 26ЧУ, Харків: середній 221,00, 3 місце"/><circle class="dot" cx="172.7" cy="90.0" r="4"/><circle class="hit" cx="242.0" cy="77.8" r="14" tabindex="0" data-tip="223,67|7 етап 26ЧУ, Київ|2 місце" aria-label="7 етап 26ЧУ, Київ: середній 223,67, 2 місце"/><circle class="dot" cx="242.0" cy="77.8" r="4"/><circle class="hit" cx="294.7" cy="96.1" r="14" tabindex="0" data-tip="219,67|1 етап 27ЧУ, Львів|2 місце" aria-label="1 етап 27ЧУ, Львів: середній 219,67, 2 місце"/><circle class="dot" cx="294.7" cy="96.1" r="4"/><circle class="hit" cx="329.3" cy="46.6" r="14" tabindex="0" data-tip="230,50|2 етап 27ЧУ, Одеса|1 місце" aria-label="2 етап 27ЧУ, Одеса: середній 230,50, 1 місце"/><circle class="dot is-last" cx="329.3" cy="46.6" r="5"/><circle class="hit" cx="364.0" cy="61.1" r="14" tabindex="0" data-tip="227,33|3 етап 27ЧУ, Київ|наживо, після 3 ігор" aria-label="3 етап 27ЧУ, Київ: середній 227,33, наживо, після 3 ігор"/><circle class="dot is-live" cx="364.0" cy="61.1" r="5" style="fill: var(--v-color-surface); stroke: var(--w-chart-line); stroke-width:2"/><text class="endlabel" x="329.3" y="34.6" text-anchor="middle" style="font-size:15px">230,50</text><text class="gap-mark" x="364.0" y="81.1" text-anchor="middle" style="font-size:13px">наживо</text></svg>
+              <div class="w-chart__tip" hidden><strong></strong><span></span></div>
+            </div>
+            <details class="w-chart-table">
+              <summary>Показати як таблицю <span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></summary>
+              <div class="v-table-wrap" tabindex="0" role="region" aria-label="Середній бал за етапами, таблиця">
+                <table class="v-table v-table--compact">
+                  <caption class="v-sr-only">Середній бал за етапами</caption>
+                  <thead><tr><th scope="col">Етап</th><th scope="col" class="is-num">Місце</th><th scope="col" class="is-num">Сер.</th></tr></thead>
+                  <tbody>
+                    <tr><td>1 етап 26ЧУ, Київ</td><td class="is-num">4</td><td class="is-num">211,33</td></tr>
+                    <tr><td>2 етап 26ЧУ, Вінниця</td><td class="is-num">2</td><td class="is-num">218,83</td></tr>
+                    <tr><td>3 етап 26ЧУ, Запоріжжя</td><td class="is-num">6</td><td class="is-num">207,50</td></tr>
+                    <tr><td>4 етап 26ЧУ, Дніпро</td><td class="is-num">1</td><td class="is-num">226,17</td></tr>
+                    <tr><td>5 етап 26ЧУ, Харків</td><td class="is-num">3</td><td class="is-num">221,00</td></tr>
+                    <tr><td>6 етап 26ЧУ, Одеса</td><td class="is-num v-subtle">—</td><td class="is-num v-subtle">пропуск</td></tr>
+                    <tr><td>7 етап 26ЧУ, Київ</td><td class="is-num">2</td><td class="is-num">223,67</td></tr>
+                    <tr><td>1 етап 27ЧУ, Львів</td><td class="is-num">2</td><td class="is-num">219,67</td></tr>
+                    <tr><td>2 етап 27ЧУ, Одеса</td><td class="is-num">1</td><td class="is-num">230,50</td></tr>
+                    <tr><td>3 етап 27ЧУ, Київ (наживо)</td><td class="is-num">1</td><td class="is-num">227,33</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+
+          <section class="w-panel-card" aria-labelledby="trend-title">
+            <div class="w-panel-card__head"><h2 id="trend-title" class="v-h4">Місце в рейтингу</h2></div>
+            <ol class="w-trend" role="list">
+              <li><span class="w-trend__date">26.10.2026</span><span>після 2 етапу 27ЧУ</span><span class="w-trend__place"><span class="v-medal v-medal--gold">1<span class="v-sr-only">, золото</span></span><span class="v-delta v-delta--up"><span class="v-sr-only">Піднявся на </span>1</span></span></li>
+              <li><span class="w-trend__date">21.09.2026</span><span>після 1 етапу 27ЧУ</span><span class="w-trend__place"><span class="v-medal v-medal--silver">2<span class="v-sr-only">, срібло</span></span><span class="v-delta v-delta--new">Старт</span></span></li>
+              <li><span class="w-trend__date">14.06.2026</span><span>підсумок 26ЧУ, 166 очок</span><span class="w-trend__place"><span class="v-medal v-medal--bronze">3<span class="v-sr-only">, бронза</span></span></span></li>
+              <li><span class="w-trend__date">16.06.2025</span><span>підсумок 25ЧУ, 151 очко</span><span class="w-trend__place"><span class="v-place">5</span></span></li>
+            </ol>
+            <a class="v-link-more" href="rating.html">Увесь рейтинг <span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a>
+          </section>
+        </div>
+
+        <!-- ===== Tournament history ===== -->
+        <section aria-labelledby="history-title">
+          <div class="w-shead">
+            <h2 class="v-tick" id="history-title">Історія турнірів</h2>
+            <span class="v-small v-muted">41 турнір з 2016 року</span>
+          </div>
+          <div class="v-table-wrap v-table-wrap--page">
+            <table class="v-table v-table--zebra w-history">
+              <caption class="v-sr-only">Історія турнірів Дмитра Шевчука, від найновішого. Показано 9 з 41.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="w-history__date v-hide-sm">Дата</th>
+                  <th scope="col">Турнір</th>
+                  <th scope="col" class="is-num">Місце</th>
+                  <th scope="col" class="is-num v-hide-sm">Ігор</th>
+                  <th scope="col" class="is-num v-hide-sm">Сума</th>
+                  <th scope="col" class="is-num"><abbr title="Середній бал">Сер.</abbr></th>
+                  <th scope="col" class="is-num v-hide-sm"><abbr title="Очки рейтингу за етап">Очки</abbr></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="w-history__date v-hide-sm">25–26.10.2026</td><td><a class="v-link" href="tournament.html">27ЧУ · 2 етап</a><span class="w-history__sub">Одеса<span class="v-only-sm"> · 25–26.10.2026</span></span></td><td class="is-num"><span class="v-medal v-medal--gold">1<span class="v-sr-only">, золото</span></span></td><td class="is-num v-hide-sm">6</td><td class="is-num v-hide-sm">1&#8239;383</td><td class="is-num">230,50</td><td class="is-num v-hide-sm is-strong">36</td></tr>
+                <tr><td class="w-history__date v-hide-sm">20–21.09.2026</td><td><a class="v-link" href="tournament.html">27ЧУ · 1 етап</a><span class="w-history__sub">Львів<span class="v-only-sm"> · 20–21.09.2026</span></span></td><td class="is-num"><span class="v-medal v-medal--silver">2<span class="v-sr-only">, срібло</span></span></td><td class="is-num v-hide-sm">6</td><td class="is-num v-hide-sm">1&#8239;318</td><td class="is-num">219,67</td><td class="is-num v-hide-sm is-strong">34</td></tr>
+                <tr><td class="w-history__date v-hide-sm">13–14.06.2026</td><td><a class="v-link" href="tournament.html">26ЧУ · 7 етап</a><span class="w-history__sub">Київ<span class="v-only-sm"> · 13–14.06.2026</span></span></td><td class="is-num"><span class="v-medal v-medal--silver">2<span class="v-sr-only">, срібло</span></span></td><td class="is-num v-hide-sm">6</td><td class="is-num v-hide-sm">1&#8239;342</td><td class="is-num">223,67</td><td class="is-num v-hide-sm is-strong">34</td></tr>
+                <tr><td class="w-history__date v-hide-sm">13–15.03.2026</td><td><a class="v-link" href="tournament.html">Кубок України 2026</a><span class="w-history__sub">Київ · не входить до рейтингу<span class="v-only-sm"> · 13–15.03.2026</span></span></td><td class="is-num"><span class="v-medal v-medal--bronze">3<span class="v-sr-only">, бронза</span></span></td><td class="is-num v-hide-sm">8</td><td class="is-num v-hide-sm">1&#8239;761</td><td class="is-num">220,13</td><td class="is-num v-hide-sm v-subtle">—</td></tr>
+                <tr><td class="w-history__date v-hide-sm">21–22.02.2026</td><td><a class="v-link" href="tournament.html">26ЧУ · 5 етап</a><span class="w-history__sub">Харків<span class="v-only-sm"> · 21–22.02.2026</span></span></td><td class="is-num"><span class="v-medal v-medal--bronze">3<span class="v-sr-only">, бронза</span></span></td><td class="is-num v-hide-sm">6</td><td class="is-num v-hide-sm">1&#8239;326</td><td class="is-num">221,00</td><td class="is-num v-hide-sm is-strong">32</td></tr>
+                <tr><td class="w-history__date v-hide-sm">24–25.01.2026</td><td><a class="v-link" href="tournament.html">26ЧУ · 4 етап</a><span class="w-history__sub">Дніпро<span class="v-only-sm"> · 24–25.01.2026</span></span></td><td class="is-num"><span class="v-medal v-medal--gold">1<span class="v-sr-only">, золото</span></span></td><td class="is-num v-hide-sm">6</td><td class="is-num v-hide-sm">1&#8239;357</td><td class="is-num">226,17</td><td class="is-num v-hide-sm is-strong">36</td></tr>
+                <tr><td class="w-history__date v-hide-sm">22–23.11.2025</td><td><a class="v-link" href="tournament.html">26ЧУ · 3 етап</a><span class="w-history__sub">Запоріжжя<span class="v-only-sm"> · 22–23.11.2025</span></span></td><td class="is-num"><span class="v-place">6</span></td><td class="is-num v-hide-sm">6</td><td class="is-num v-hide-sm">1&#8239;245</td><td class="is-num">207,50</td><td class="is-num v-hide-sm is-strong">28</td></tr>
+                <tr><td class="w-history__date v-hide-sm">25–26.10.2025</td><td><a class="v-link" href="tournament.html">26ЧУ · 2 етап</a><span class="w-history__sub">Вінниця<span class="v-only-sm"> · 25–26.10.2025</span></span></td><td class="is-num"><span class="v-medal v-medal--silver">2<span class="v-sr-only">, срібло</span></span></td><td class="is-num v-hide-sm">6</td><td class="is-num v-hide-sm">1&#8239;313</td><td class="is-num">218,83</td><td class="is-num v-hide-sm is-strong">34</td></tr>
+                <tr><td class="w-history__date v-hide-sm">20–21.09.2025</td><td><a class="v-link" href="tournament.html">26ЧУ · 1 етап</a><span class="w-history__sub">Київ<span class="v-only-sm"> · 20–21.09.2025</span></span></td><td class="is-num"><span class="v-place">4</span></td><td class="is-num v-hide-sm">6</td><td class="is-num v-hide-sm">1&#8239;268</td><td class="is-num">211,33</td><td class="is-num v-hide-sm is-strong">30</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="w-more"><span>Показано 9 з 41</span><button class="v-btn v-btn--secondary" type="button">Показати ще</button></div>
+        </section>
+
+        <p class="w-privacy"><span class="v-icon v-icon--shield" aria-hidden="true"></span>Публічна сторінка спортсмена: лише імʼя, клуб і результати. Дата народження, контакти й фото не публікуються.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       SITE FOOTER (shared shell, identical on every public page)
+       ===================================================================== -->
+  <footer class="v-footer v-lanes w-footer">
+    <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="v-container">
+      <div class="w-footer__grid">
+        <div class="w-footer__brand">
+          <a class="w-footer__badge" href="index.html"><img src="../brand/vfsb-badge-inverse.svg" width="88" height="88" alt="ВФСБ: на головну"></a>
+          <p class="w-footer__name">Всеукраїнська федерація спортивного боулінгу</p>
+          <p class="w-footer__about v-footer__muted v-small">Чемпіонати України, офіційний рейтинг спортсменів і клуби з усієї країни. Працюємо з 2005 року.</p>
+        </div>
+        <nav aria-labelledby="ft-competitions">
+          <p class="v-footer__title" id="ft-competitions">Змагання</p>
+          <ul class="v-footer__links">
+            <li><a href="calendar.html">Календар</a></li>
+            <li><a href="tournament.html">Результати</a></li>
+            <li><a href="rating.html">Рейтинг</a></li>
+            <li><a href="clubs.html">Клуби</a></li>
+            <li><a href="registration.html">Заявка на турнір</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="ft-federation">
+          <p class="v-footer__title" id="ft-federation">Федерація</p>
+          <ul class="v-footer__links">
+            <li><a href="news.html">Новини</a></li>
+            <li><a href="gallery.html">Фото</a></li>
+            <li><a href="federation.html">Про федерацію</a></li>
+            <li><a href="federation.html#documents">Документи й положення</a></li>
+          </ul>
+        </nav>
+        <div class="w-footer__contacts">
+          <p class="v-footer__title">Контакти</p>
+          <a class="w-footer__mail" href="mailto:info@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>info@bowling.com.ua</a>
+          <p class="v-footer__muted v-small">Київ, Україна</p>
+          <ul class="w-social" aria-label="Ми в соцмережах">
+            <li><a href="#" aria-label="Facebook"><span class="v-icon w-icon--facebook" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Instagram"><span class="v-icon w-icon--instagram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Telegram"><span class="v-icon w-icon--telegram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="YouTube"><span class="v-icon w-icon--youtube" aria-hidden="true"></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="v-footer__bottom">
+        <span>© ВФСБ 2005–2026</span>
+        <a href="federation.html#privacy">Політика конфіденційності</a>
+        <span>Шрифт e-Ukraine, <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a></span>
+      </div>
+    </div>
+  </footer>
+  <!-- ======================= END SITE FOOTER ======================= -->
+</body>
+</html>

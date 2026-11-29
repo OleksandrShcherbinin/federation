@@ -6,6 +6,7 @@
 
 # Source photos from Google Drive (large, kept out of git)
 /images/
+/design-images/
 
 # Secrets
 .env

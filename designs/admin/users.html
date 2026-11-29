@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Користувачі та ролі · ВФСБ Адмін</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Користувачі адмінки, ролі, запрошення і матриця прав ролей.">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens/fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vfsb.css">
+<link rel="stylesheet" href="admin.css">
+<script src="../assets/mockup.js"></script>
+<script src="admin.js" defer></script>
+</head>
+<body class="a-body">
+<a class="v-skip-link" href="#main">Перейти до вмісту</a>
+<div class="a-scrim a-scrim--nav" aria-hidden="true"></div>
+<aside class="a-sidebar" id="a-sidebar" aria-label="Розділи адмінки">
+<div style="display:flex;align-items:center;padding-right:12px;border-bottom:1px solid rgb(255 255 255 / 0.1)">
+<a class="a-brand" href="index.html" style="border:0;flex:1"><img src="../brand/vfsb-mark.svg" alt="" width="40" height="40"><span class="a-brand__name">ВФСБ</span><span class="a-brand__tag">Адмін</span><span class="v-sr-only">, на головну адмінки</span></a>
+<button class="v-icon-btn a-sidebar__close" type="button" aria-label="Закрити меню" title="Закрити меню" data-a-nav-toggle><span class="v-icon v-icon--x" aria-hidden="true"></span></button>
+</div>
+<nav class="a-nav" aria-label="Головне меню">
+<div class="a-nav__group">
+<ul>
+<li><a class="a-nav__link" href="index.html"><span class="v-icon v-icon--home" aria-hidden="true"></span><span>Огляд</span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Змагання">Змагання</p><ul aria-labelledby="nav-Змагання">
+<li><a class="a-nav__link" href="tournaments.html"><span class="v-icon v-icon--trophy" aria-hidden="true"></span><span>Турніри</span></a></li>
+<li><a class="a-nav__link" href="registrations.html"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span><span>Заявки</span><span class="a-nav__count">7<span class="v-sr-only"> нових заявок</span></span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--user" aria-hidden="true"></span><span>Спортсмени</span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--shield" aria-hidden="true"></span><span>Клуби</span></a></li>
+<li><a class="a-nav__link" href="rating.html"><span class="v-icon v-icon--chart" aria-hidden="true"></span><span>Рейтинг</span><span class="a-nav__count">1<span class="v-sr-only"> перерахунок чекає затвердження</span></span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Сайт">Сайт</p><ul aria-labelledby="nav-Сайт">
+<li><a class="a-nav__link" href="news-edit.html"><span class="v-icon v-icon--news" aria-hidden="true"></span><span>Новини</span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--image" aria-hidden="true"></span><span>Галерея</span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Доступ">Доступ</p><ul aria-labelledby="nav-Доступ">
+<li><a class="a-nav__link" href="users.html" aria-current="page"><span class="v-icon a-icon--key" aria-hidden="true"></span><span>Користувачі та ролі</span></a></li>
+</ul></div>
+</nav>
+<div class="a-sidebar__foot"><ul class="a-list" style="list-style:none"><li style="border:0"><a class="a-nav__link" href="#" data-a-missing><span class="v-icon a-icon--globe" aria-hidden="true"></span><span>Відкрити сайт<span class="v-sr-only"> (нова вкладка)</span></span><span class="v-icon a-icon--external" aria-hidden="true"></span></a></li><li style="border:0"><a class="a-nav__link" href="#" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span><span>Довідка</span></a></li></ul><p class="a-sidebar__meta">Система змагань ВФСБ · макет 0.1</p></div>
+</aside>
+<div class="a-main">
+<header class="a-topbar">
+  <button class="v-icon-btn a-burger" type="button" aria-label="Меню розділів" aria-controls="a-sidebar" aria-expanded="false" data-a-nav-toggle><span class="v-icon v-icon--menu" aria-hidden="true"></span></button>
+  <div class="a-context"><button class="a-context__btn" type="button" aria-haspopup="true" aria-expanded="false" data-a-popover="pop-context"><span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span><span class="a-context__text"><span class="a-context__label">Турнір</span><span class="a-context__name">27ЧУ · 3 етап <span class="a-context__meta">· Київ · 28–30.11</span></span></span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></button><div class="a-popover" id="pop-context" hidden><p class="a-popover__label">Перемкнути турнір</p><a class="a-menu-item" href="results.html" aria-current="true"><span class="a-menu-item__text"><span><b>27ЧУ · 3 етап</b></span><small>Київ · 28–30.11</small></span><span class="v-badge v-badge--live v-badge--slant "><span class="v-live-dot" aria-hidden="true"></span>Триває</span></a><a class="a-menu-item" href="lane-draw.html"><span class="a-menu-item__text"><span><b>Зимовий кубок ВФСБ</b></span><small>Запоріжжя · 12–13.12</small></span><span class="v-badge v-badge--info"><span class="v-icon a-icon--lanes" aria-hidden="true"></span>Жеребкування</span></a><a class="a-menu-item" href="registrations.html"><span class="a-menu-item__text"><span><b>27ЧУ · 4 етап</b></span><small>Дніпро · 24–25.01.2027</small></span><span class="v-badge v-badge--success"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span>Реєстрація відкрита</span></a><a class="a-menu-item" href="tournament-edit.html"><span class="a-menu-item__text"><span><b>27ЧУ · 5 етап</b></span><small>Харків · 21–22.02.2027</small></span><span class="v-badge v-badge--outline"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Чернетка</span></a><div class="a-menu-sep"></div><a class="a-menu-item" href="tournaments.html"><span class="v-icon v-icon--trophy" aria-hidden="true"></span><span class="a-menu-item__text">Усі турніри сезону</span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a></div></div>
+  <span class="a-topbar__spacer"></span>
+  <span class="v-sync v-sync--saved" title="Звʼязок із сервером є. Ваші зміни збережено о 14:30:12."><span class="v-icon v-icon--check" aria-hidden="true"></span><span class="a-sync-text--long">Онлайн · усе збережено</span><span class="a-sync-text--short">Збережено</span><span class="v-sr-only">. Останнє збереження о 14:30:12</span></span>
+  <button class="v-icon-btn a-help" type="button" aria-label="Довідка до цієї сторінки" title="Довідка до цієї сторінки" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span></button>
+  <div class="a-user">
+    <button class="a-user__btn" type="button" aria-haspopup="true" aria-expanded="false" data-a-popover="pop-user">
+      <span class="v-avatar v-avatar--sm" aria-hidden="true">ПД</span>
+      <span class="a-user__text"><span class="a-user__name">Петро Данилюк</span><span class="a-user__role">Виконавчий директор</span></span>
+      <span class="v-sr-only">, Виконавчий директор. Меню користувача</span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span>
+    </button>
+    <div class="a-popover a-popover--right" id="pop-user" hidden>
+      <p class="a-popover__label">Ваша роль</p>
+      <p style="padding:0 12px 8px;font-size:var(--v-text-sm);line-height:var(--v-leading-sm)"><b>Виконавчий директор</b><br><span class="v-muted">Ролі призначає виконавчий директор.</span></p>
+      <div class="a-menu-sep"></div>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon v-icon--user" aria-hidden="true"></span><span class="a-menu-item__text">Мій профіль</span></a>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span><span class="a-menu-item__text">Довідка для ролі</span></a>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon a-icon--logout" aria-hidden="true"></span><span class="a-menu-item__text">Вийти</span></a>
+    </div>
+  </div>
+</header>
+<main id="main" class="a-content" tabindex="-1">
+
+<nav aria-label="Ви тут"><ol class="a-crumbs"><li><a href="index.html">Огляд</a></li><li><span aria-current="page">Користувачі та ролі</span></li></ol></nav>
+<div class="a-pagehead">
+  <div class="a-pagehead__row">
+    <div class="a-pagehead__main">
+      <h1 class="a-title">Користувачі та ролі</h1>
+      <p class="a-pagehead__meta"><span><span class="v-icon a-icon--users" aria-hidden="true"></span>7 активних · 1 запрошення · 1 вимкнено</span><span><span class="v-icon v-icon--shield" aria-hidden="true"></span>Ролі призначає лише виконавчий директор</span></p>
+    </div>
+    <div class="a-pagehead__actions"><button class="v-btn v-btn--ghost" type="button" ><span class="v-icon v-icon--history" aria-hidden="true"></span>Журнал доступу</button><button class="v-btn v-btn--accent" type="button" data-a-open="dlg-invite"><span class="v-icon a-icon--user-plus" aria-hidden="true"></span>Запросити користувача</button></div>
+  </div>
+</div>
+
+<div class="a-stack">
+<section class="a-panel" aria-labelledby="u-t">
+<div class="a-panel__head"><h2 class="a-panel__title" id="u-t"><span class="v-icon a-icon--users" aria-hidden="true"></span>Команда</h2>
+<div class="v-input-icon" style="flex:0 1 260px"><span class="v-icon v-icon--search" aria-hidden="true"></span><input class="v-input" type="search" placeholder="Імʼя або пошта" aria-label="Знайти користувача" style="min-height:40px"></div></div>
+<div class="v-table-wrap" role="region" aria-labelledby="u-t" tabindex="0" style="border:0;border-radius:0 0 var(--v-radius-lg) var(--v-radius-lg)">
+<table class="v-table a-table a-users" style="min-width:960px"><caption class="v-sr-only">Користувачі адмінки</caption>
+<thead><tr><th scope="col">Користувач</th><th scope="col">Роль</th><th scope="col">Доступ</th><th scope="col">Остання активність</th><th scope="col">Стан</th><th scope="col" class="a-col-actions"><span class="v-sr-only">Дії</span></th></tr></thead>
+<tbody><tr class="">
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ПД</span><div class="a-person__text"><span class="a-person__name">Петро Данилюк <span class='v-badge v-badge--outline'>Ви</span></span><span class="a-person__sub">p.danyliuk@vfsb.example</span></div></div></td>
+<td><span class="a-role-tag">Виконавчий директор</span></td>
+<td class="a-muted-cell" style="color:var(--v-color-text)">Усе</td>
+<td class="a-muted-cell">щойно · це ви</td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Активний</span></td>
+<td class="a-col-actions"><button class="v-icon-btn" type="button" aria-disabled="true" aria-label="Свою роль директора змінити не можна" title="Свою роль директора змінити не можна" style="opacity:.45"><span class="v-icon v-icon--pencil" aria-hidden="true"></span></button><button class="v-icon-btn " type="button" aria-label="Ще дії: Петро Данилюк" title="Ще дії: Петро Данилюк" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ГМ</span><div class="a-person__text"><span class="a-person__name">Ганна Мороз</span><span class="a-person__sub">h.moroz@vfsb.example</span></div></div></td>
+<td><span class="a-role-tag">Головний секретар змагань</span></td>
+<td class="a-muted-cell" style="color:var(--v-color-text)">Усі турніри</td>
+<td class="a-muted-cell">сьогодні о 14:30 · телефон</td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Активний</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Змінити роль: Ганна Мороз" title="Змінити роль: Ганна Мороз" ><span class="v-icon v-icon--pencil" aria-hidden="true"></span></button><button class="v-icon-btn " type="button" aria-label="Ще дії: Ганна Мороз" title="Ще дії: Ганна Мороз" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ВК</span><div class="a-person__text"><span class="a-person__name">Василь Кузьменко</span><span class="a-person__sub">v.kuzmenko@vfsb.example</span></div></div></td>
+<td><span class="a-role-tag">Суддя</span></td>
+<td class="a-muted-cell" style="color:var(--v-color-text)">Усі турніри</td>
+<td class="a-muted-cell">сьогодні о 14:30 · Планшет 1</td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Активний</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Змінити роль: Василь Кузьменко" title="Змінити роль: Василь Кузьменко" ><span class="v-icon v-icon--pencil" aria-hidden="true"></span></button><button class="v-icon-btn " type="button" aria-label="Ще дії: Василь Кузьменко" title="Ще дії: Василь Кузьменко" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ІК</span><div class="a-person__text"><span class="a-person__name">Ірина Ковтун</span><span class="a-person__sub">i.kovtun@vfsb.example</span></div></div></td>
+<td><span class="a-role-tag">Суддя</span></td>
+<td class="a-muted-cell" style="color:var(--v-color-text)">27ЧУ · 3 етап</td>
+<td class="a-muted-cell">сьогодні о 14:29 · Планшет 2</td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Активний</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Змінити роль: Ірина Ковтун" title="Змінити роль: Ірина Ковтун" data-a-open="dlg-role"><span class="v-icon v-icon--pencil" aria-hidden="true"></span></button><button class="v-icon-btn " type="button" aria-label="Ще дії: Ірина Ковтун" title="Ще дії: Ірина Ковтун" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">МТ</span><div class="a-person__text"><span class="a-person__name">Микола Тимошенко</span><span class="a-person__sub">m.tymoshenko@vfsb.example</span></div></div></td>
+<td><span class="a-role-tag">Суддя</span></td>
+<td class="a-muted-cell" style="color:var(--v-color-text)">27ЧУ · 3 етап</td>
+<td class="a-muted-cell">сьогодні о 14:21 · Планшет 3, офлайн</td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Активний</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Змінити роль: Микола Тимошенко" title="Змінити роль: Микола Тимошенко" ><span class="v-icon v-icon--pencil" aria-hidden="true"></span></button><button class="v-icon-btn " type="button" aria-label="Ще дії: Микола Тимошенко" title="Ще дії: Микола Тимошенко" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ОЛ</span><div class="a-person__text"><span class="a-person__name">Оксана Левчук</span><span class="a-person__sub">o.levchuk@vfsb.example</span></div></div></td>
+<td><span class="a-role-tag">Адміністратор</span></td>
+<td class="a-muted-cell" style="color:var(--v-color-text)">Заявки всіх турнірів</td>
+<td class="a-muted-cell">сьогодні о 12:05</td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Активний</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Змінити роль: Оксана Левчук" title="Змінити роль: Оксана Левчук" ><span class="v-icon v-icon--pencil" aria-hidden="true"></span></button><button class="v-icon-btn " type="button" aria-label="Ще дії: Оксана Левчук" title="Ще дії: Оксана Левчук" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ЛФ</span><div class="a-person__text"><span class="a-person__name">Ліна Федорук</span><span class="a-person__sub">l.fedoruk@vfsb.example</span></div></div></td>
+<td><span class="a-role-tag">Контент-менеджер</span></td>
+<td class="a-muted-cell" style="color:var(--v-color-text)">Новини, галереї, слайдер</td>
+<td class="a-muted-cell">сьогодні о 14:22</td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Активний</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Змінити роль: Ліна Федорук" title="Змінити роль: Ліна Федорук" ><span class="v-icon v-icon--pencil" aria-hidden="true"></span></button><button class="v-icon-btn " type="button" aria-label="Ще дії: Ліна Федорук" title="Ще дії: Ліна Федорук" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">АС</span><div class="a-person__text"><span class="a-person__name">Андрій Савчишин</span><span class="a-person__sub">a.savchyshyn@vfsb.example</span></div></div></td>
+<td><span class="a-role-tag">Суддя</span></td>
+<td class="a-muted-cell" style="color:var(--v-color-text)">Зимовий кубок ВФСБ</td>
+<td class="a-muted-cell">запрошення діє до 04.12.2026</td>
+<td><span class="v-badge v-badge--info"><span class="v-icon a-icon--mail" aria-hidden="true"></span>Запрошено</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Надіслати запрошення ще раз: Андрій Савчишин" title="Надіслати запрошення ще раз: Андрій Савчишин" ><span class="v-icon a-icon--send" aria-hidden="true"></span></button><button class="v-icon-btn " type="button" aria-label="Ще дії: Андрій Савчишин" title="Ще дії: Андрій Савчишин" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="is-dim">
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ОП</span><div class="a-person__text"><span class="a-person__name">Олег Петрук</span><span class="a-person__sub">o.petruk@vfsb.example</span></div></div></td>
+<td><span class="a-role-tag">Контент-менеджер</span></td>
+<td class="a-muted-cell" style="color:var(--v-color-text)">—</td>
+<td class="a-muted-cell">вимкнено 01.10.2026</td>
+<td><span class="v-badge v-badge--outline"><span class="v-icon a-icon--x-circle" aria-hidden="true"></span>Вимкнено</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Увімкнути: Олег Петрук" title="Увімкнути: Олег Петрук" ><span class="v-icon a-icon--undo" aria-hidden="true"></span></button><button class="v-icon-btn " type="button" aria-label="Ще дії: Олег Петрук" title="Ще дії: Олег Петрук" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr></tbody></table></div>
+</section>
+
+<section class="a-panel" aria-labelledby="m-t">
+<div class="a-panel__head"><div><h2 class="a-panel__title" id="m-t"><span class="v-icon a-icon--key" aria-hidden="true"></span>Права ролей</h2><p class="a-panel__sub">З domain.md. Джерела розходяться в кількох клітинках — їх позначено.</p></div></div>
+<div class="a-panel__body a-panel__body--tight" style="border-bottom:1px solid var(--v-color-border)">
+<ul class="a-keys" aria-label="Позначки">
+<li><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span>дозволено</li>
+<li><span class="a-perm a-perm--no"><span class="v-icon v-icon--x" aria-hidden="true"></span></span>заборонено явно</li>
+<li><span class="a-perm a-perm--open"><span class="v-icon a-icon--help" aria-hidden="true"></span></span>відкрите питання</li>
+<li><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span>джерела не надають</li>
+</ul></div>
+<div class="v-table-wrap" role="region" aria-labelledby="mx-cap" tabindex="0" style="border:0;border-radius:0">
+<table class="v-table a-table a-matrix" style="min-width:860px">
+<caption id="mx-cap" class="v-sr-only">Права ролей: дія і хто може її виконувати</caption>
+<thead><tr><th scope="col">Дія</th><th scope="col" class="is-col-current">Директор</th><th scope="col" class="">Секретар</th><th scope="col" class="">Суддя</th><th scope="col" class="">Адміністратор</th><th scope="col" class="">Контент-менеджер</th><th scope="col" class="">Публіка</th></tr></thead>
+<tbody><tr><th scope="row">Призначати ролі</th><td class="is-col-current"><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td></tr><tr><th scope="row">Вести календар, формати, положення</th><td class="is-col-current"><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--no"><span class="v-icon v-icon--x" aria-hidden="true"></span></span><span class="v-sr-only">Заборонено</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td></tr><tr><th scope="row">Підтверджувати заявки, позначати оплату</th><td class="is-col-current"><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td></tr><tr><th scope="row">Вводити результати</th><td class="is-col-current"><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--open"><span class="v-icon a-icon--help" aria-hidden="true"></span></span><span class="v-sr-only">Відкрите питання</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td></tr><tr><th scope="row">Виправляти результати (із журналом)</th><td class="is-col-current"><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--open"><span class="v-icon a-icon--help" aria-hidden="true"></span></span><span class="v-sr-only">Відкрите питання</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td></tr><tr><th scope="row">Закривати турнір</th><td class="is-col-current"><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td></tr><tr><th scope="row">Відкривати закритий турнір повторно</th><td class="is-col-current"><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td></tr><tr><th scope="row">Проводити жеребкування</th><td class="is-col-current"><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td></tr><tr><th scope="row">Публікувати новини, галереї, слайдер</th><td class="is-col-current"><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td></tr><tr><th scope="row">Переглядати звіти відвідуваності</th><td class="is-col-current"><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td></tr><tr><th scope="row">Подавати заявку</th><td class="is-col-current"><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--none"><span class="v-icon a-icon--minus" aria-hidden="true"></span></span><span class="v-sr-only">Не надано</span></td><td class=""><span class="a-perm a-perm--open"><span class="v-icon a-icon--help" aria-hidden="true"></span></span><span class="v-sr-only">Відкрите питання</span></td></tr><tr><th scope="row">Переглядати результати, рейтинг, календар, новини</th><td class="is-col-current"><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td><td class=""><span class="a-perm a-perm--yes"><span class="v-icon v-icon--check" aria-hidden="true"></span></span><span class="v-sr-only">Дозволено</span></td></tr></tbody></table></div>
+<div class="a-panel__foot"><span>Повноваження адміністратора повністю не визначені. Стовпець «Директор» підсвічено — це ваша роль.</span></div>
+</section>
+<div class="a-cols" style="--a-col-min:320px">
+<aside class="a-note" role="note"><span class="a-note__tag"><span class="v-icon a-icon--help" aria-hidden="true"></span>Відкриті питання 1 і 2</span><div>Чи вводять і виправляють результати судді (поки так, з журналом) і хто подає заявки — <a href="../../docs/open-questions.md#1-who-registers">open-questions.md, п. 1</a>, <a href="../../docs/open-questions.md#2-who-enters-and-corrects-results">open-questions.md, п. 2</a>. Матриця — дані: коли рішення ухвалять, змінюється клітинка, а не код.</div></aside>
+<aside class="a-note" role="note"><span class="a-note__tag"><span class="v-icon v-icon--info" aria-hidden="true"></span>Пропозиція: хто бачить приватні дані</span><div>У domain.md цього рядка немає. У макеті дату народження й контакти бачать адміністратор, головний секретар і директор, а кожен перегляд пишеться в журнал доступу. Потрібне підтвердження.</div></aside>
+</div>
+</div>
+<section class="a-board" aria-label="Стани ролей (для перегляду макета)"><div class="a-board__head"><h2 class="a-board__title">Стани ролей</h2><p class="a-meta">Для перегляду макета.</p></div><div class="a-board__grid">
+<div class="a-specimen"><p class="a-specimen__cap">Запрошення: роль і обмеження турніром</p><dialog class="a-dialog a-dialog--primary" id="dlg-invite" aria-labelledby="inv-t" open>
+<div class="a-dialog__head"><span class="a-dialog__icon"><span class="v-icon a-icon--user-plus" aria-hidden="true"></span></span><h2 class="a-dialog__title" id="inv-t">Запросити користувача</h2><button class="v-icon-btn " type="button" aria-label="Закрити" title="Закрити" data-a-close><span class="v-icon v-icon--x" aria-hidden="true"></span></button></div>
+<div class="a-dialog__body">
+<div class="v-field"><label class="v-label" for="i-name">Імʼя та прізвище<span class="v-label__req" aria-hidden="true"> *</span></label><input class="v-input" id="i-name" value="Наталія Гуменна"></div>
+<div class="v-field"><label class="v-label" for="i-mail">Ел. пошта<span class="v-label__req" aria-hidden="true"> *</span></label><input class="v-input" id="i-mail" type="email" value="n.humenna@vfsb.example" spellcheck="false"></div>
+<fieldset class="a-fieldset"><legend class="v-label">Роль</legend><div class="a-choices" style="--a-choice-min:220px"><label class="a-choice"><input type="radio" name="role"><span class="a-choice__title">Виконавчий директор</span><span class="a-choice__desc">Призначає ролі, веде календар, бачить звіти відвідуваності. Власник продукту.</span></label><label class="a-choice"><input type="radio" name="role"><span class="a-choice__title">Головний секретар змагань</span><span class="a-choice__desc">Налаштовує турніри, жеребкування, вводить і виправляє результати, закриває турнір, затверджує рейтинг.</span></label><label class="a-choice"><input type="radio" name="role" checked><span class="a-choice__title">Суддя</span><span class="a-choice__desc">Вводить результати біля доріжок, відкриває закритий турнір повторно з причиною.</span></label><label class="a-choice"><input type="radio" name="role"><span class="a-choice__title">Адміністратор</span><span class="a-choice__desc">Підтверджує заявки, позначає оплату стартових внесків.</span></label><label class="a-choice"><input type="radio" name="role"><span class="a-choice__title">Контент-менеджер</span><span class="a-choice__desc">Публікує новини, галереї, слайдер головної.</span></label></div></fieldset>
+<div class="v-field"><label class="v-label" for="i-scope">Для яких турнірів</label><div class="v-select-wrap"><select class="v-select" id="i-scope" aria-describedby="i-scope-h"><option>Зимовий кубок ВФСБ</option><option>Усі турніри</option><option>27ЧУ · 4 етап</option></select></div><p class="v-hint" id="i-scope-h">Суддю можна обмежити турніром: після закриття доступ закінчиться сам.</p></div>
+<p class="a-meta">Лист із посиланням для входу діє 7 днів. Роль можна змінити будь-коли; кожна зміна пишеться в журнал.</p>
+</div>
+<div class="a-dialog__foot"><button class="v-btn v-btn--ghost" type="button" data-a-close>Скасувати</button><button class="v-btn v-btn--primary" type="button" data-a-close data-a-toast="Запрошення надіслано|n.humenna@vfsb.example · посилання діє 7 днів"><span class="v-icon a-icon--send" aria-hidden="true"></span>Надіслати запрошення</button></div></dialog></div>
+<div class="a-specimen"><p class="a-specimen__cap">Зміна ролі: що зміниться</p><dialog class="a-dialog a-dialog--warning" id="dlg-role" aria-labelledby="dlg-role-t" open>
+<div class="a-dialog__head"><span class="a-dialog__icon"><span class="v-icon a-icon--key" aria-hidden="true"></span></span><h2 class="a-dialog__title" id="dlg-role-t">Змінити роль Ірини Ковтун?</h2><button class="v-icon-btn " type="button" aria-label="Закрити" title="Закрити" data-a-close><span class="v-icon v-icon--x" aria-hidden="true"></span></button></div>
+<div class="a-dialog__body"><p><span class="a-role-tag">Суддя</span> <span class="a-change__arrow" aria-hidden="true">→</span> <span class="a-role-tag">Головний секретар змагань</span></p>
+<ul class="a-consequences"><li>Зможе налаштовувати турніри, проводити жеребкування, закривати турніри й затверджувати рейтинг.</li><li>Побачить приватні дані спортсменів у заявках.</li><li>Зміна діє з наступного оновлення сторінки й записується в журнал доступу.</li></ul></div>
+<div class="a-dialog__foot"><button class="v-btn v-btn--ghost" type="button" data-a-close>Скасувати</button><button class="v-btn v-btn--primary" type="button" data-a-close data-a-toast="Роль змінено|Ірина Ковтун · головний секретар змагань">Змінити роль</button></div></dialog></div>
+<div class="a-specimen"><p class="a-specimen__cap">Вимкнення користувача з ненадісланими результатами</p><dialog class="a-dialog a-dialog--danger" id="dlg-off" aria-labelledby="dlg-off-t" open>
+<div class="a-dialog__head"><span class="a-dialog__icon"><span class="v-icon a-icon--x-circle" aria-hidden="true"></span></span><h2 class="a-dialog__title" id="dlg-off-t">Вимкнути Миколу Тимошенка?</h2><button class="v-icon-btn " type="button" aria-label="Закрити" title="Закрити" data-a-close><span class="v-icon v-icon--x" aria-hidden="true"></span></button></div>
+<div class="a-dialog__body"><p>Він більше не зможе увійти. Його записи в журналах залишаться з іменем.</p>
+<div class="v-alert v-alert--warning" role="status"><span class="v-icon v-icon--alert-triangle v-alert__icon" aria-hidden="true"></span><div class="v-alert__content"><p class="v-alert__title">На Планшеті 3 є 3 ненадіслані результати</p><p class="v-alert__text">Вимкнення не видалить їх: вони надійдуть, щойно пристрій вийде на звʼязок. Але краще дочекатися синхронізації.</p></div></div></div>
+<div class="a-dialog__foot"><button class="v-btn v-btn--ghost" type="button" data-a-close>Скасувати</button><button class="v-btn v-btn--danger" type="button" data-a-close>Вимкнути</button></div></dialog></div>
+<div class="a-specimen"><p class="a-specimen__cap">Захист від самоблокування</p><div class="v-alert v-alert--info" role="status"><span class="v-icon v-icon--info v-alert__icon" aria-hidden="true"></span><div class="v-alert__content"><p class="v-alert__title">Свою роль директора змінити не можна</p><p class="v-alert__text">Щоб передати роль, спершу призначте іншого виконавчого директора; тоді він зможе змінити вашу.</p></div></div></div>
+<div class="a-specimen"><p class="a-specimen__cap">Ця сторінка для інших ролей</p><div class="v-alert v-alert--offline" role="status"><span class="v-icon v-icon--lock v-alert__icon" aria-hidden="true"></span><div class="v-alert__content"><p class="v-alert__title">Інші ролі бачать цю сторінку лише для читання</p><p class="v-alert__text">Секретар чи суддя бачать, хто за що відповідає, щоб знати, до кого звертатися. Кнопок змін і пошти користувачів у них немає.</p></div></div></div>
+</div></section>
+</main>
+</div>
+</body>
+</html>

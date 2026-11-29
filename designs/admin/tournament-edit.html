@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27ЧУ · 5 етап: налаштування · ВФСБ Адмін</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Створення і редагування турніру: розділи форми, автозбереження чернетки, публікація.">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens/fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vfsb.css">
+<link rel="stylesheet" href="admin.css">
+<script src="../assets/mockup.js"></script>
+<script src="admin.js" defer></script>
+</head>
+<body class="a-body">
+<a class="v-skip-link" href="#main">Перейти до вмісту</a>
+<div class="a-scrim a-scrim--nav" aria-hidden="true"></div>
+<aside class="a-sidebar" id="a-sidebar" aria-label="Розділи адмінки">
+<div style="display:flex;align-items:center;padding-right:12px;border-bottom:1px solid rgb(255 255 255 / 0.1)">
+<a class="a-brand" href="index.html" style="border:0;flex:1"><img src="../brand/vfsb-mark.svg" alt="" width="40" height="40"><span class="a-brand__name">ВФСБ</span><span class="a-brand__tag">Адмін</span><span class="v-sr-only">, на головну адмінки</span></a>
+<button class="v-icon-btn a-sidebar__close" type="button" aria-label="Закрити меню" title="Закрити меню" data-a-nav-toggle><span class="v-icon v-icon--x" aria-hidden="true"></span></button>
+</div>
+<nav class="a-nav" aria-label="Головне меню">
+<div class="a-nav__group">
+<ul>
+<li><a class="a-nav__link" href="index.html"><span class="v-icon v-icon--home" aria-hidden="true"></span><span>Огляд</span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Змагання">Змагання</p><ul aria-labelledby="nav-Змагання">
+<li><a class="a-nav__link" href="tournaments.html" aria-current="page"><span class="v-icon v-icon--trophy" aria-hidden="true"></span><span>Турніри</span></a></li>
+<li><a class="a-nav__link" href="registrations.html"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span><span>Заявки</span><span class="a-nav__count">7<span class="v-sr-only"> нових заявок</span></span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--user" aria-hidden="true"></span><span>Спортсмени</span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--shield" aria-hidden="true"></span><span>Клуби</span></a></li>
+<li><a class="a-nav__link" href="rating.html"><span class="v-icon v-icon--chart" aria-hidden="true"></span><span>Рейтинг</span><span class="a-nav__count">1<span class="v-sr-only"> перерахунок чекає затвердження</span></span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Сайт">Сайт</p><ul aria-labelledby="nav-Сайт">
+<li><a class="a-nav__link" href="news-edit.html"><span class="v-icon v-icon--news" aria-hidden="true"></span><span>Новини</span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--image" aria-hidden="true"></span><span>Галерея</span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Доступ">Доступ</p><ul aria-labelledby="nav-Доступ">
+<li><a class="a-nav__link" href="users.html"><span class="v-icon a-icon--key" aria-hidden="true"></span><span>Користувачі та ролі</span></a></li>
+</ul></div>
+</nav>
+<div class="a-sidebar__foot"><ul class="a-list" style="list-style:none"><li style="border:0"><a class="a-nav__link" href="#" data-a-missing><span class="v-icon a-icon--globe" aria-hidden="true"></span><span>Відкрити сайт<span class="v-sr-only"> (нова вкладка)</span></span><span class="v-icon a-icon--external" aria-hidden="true"></span></a></li><li style="border:0"><a class="a-nav__link" href="#" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span><span>Довідка</span></a></li></ul><p class="a-sidebar__meta">Система змагань ВФСБ · макет 0.1</p></div>
+</aside>
+<div class="a-main">
+<header class="a-topbar">
+  <button class="v-icon-btn a-burger" type="button" aria-label="Меню розділів" aria-controls="a-sidebar" aria-expanded="false" data-a-nav-toggle><span class="v-icon v-icon--menu" aria-hidden="true"></span></button>
+  <div class="a-context"><button class="a-context__btn" type="button" aria-haspopup="true" aria-expanded="false" data-a-popover="pop-context"><span class="a-context__text"><span class="a-context__label">Турнір</span><span class="a-context__name">27ЧУ · 5 етап <span class="a-context__meta">· Харків · 21–22.02.2027</span></span></span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></button><div class="a-popover" id="pop-context" hidden><p class="a-popover__label">Перемкнути турнір</p><a class="a-menu-item" href="results.html"><span class="a-menu-item__text"><span><b>27ЧУ · 3 етап</b></span><small>Київ · 28–30.11</small></span><span class="v-badge v-badge--live v-badge--slant "><span class="v-live-dot" aria-hidden="true"></span>Триває</span></a><a class="a-menu-item" href="lane-draw.html"><span class="a-menu-item__text"><span><b>Зимовий кубок ВФСБ</b></span><small>Запоріжжя · 12–13.12</small></span><span class="v-badge v-badge--info"><span class="v-icon a-icon--lanes" aria-hidden="true"></span>Жеребкування</span></a><a class="a-menu-item" href="registrations.html"><span class="a-menu-item__text"><span><b>27ЧУ · 4 етап</b></span><small>Дніпро · 24–25.01.2027</small></span><span class="v-badge v-badge--success"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span>Реєстрація відкрита</span></a><a class="a-menu-item" href="tournament-edit.html" aria-current="true"><span class="a-menu-item__text"><span><b>27ЧУ · 5 етап</b></span><small>Харків · 21–22.02.2027</small></span><span class="v-badge v-badge--outline"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Чернетка</span></a><div class="a-menu-sep"></div><a class="a-menu-item" href="tournaments.html"><span class="v-icon v-icon--trophy" aria-hidden="true"></span><span class="a-menu-item__text">Усі турніри сезону</span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a></div></div>
+  <span class="a-topbar__spacer"></span>
+  <span class="v-sync v-sync--saved" title="Звʼязок із сервером є. Ваші зміни збережено о 14:30:12."><span class="v-icon v-icon--check" aria-hidden="true"></span><span class="a-sync-text--long">Онлайн · усе збережено</span><span class="a-sync-text--short">Збережено</span><span class="v-sr-only">. Останнє збереження о 14:30:12</span></span>
+  <button class="v-icon-btn a-help" type="button" aria-label="Довідка до цієї сторінки" title="Довідка до цієї сторінки" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span></button>
+  <div class="a-user">
+    <button class="a-user__btn" type="button" aria-haspopup="true" aria-expanded="false" data-a-popover="pop-user">
+      <span class="v-avatar v-avatar--sm" aria-hidden="true">ГМ</span>
+      <span class="a-user__text"><span class="a-user__name">Ганна Мороз</span><span class="a-user__role">Головний секретар змагань</span></span>
+      <span class="v-sr-only">, Головний секретар змагань. Меню користувача</span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span>
+    </button>
+    <div class="a-popover a-popover--right" id="pop-user" hidden>
+      <p class="a-popover__label">Ваша роль</p>
+      <p style="padding:0 12px 8px;font-size:var(--v-text-sm);line-height:var(--v-leading-sm)"><b>Головний секретар змагань</b><br><span class="v-muted">Ролі призначає виконавчий директор.</span></p>
+      <div class="a-menu-sep"></div>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon v-icon--user" aria-hidden="true"></span><span class="a-menu-item__text">Мій профіль</span></a>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span><span class="a-menu-item__text">Довідка для ролі</span></a>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon a-icon--logout" aria-hidden="true"></span><span class="a-menu-item__text">Вийти</span></a>
+    </div>
+  </div>
+</header>
+<main id="main" class="a-content" tabindex="-1">
+
+<nav aria-label="Ви тут"><ol class="a-crumbs"><li><a href="index.html">Огляд</a></li><li><a href="tournaments.html">Турніри</a></li><li><span aria-current="page">27ЧУ · 5 етап</span></li></ol></nav>
+<div class="a-pagehead">
+  <div class="a-pagehead__row">
+    <div class="a-pagehead__main">
+      <p class="a-overline">Налаштування турніру</p>
+      <h1 class="a-title">27ЧУ · 5 етап, Харків</h1>
+      <p class="a-pagehead__meta"><span class="v-badge v-badge--outline"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Чернетка</span><span class="a-autosave is-saved" role="status"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Чернетку збережено о <time datetime="2026-11-29T14:28">14:28</time></span><span>Створила Г. Мороз 27.11.2026</span></p>
+    </div>
+    <div class="a-pagehead__actions">
+      <button class="v-icon-btn " type="button" aria-label="Ще дії: копіювати, видалити чернетку" title="Ще дії: копіювати, видалити чернетку" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button>
+      <button class="v-btn v-btn--secondary" type="button" ><span class="v-icon a-icon--eye" aria-hidden="true"></span>Переглянути як на сайті</button>
+      <button class="v-btn v-btn--accent" type="button" aria-disabled="true" aria-describedby="pub-why-top"><span class="v-icon a-icon--send" aria-hidden="true"></span>Опублікувати</button>
+    </div>
+  </div>
+  <p class="v-hint" id="pub-why-top" style="text-align:right;margin-top:6px">Не можна опублікувати: бракує IBAN і положення</p>
+</div>
+<nav class="v-tabs a-tabs" aria-label="Розділи турніру"><a class="v-tab" href="tournament-edit.html" aria-current="page"><span class="v-icon a-icon--sliders" aria-hidden="true"></span>Налаштування</a><a class="v-tab" href="registrations.html"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span>Заявки</a><a class="v-tab" href="lane-draw.html"><span class="v-icon a-icon--lanes" aria-hidden="true"></span>Жеребкування</a><a class="v-tab" href="results.html"><span class="v-icon v-icon--trophy" aria-hidden="true"></span>Результати</a><a class="v-tab" href="#" data-a-missing><span class="v-icon a-icon--file" aria-hidden="true"></span>Протокол</a></nav>
+<div style="margin-bottom:24px"><ol class="a-lifecycle" aria-label="Життєвий цикл турніру"><li class="is-current"><span class="a-lifecycle__bar"></span><span class="a-lifecycle__label">Чернетка<span class="v-sr-only"> (поточний стан)</span></span></li><li class=""><span class="a-lifecycle__bar"></span><span class="a-lifecycle__label">Реєстрація</span></li><li class=""><span class="a-lifecycle__bar"></span><span class="a-lifecycle__label">Реєстрацію закрито</span></li><li class=""><span class="a-lifecycle__bar"></span><span class="a-lifecycle__label">Жеребкування</span></li><li class=""><span class="a-lifecycle__bar"></span><span class="a-lifecycle__label">Триває</span></li><li class=""><span class="a-lifecycle__bar"></span><span class="a-lifecycle__label">Завершено</span></li><li class=""><span class="a-lifecycle__bar"></span><span class="a-lifecycle__label">Закрито</span></li></ol></div>
+
+<div class="a-split a-split--aside-left">
+  <nav class="a-sticky" aria-label="Розділи форми">
+    <ol class="a-steps"><li class="is-ok"><a href="#s-basic" aria-current="step"><span class="a-step-n"><span class="v-icon v-icon--check" aria-hidden="true"></span><span class="v-sr-only">1, заповнено</span></span><span class="a-steps__label">Основне</span><span class="a-steps__state">Заповнено</span></a></li><li class="is-ok"><a href="#s-dates"><span class="a-step-n"><span class="v-icon v-icon--check" aria-hidden="true"></span><span class="v-sr-only">2, заповнено</span></span><span class="a-steps__label">Дати й місце</span><span class="a-steps__state">Заповнено</span></a></li><li class="is-ok"><a href="#s-format"><span class="a-step-n"><span class="v-icon v-icon--check" aria-hidden="true"></span><span class="v-sr-only">3, заповнено</span></span><span class="a-steps__label">Програма й формат</span><span class="a-steps__state">Заповнено</span></a></li><li class="is-warn"><a href="#s-fee"><span class="a-step-n"><span class="v-icon v-icon--alert-triangle" aria-hidden="true"></span><span class="v-sr-only">4, потрібна увага</span></span><span class="a-steps__label">Стартовий внесок</span><span class="a-steps__state">Не вказано IBAN</span></a></li><li class="is-ok"><a href="#s-reg"><span class="a-step-n"><span class="v-icon v-icon--check" aria-hidden="true"></span><span class="v-sr-only">5, заповнено</span></span><span class="a-steps__label">Реєстрація</span><span class="a-steps__state">Заповнено</span></a></li><li class="is-warn"><a href="#s-docs"><span class="a-step-n"><span class="v-icon v-icon--alert-triangle" aria-hidden="true"></span><span class="v-sr-only">6, потрібна увага</span></span><span class="a-steps__label">Документи</span><span class="a-steps__state">Немає положення</span></a></li><li class="is-"><a href="#s-pub"><span class="a-step-n">7<span class="v-sr-only">7, ще не готово</span></span><span class="a-steps__label">Публікація</span><span class="a-steps__state">2 поля до публікації</span></a></li></ol>
+    <p class="a-meta" style="padding:12px">Зміни зберігаються автоматично кожні кілька секунд і при переході між полями. Закрити сторінку можна будь-коли.</p>
+  </nav>
+  <div class="a-stack">
+    <section class="a-panel a-form-section" id="s-basic" aria-labelledby="s-basic-t">
+<div class="a-panel__head"><h2 class="a-panel__title" id="s-basic-t"><span class="a-step-n">1</span>Основне</h2><span class="a-panel__sub">Назва, чемпіонат, етап</span></div>
+<div class="a-panel__body"><div class="a-grid-2">
+<div class="v-field "><label class="v-label" for="f-champ">Чемпіонат<span class="v-label__req" aria-hidden="true"> *</span></label><div class="v-select-wrap"><select class="v-select" id="f-champ"><option selected>27-й Чемпіонат України (2026–27)</option><option>Без чемпіонату (окремий турнір)</option></select></div></div>
+<div class="a-grid-2" style="gap:16px;grid-template-columns:auto minmax(0,1fr)">
+<div class="v-field "><label class="v-label" for="f-stage">Номер етапу<span class="v-label__req" aria-hidden="true"> *</span></label><div class="a-numstep" role="group" aria-label="Номер етапу"><button type="button" aria-label="Менше"><span class="v-icon a-icon--minus" aria-hidden="true"></span></button><input id="f-stage" class="a-input-num" inputmode="numeric" value="5"><button type="button" aria-label="Більше"><span class="v-icon v-icon--plus" aria-hidden="true"></span></button></div></div>
+<div class="v-field "><label class="v-label" for="f-type">Статус змагань</label><div class="v-select-wrap"><select class="v-select" id="f-type"><option selected>Всеукраїнський</option><option>Міжнародний EBF</option><option>Міжнародний IBF</option><option>Клубний</option></select></div></div>
+</div>
+<div class="v-field "><label class="v-label" for="f-name">Назва на сайті<span class="v-label__req" aria-hidden="true"> *</span></label><input class="v-input" id="f-name" value="5 етап 27-го Чемпіонату України" placeholder="" aria-describedby="f-name-hint" ><p class="v-hint" id="f-name-hint">У таблицях і меню: «27ЧУ · 5 етап»</p></div>
+<div class="v-field "><label class="v-label" for="f-short">Коротка назва</label><input class="v-input" id="f-short" value="27ЧУ · 5 етап" placeholder="" ></div>
+<div class="v-field a-span-all"><label class="v-label" for="f-desc">Опис для сторінки турніру</label><textarea class="v-textarea" id="f-desc" aria-describedby="f-desc-hint" style="min-height:96px">П’ятий етап чемпіонату в Харкові. Особистий залік (чоловіки, жінки) і командний залік четвірок.</textarea><p class="v-hint" id="f-desc-hint">Необовʼязково. До 600 знаків, без форматування.</p></div>
+</div></div></section>
+    <section class="a-panel a-form-section" id="s-dates" aria-labelledby="s-dates-t">
+<div class="a-panel__head"><h2 class="a-panel__title" id="s-dates-t"><span class="a-step-n">2</span>Дати й місце</h2><span class="a-panel__sub">Коли і де, доріжки, зміни</span></div>
+<div class="a-panel__body"><div class="a-grid-2">
+<div class="v-field "><label class="v-label" for="f-start">Дата початку<span class="v-label__req" aria-hidden="true"> *</span></label><input class="v-input" id="f-start" value="21.02.2027" placeholder="" aria-describedby="f-start-hint" inputmode="numeric"><p class="v-hint" id="f-start-hint">ДД.ММ.РРРР</p></div>
+<div class="v-field "><label class="v-label" for="f-end">Дата завершення<span class="v-label__req" aria-hidden="true"> *</span></label><input class="v-input" id="f-end" value="22.02.2027" placeholder="" inputmode="numeric"></div>
+<div class="v-field "><label class="v-label" for="f-city">Місто<span class="v-label__req" aria-hidden="true"> *</span></label><input class="v-input" id="f-city" value="Харків" placeholder="" ></div>
+<div class="v-field "><label class="v-label" for="f-venue">Боулінг-центр<span class="v-label__req" aria-hidden="true"> *</span></label><div class="v-select-wrap"><select class="v-select" id="f-venue" aria-describedby="f-venue-hint"><option selected>«Слобода» · 20 доріжок</option><option>Додати новий центр…</option></select></div><p class="v-hint" id="f-venue-hint">З довідника центрів: адреса й кількість доріжок підтягуються самі</p></div>
+<div class="v-field"><span class="v-label" id="f-lanes-l">Доріжки для турніру<span class="v-label__req" aria-hidden="true"> *</span></span>
+<div class="a-cluster" style="display:flex;align-items:center;gap:10px" role="group" aria-labelledby="f-lanes-l">
+<span class="a-meta">з</span><input class="v-input a-input-num" aria-label="Перша доріжка" value="1" style="width:80px" inputmode="numeric"><span class="a-meta">по</span><input class="v-input a-input-num" aria-label="Остання доріжка" value="16" style="width:80px" inputmode="numeric"><span class="a-meta">· 16 доріжок</span></div>
+<p class="v-hint">Несправну доріжку можна вимкнути під час жеребкування.</p></div>
+</div>
+<div><p class="a-h3"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Розклад змін</p>
+<div class="v-table-wrap" role="region" aria-label="Розклад змін" tabindex="0"><table class="v-table a-table v-table--compact"><caption class="v-sr-only">Розклад змін турніру</caption>
+<thead><tr><th scope="col">Зміна</th><th scope="col">Дата</th><th scope="col">Початок</th><th scope="col">Хто грає</th><th scope="col" class="a-col-actions"><span class="v-sr-only">Дії</span></th></tr></thead><tbody><tr><td><b>Зміна 1</b></td><td><input class="v-input a-input-num" aria-label="Дата: Зміна 1" value="21.02.2027" style="min-height:40px;max-width:150px"></td><td><input class="v-input a-input-num" aria-label="Час: Зміна 1" value="10:00" style="min-height:40px;max-width:96px"></td><td class="a-muted-cell">Чоловіки · особистий</td><td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Видалити: Зміна 1" title="Видалити: Зміна 1" ><span class="v-icon a-icon--trash" aria-hidden="true"></span></button></td></tr><tr><td><b>Зміна 2</b></td><td><input class="v-input a-input-num" aria-label="Дата: Зміна 2" value="21.02.2027" style="min-height:40px;max-width:150px"></td><td><input class="v-input a-input-num" aria-label="Час: Зміна 2" value="15:00" style="min-height:40px;max-width:96px"></td><td class="a-muted-cell">Жінки · особистий</td><td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Видалити: Зміна 2" title="Видалити: Зміна 2" ><span class="v-icon a-icon--trash" aria-hidden="true"></span></button></td></tr><tr><td><b>Командний залік</b></td><td><input class="v-input a-input-num" aria-label="Дата: Командний залік" value="22.02.2027" style="min-height:40px;max-width:150px"></td><td><input class="v-input a-input-num" aria-label="Час: Командний залік" value="09:30" style="min-height:40px;max-width:96px"></td><td class="a-muted-cell">Команди по 4</td><td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Видалити: Командний залік" title="Видалити: Командний залік" ><span class="v-icon a-icon--trash" aria-hidden="true"></span></button></td></tr><tr><td><b>Фінали</b></td><td><input class="v-input a-input-num" aria-label="Дата: Фінали" value="22.02.2027" style="min-height:40px;max-width:150px"></td><td><input class="v-input a-input-num" aria-label="Час: Фінали" value="14:00" style="min-height:40px;max-width:96px"></td><td class="a-muted-cell">Чоловіки, жінки</td><td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Видалити: Фінали" title="Видалити: Фінали" ><span class="v-icon a-icon--trash" aria-hidden="true"></span></button></td></tr></tbody></table></div>
+<div style="margin-top:8px"><button class="v-btn v-btn--ghost v-btn--sm" type="button" ><span class="v-icon v-icon--plus" aria-hidden="true"></span>Додати зміну</button></div></div></div></section>
+    <section class="a-panel a-form-section" id="s-format" aria-labelledby="s-format-t">
+<div class="a-panel__head"><h2 class="a-panel__title" id="s-format-t"><span class="a-step-n">3</span>Програма й формат</h2><span class="a-panel__sub">Види програми, групи, ігри, фінал</span></div>
+<div class="a-panel__body"><div class="a-grid-2">
+<div class="v-field "><label class="v-label" for="f-format">Формат змагань<span class="v-label__req" aria-hidden="true"> *</span></label><div class="v-select-wrap"><select class="v-select" id="f-format" aria-describedby="f-format-hint"><option selected>Стандарт ЧУ 2026: 6 ігор, степледер топ-8</option><option>Кубок: 6 ігор, кубкова топ-16</option><option>Юніори: 4 гри, без фіналу</option><option>Створити новий формат…</option></select></div><p class="v-hint" id="f-format-hint">Налаштування нижче копіюються в турнір. Зміна формату пізніше не змінить цей турнір.</p></div>
+<div class="v-field"><span class="v-label">Групи</span><div class="a-chips" role="group" aria-label="Групи турніру" style="margin:0">
+<button class="v-chip" type="button" aria-pressed="true"><span class="v-icon v-icon--check" aria-hidden="true"></span>Чоловіки</button><button class="v-chip" type="button" aria-pressed="true"><span class="v-icon v-icon--check" aria-hidden="true"></span>Жінки</button><button class="v-chip" type="button" aria-pressed="false">Юніори</button><button class="v-chip" type="button" aria-pressed="false">Сеньйори</button><button class="v-chip" type="button"><span class="v-icon v-icon--plus" aria-hidden="true"></span>Група</button></div>
+<p class="v-hint">Кожна група має окремий рейтинг.</p></div>
+</div>
+<fieldset class="a-fieldset"><legend class="v-label">Види програми</legend><div class="a-choices" style="--a-choice-min:140px"><label class="a-choice"><input type="checkbox" checked><span class="a-choice__title">Особистий залік</span><span class=a-choice__desc>6 ігор кваліфікації, фінал</span></label><label class="a-choice"><input type="checkbox"><span class="a-choice__title">Пари</span></label><label class="a-choice"><input type="checkbox"><span class="a-choice__title">Трійки</span></label><label class="a-choice"><input type="checkbox" checked><span class="a-choice__title">Команди по 4</span><span class=a-choice__desc>3 гри кваліфікації</span></label><label class="a-choice"><input type="checkbox"><span class="a-choice__title">Команди по 5</span></label></div>
+<p class="v-hint" style="margin-top:8px">Ігри командного заліку теж ідуть в особисту таблицю; командні місця не впливають на рейтинг.</p></fieldset>
+<div class="a-grid-3">
+<div class="v-field "><label class="v-label" for="f-qual">Ігор у кваліфікації, особистий<span class="v-label__req" aria-hidden="true"> *</span></label><div class="a-numstep" role="group" aria-label="Ігор у кваліфікації"><button type="button" aria-label="Менше"><span class="v-icon a-icon--minus" aria-hidden="true"></span></button><input id="f-qual" class="a-input-num" inputmode="numeric" value="6"><button type="button" aria-label="Більше"><span class="v-icon v-icon--plus" aria-hidden="true"></span></button></div></div>
+<div class="v-field "><label class="v-label" for="f-qual-t">Ігор у кваліфікації, команди</label><div class="a-numstep" role="group" aria-label="Ігор у кваліфікації, команди"><button type="button" aria-label="Менше"><span class="v-icon a-icon--minus" aria-hidden="true"></span></button><input id="f-qual-t" class="a-input-num" inputmode="numeric" value="3"><button type="button" aria-label="Більше"><span class="v-icon v-icon--plus" aria-hidden="true"></span></button></div></div>
+<div class="v-field "><label class="v-label" for="f-fin-n">Фіналістів у групі</label><div class="a-numstep" role="group" aria-label="Фіналістів"><button type="button" aria-label="Менше"><span class="v-icon a-icon--minus" aria-hidden="true"></span></button><input id="f-fin-n" class="a-input-num" inputmode="numeric" value="8"><button type="button" aria-label="Більше"><span class="v-icon v-icon--plus" aria-hidden="true"></span></button></div></div>
+</div>
+<fieldset class="a-fieldset"><legend class="v-label">Формат фіналу</legend><div class="a-choices" style="--a-choice-min:180px"><label class="a-choice"><input type="radio" name="final" checked><span class="a-choice__title">Степледер</span><span class="a-choice__desc">Нижчий фіналіст грає з наступним; переможець іде вгору до матчу з 1-м.</span></label><label class="a-choice"><input type="radio" name="final"><span class="a-choice__title">Кругова система</span><span class="a-choice__desc">Кожен з кожним: 3 очки за перемогу, 1 за нічию. Рівні очки → вищий середній.</span></label><label class="a-choice"><input type="radio" name="final"><span class="a-choice__title">Кубкова система</span><span class="a-choice__desc">1-й проти 16-го, програв — вибув. Програвши в одному раунді, ділять місце.</span></label><label class="a-choice"><input type="radio" name="final"><span class="a-choice__title">Без фіналу</span><span class="a-choice__desc">Місця за сумою кваліфікації.</span></label></div></fieldset>
+<div class="a-grid-2">
+<div class="v-field "><label class="v-label" for="f-match">Ігор у фінальному матчі</label><div class="v-select-wrap"><select class="v-select" id="f-match"><option selected>1 гра</option><option>2 гри (сума)</option><option>До 2 перемог</option></select></div></div>
+<div class="v-field "><label class="v-label" for="f-tie">Рівна сума в кваліфікації</label><div class="v-select-wrap"><select class="v-select" id="f-tie" aria-describedby="f-tie-hint"><option selected>Вища остання гра, далі попередня і так назад</option><option>Вищий середній бал</option></select></div><p class="v-hint" id="f-tie-hint">Чинне правило з rating-rules.md</p></div>
+</div>
+<aside class="a-note" role="note"><span class="a-note__tag"><span class="v-icon a-icon--help" aria-hidden="true"></span>Відкриті питання 4a, 8, 9, 11, 13</span><div>Чи потрібні всі три формати фіналу в першому релізі, скільки ігор у матчі і як розвʼязати нічию, чи довільна кількість фіналістів, що робити, коли рівні всі ігри — не вирішено. Тому все це налаштування формату, а не код, і за замовчуванням вибрано лише те, що вже підтверджено. <a href="../../docs/open-questions.md#4a-final-formats">open-questions.md, п. 4a</a>.</div></aside></div></section>
+    <section class="a-panel a-form-section" id="s-fee" aria-labelledby="s-fee-t">
+<div class="a-panel__head"><h2 class="a-panel__title" id="s-fee-t"><span class="a-step-n">4</span>Стартовий внесок</h2><span class="a-panel__sub">Сума й реквізити</span></div>
+<div class="a-panel__body"><div class="a-grid-2">
+<div class="v-field "><label class="v-label" for="f-fee">Стартовий внесок, дорослі<span class="v-label__req" aria-hidden="true"> *</span></label><div class="a-suffix"><input class="v-input a-input-num" id="f-fee" value="800" placeholder="" inputmode="numeric"><span class="a-suffix__unit">₴</span></div></div>
+<div class="v-field "><label class="v-label" for="f-fee-j">Стартовий внесок, юніори</label><div class="a-suffix"><input class="v-input a-input-num" id="f-fee-j" value="400" placeholder="" inputmode="numeric"><span class="a-suffix__unit">₴</span></div></div>
+<div class="v-field a-span-all"><label class="v-label" for="f-payee">Отримувач</label><input class="v-input" id="f-payee" value="ГО «Всеукраїнська федерація спортивного боулінгу»" placeholder="" aria-describedby="f-payee-hint" readonly><p class="v-hint" id="f-payee-hint">З профілю федерації. Змінити може директор.</p></div>
+<div class="v-field a-span-all"><label class="v-label" for="f-iban">IBAN рахунку<span class="v-label__req" aria-hidden="true"> *</span></label><input class="v-input" id="f-iban" value="" placeholder="UA00 0000 0000 0000 0000 0000 0000 0" aria-describedby="f-iban-err f-iban-hint" aria-invalid="true" autocomplete="off" spellcheck="false"><p class="v-error-text" id="f-iban-err"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Вкажіть IBAN: UA і 27 цифр. Без нього турнір не можна опублікувати.</p><p class="v-hint" id="f-iban-hint">Спортсмени побачать його в листі після подання заявки.</p></div>
+<div class="v-field a-span-all"><label class="v-label" for="f-purpose">Призначення платежу</label><input class="v-input" id="f-purpose" value="Стартовий внесок, 27ЧУ 5 етап, {{ПІБ спортсмена}}" placeholder="" aria-describedby="f-purpose-hint" ><p class="v-hint" id="f-purpose-hint">{{ПІБ спортсмена}} підставиться в кожну заявку автоматично.</p></div>
+</div>
+<div class="v-alert v-alert--info" role="note"><span class="v-icon v-icon--info v-alert__icon" aria-hidden="true"></span><div class="v-alert__content"><p class="v-alert__title">Оплата лише за реквізитами</p><p class="v-alert__text">Онлайн-оплати в першому релізі немає. Спортсмен платить на рахунок, адміністратор позначає оплату в заявках.</p></div></div></div></section>
+    <section class="a-panel a-form-section" id="s-reg" aria-labelledby="s-reg-t">
+<div class="a-panel__head"><h2 class="a-panel__title" id="s-reg-t"><span class="a-step-n">5</span>Реєстрація</h2><span class="a-panel__sub">Вікно, ліміти, хто подає</span></div>
+<div class="a-panel__body"><div class="a-grid-2">
+<div class="v-field "><label class="v-label" for="f-open">Відкриття реєстрації<span class="v-label__req" aria-hidden="true"> *</span></label><input class="v-input" id="f-open" value="01.12.2026 · 10:00" placeholder="" inputmode="numeric"></div>
+<div class="v-field "><label class="v-label" for="f-close">Закриття реєстрації<span class="v-label__req" aria-hidden="true"> *</span></label><input class="v-input" id="f-close" value="10.02.2027 · 23:59" placeholder="" aria-describedby="f-close-hint" inputmode="numeric"><p class="v-hint" id="f-close-hint">За 11 днів до старту: час на жеребкування.</p></div>
+<div class="v-field "><label class="v-label" for="f-lim-m">Місць: чоловіки</label><input class="v-input a-input-num" id="f-lim-m" value="48" placeholder="" inputmode="numeric"></div>
+<div class="v-field "><label class="v-label" for="f-lim-w">Місць: жінки</label><input class="v-input a-input-num" id="f-lim-w" value="32" placeholder="" inputmode="numeric"></div>
+</div>
+<div class="a-stack a-stack--xs">
+<label class="v-check"><input type="checkbox" checked><span><b>Лист очікування.</b> Коли місця скінчаться, нові заявки стають у чергу; адміністратор переводить їх у підтверджені.</span></label>
+<label class="v-check"><input type="checkbox" checked><span><b>Згода опікуна для юніорів.</b> Без завантаженої згоди заявку юніора не можна підтвердити.</span></label>
+</div>
+<fieldset class="a-fieldset"><legend class="v-label">Хто подає заявку</legend>
+<div class="a-choices" style="--a-choice-min:240px">
+<label class="a-choice"><input type="radio" name="who" checked><span class="a-choice__title">Спортсмен або представник клубу</span><span class="a-choice__desc">Одна публічна форма без входу. Адміністратор підтверджує кожну заявку.</span></label>
+<label class="a-choice"><input type="radio" name="who"><span class="a-choice__title">Лише представник клубу</span><span class="a-choice__desc">Форма просить назву клубу й контакт представника.</span></label>
+</div></fieldset>
+<aside class="a-note" role="note"><span class="a-note__tag"><span class="v-icon a-icon--help" aria-hidden="true"></span>Відкрите питання 1</span><div>Хто реєструє: спортсмени, клуби чи обидва. За замовчуванням — запропоноване в документах: одна форма для всіх. <a href="../../docs/open-questions.md#1-who-registers">open-questions.md, п. 1</a>.</div></aside></div></section>
+    <section class="a-panel a-form-section" id="s-docs" aria-labelledby="s-docs-t">
+<div class="a-panel__head"><h2 class="a-panel__title" id="s-docs-t"><span class="a-step-n">6</span>Документи</h2><span class="a-panel__sub">Положення, розклад, схеми</span></div>
+<div class="a-panel__body"><div class="a-dropzone is-invalid"><span class="v-icon a-icon--upload" aria-hidden="true"></span><p class="a-dropzone__title">Положення про турнір<span class="v-label__req" aria-hidden="true"> *</span></p>
+<p class="a-dropzone__hint">Перетягніть PDF сюди або <button class="v-btn v-btn--secondary v-btn--sm" type="button" >Оберіть файл</button></p>
+<p class="v-error-text"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Положення обовʼязкове для публікації. PDF до 10 МБ.</p></div>
+<ul class="a-list a-stack a-stack--sm" style="list-style:none">
+<li class="a-file" style="border-top:1px solid var(--v-color-border)"><span class="v-icon a-icon--file" aria-hidden="true"></span><div><p class="a-file__name">Розклад_5_етап.pdf</p><p class="a-file__meta">640 КБ · завантаження 62 %</p><div class="a-progress" role="progressbar" aria-label="Завантаження Розклад_5_етап.pdf" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><span style="--a-val:62%"></span></div></div><button class="v-icon-btn " type="button" aria-label="Скасувати завантаження" title="Скасувати завантаження" ><span class="v-icon v-icon--x" aria-hidden="true"></span></button></li>
+<li class="a-file" style="border-top:1px solid var(--v-color-border)"><span class="v-icon a-icon--file" aria-hidden="true"></span><div><p class="a-file__name">Схема_доріжок_Слобода.pdf</p><p class="a-file__meta">1,2 МБ · завантажила Г. Мороз 27.11.2026 · публікується на сторінці турніру</p></div><button class="v-icon-btn " type="button" aria-label="Видалити Схема_доріжок_Слобода.pdf" title="Видалити Схема_доріжок_Слобода.pdf" ><span class="v-icon a-icon--trash" aria-hidden="true"></span></button></li>
+</ul></div></section>
+    <section class="a-panel a-form-section" id="s-pub" aria-labelledby="s-pub-t">
+<div class="a-panel__head"><h2 class="a-panel__title" id="s-pub-t"><span class="a-step-n">7</span>Публікація</h2><span class="a-panel__sub">Перевірка перед публікацією</span></div>
+<div class="a-panel__body"><ul class="a-checklist">
+<li class="is-ok"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span><span>Основне, дати й місце, програма й формат, реєстрація</span></li>
+<li class="is-warn"><span class="v-icon v-icon--alert-triangle" aria-hidden="true"></span><span><a class="v-link" href="#s-fee">IBAN рахунку</a> не вказано</span><small>Розділ 4 · Стартовий внесок</small></li>
+<li class="is-warn"><span class="v-icon v-icon--alert-triangle" aria-hidden="true"></span><span><a class="v-link" href="#s-docs">Положення про турнір</a> не завантажено</span><small>Розділ 6 · Документи</small></li>
+</ul>
+<div class="a-panel" style="background:var(--v-color-surface-sunken);border:0"><div class="a-panel__body a-panel__body--tight"><p class="a-h3">Після публікації</p>
+<ul class="a-consequences"><li>Турнір зʼявиться в календарі на сайті з датами, містом і положенням.</li><li>Реєстрація відкриється сама 01.12.2026 о 10:00.</li><li>Формат і кількість ігор можна змінювати до закриття реєстрації; кожна зміна пишеться в історію.</li></ul></div></div>
+<div class="a-pagehead__actions">
+<button class="v-btn v-btn--accent v-btn--lg" type="button" aria-disabled="true" aria-describedby="pub-why"><span class="v-icon a-icon--send" aria-hidden="true"></span>Опублікувати</button>
+<button class="v-btn v-btn--secondary v-btn--lg" type="button" ><span class="v-icon a-icon--eye" aria-hidden="true"></span>Переглянути як на сайті</button>
+<span class="v-hint" id="pub-why">Спершу заповніть 2 поля вище.</span>
+</div></div></section>
+  </div>
+</div>
+<section class="a-board" aria-label="Стани форми (для перегляду макета)"><div class="a-board__head"><h2 class="a-board__title">Стани форми</h2><p class="a-meta">Для перегляду макета: автозбереження, помилки при спробі опублікувати, підтвердження.</p></div><div class="a-board__grid">
+<div class="a-specimen"><p class="a-specimen__cap">Автозбереження: 4 стани</p><div class="a-panel"><div class="a-panel__body a-stack a-stack--sm">
+<span class="a-autosave is-saving" role="status"><span class="v-spinner" aria-hidden="true"></span>Зберігаємо…</span>
+<span class="a-autosave is-saved" role="status"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Чернетку збережено о <time>14:28</time></span>
+<span class="a-autosave is-offline" role="status"><span class="v-icon v-icon--cloud-off" aria-hidden="true"></span>Немає звʼязку. Зміни збережено на цьому компʼютері, надішлемо самі</span>
+<span class="a-autosave is-error" role="alert"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Не вдалося зберегти о 14:31. <button class="v-btn v-btn--ghost v-btn--sm" type="button" >Спробувати ще</button></span>
+<p class="a-meta">Індикатор стоїть під назвою сторінки. Кнопки «Зберегти» немає: користувач не може загубити роботу.</p>
+</div></div></div>
+<div class="a-specimen"><p class="a-specimen__cap">Спроба опублікувати з пропусками: підсумок угорі, фокус на першому полі</p><div class="v-alert v-alert--error" role="alert"><span class="v-icon v-icon--alert-circle v-alert__icon" aria-hidden="true"></span><div class="v-alert__content"><p class="v-alert__title">Турнір ще не можна опублікувати</p><p class="v-alert__text">Заповніть 2 поля: <a class="v-link" href="#f-iban">IBAN рахунку</a> і <a class="v-link" href="#s-docs">положення про турнір</a>. Решту збережено.</p></div></div></div>
+<div class="a-specimen"><p class="a-specimen__cap">Підтвердження публікації</p><dialog class="a-dialog a-dialog--primary" id="dlg-publish" aria-labelledby="dlg-publish-t" open>
+<div class="a-dialog__head"><span class="a-dialog__icon"><span class="v-icon a-icon--send" aria-hidden="true"></span></span><h2 class="a-dialog__title" id="dlg-publish-t">Опублікувати 27ЧУ · 5 етап?</h2><button class="v-icon-btn " type="button" aria-label="Закрити" title="Закрити" data-a-close><span class="v-icon v-icon--x" aria-hidden="true"></span></button></div>
+<div class="a-dialog__body"><ul class="a-consequences"><li>Турнір зʼявиться в календарі на сайті вже зараз.</li><li>Реєстрація відкриється 01.12.2026 о 10:00.</li><li>Спортсмени побачать стартовий внесок 800 ₴ / 400 ₴ і реквізити.</li></ul></div>
+<div class="a-dialog__foot"><button class="v-btn v-btn--ghost" type="button" data-a-close>Скасувати</button><button class="v-btn v-btn--primary" type="button" data-a-close data-a-toast="Турнір опубліковано|Його вже видно в календарі на сайті"><span class="v-icon a-icon--send" aria-hidden="true"></span>Опублікувати</button></div></dialog></div>
+<div class="a-specimen"><p class="a-specimen__cap">Видалення чернетки (руйнівна дія)</p><dialog class="a-dialog a-dialog--danger" id="dlg-delete" aria-labelledby="dlg-delete-t" open>
+<div class="a-dialog__head"><span class="a-dialog__icon"><span class="v-icon a-icon--trash" aria-hidden="true"></span></span><h2 class="a-dialog__title" id="dlg-delete-t">Видалити чернетку 5 етапу?</h2><button class="v-icon-btn " type="button" aria-label="Закрити" title="Закрити" data-a-close><span class="v-icon v-icon--x" aria-hidden="true"></span></button></div>
+<div class="a-dialog__body"><p>Чернетку не опубліковано, тож на сайті нічого не зміниться. Видалені чернетки 30 днів лежать у кошику, звідти їх можна повернути.</p></div>
+<div class="a-dialog__foot"><button class="v-btn v-btn--ghost" type="button" data-a-close>Залишити</button><button class="v-btn v-btn--danger" type="button" data-a-close><span class="v-icon a-icon--trash" aria-hidden="true"></span>Видалити чернетку</button></div></dialog></div>
+</div></section>
+</main>
+</div>
+</body>
+</html>

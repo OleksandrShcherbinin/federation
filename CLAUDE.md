@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This file guides Claude Code (claude.ai/code) when working in this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## What this project is
 
@@ -35,10 +35,21 @@ This is a monorepo. No application code exists yet; the planned layout is:
 | `frontend/` | Public website and admin area | React |
 | `mobile/` | Mobile app, planned for later | React Native |
 | `docs/` | Product and domain documentation | Markdown |
+| `designs/` | Brand, design tokens and HTML mockups of the website, mobile app and admin. Start at `designs/index.html` | HTML, CSS, SVG |
 
 The web frontend and the future mobile app both use the same backend API, so keep business rules in the backend and don't duplicate them in clients.
 
-When the code is added, put the commands for building, testing and running each app in this file.
+When the code is added, put the commands for building, testing and running each app in this file. The pre-approved commands in `.claude/settings.json` assume the intended tooling: `uv` with `pytest`, `ruff` and `mypy` for the backend, and npm scripts named `lint`, `test`, `typecheck` and `build` for the frontend. Use those names, or update the settings to match.
+
+## Constraints that shape the architecture
+
+These come from [docs/quality.md](docs/quality.md) and cut across the backend and frontend:
+
+- **Offline result entry.** Results are entered on a phone beside the lanes on weak Wi-Fi, and during blackouts and air raid alerts. The admin client must queue saves locally and sync later without losing or duplicating results. Plan the API for idempotent, retry-safe writes.
+- **Publish fast.** A saved result must be public within 5 minutes (target 1 minute), and public tables refresh at least every 60 s without a reload. Don't cache public pages longer than that.
+- **Integrity in the backend.** Scores are integers 0–300, one result per participant, stage and game. Closed tournaments are locked until reopened with a reason. Rating recalculations are archived as dated snapshots so they can be checked or rolled back.
+- **Tests go to the calculations.** Totals, averages, places and the rating carry the risk, so test them, including against real data from past tournaments. There is no coverage percentage target.
+- **Migration.** Old `bowling.com.ua` URLs must 301-redirect to the new pages. Develop against a temporary subdomain, because domain and hosting access isn't confirmed.
 
 ## Documentation
 
@@ -62,7 +73,7 @@ The docs were extracted from the [project's Notion workspace](https://app.notion
 
 - `.claude/settings.json`: shared permissions. Common read-only git, test, lint and build commands run without prompting, and `.env` files are blocked from reading. Personal overrides go in `.claude/settings.local.json`, which git ignores.
 - `.claude/agents/domain-reviewer.md`: a subagent that checks code or a design against `docs/`. Run it after work on tournaments, results, ratings, the lane draw, roles or athlete data.
-- `.claude/agents/designer.md`: a senior sports product and brand designer. Use it for visual identity, design tokens, typography, page and component designs, and design reviews. It writes its output to `docs/design/`.
+- `.claude/agents/designer.md`: a senior sports product and brand designer. Use it for visual identity, design tokens, typography, page and component designs, and design reviews. It writes its output to `designs/` (see `designs/README.md`). When building the frontend, take colours, type and spacing from `designs/tokens/` rather than hard-coding them.
 
 ## Conventions
 

@@ -1,0 +1,628 @@
+/* ==========================================================================
+   VFSB design tokens
+   Всеукраїнська федерація спортивного боулінгу
+
+   STATUS: TEMPORARY THEME. Pending approval by the federation's leadership.
+   Every visual decision lives here so the brand can be swapped by editing
+   this file only. Components (designs/assets/vfsb.css) must never use raw
+   hex values: always a semantic token (--v-color-*) or a scale token.
+
+   Layers
+     1. Primitives   --v-blue-*, --v-yellow-*, --v-neutral-*, --v-night-*,
+                     status hues, medal metals. Never theme-dependent.
+     2. Semantic     --v-color-*  (roles). Redefined per theme.
+     3. Scales       type, space, radius, shadow, motion, z-index, sizes.
+
+   Theming
+     - Light is the default.
+     - Dark follows prefers-color-scheme unless <html data-theme="light">.
+     - <html data-theme="dark"> forces dark.
+     - .v-dark / .v-light on any element force that theme for a subtree
+       (used for hero, footer, logo demos).
+     Keep the two dark blocks below identical (plain CSS, no build step).
+
+   Units
+     rem for type and spacing (respects the user's browser font size),
+     px for borders, radii, shadows and touch targets.
+     1rem = 16px. tokens.json carries the same values as px numbers.
+
+   Contrast ratios quoted in comments use the WCAG 2.x relative luminance
+   formula, rounded to the nearest 0.01. The reference table in
+   designs/tokens/colour.md rounds down (so a stated pass is a real pass).
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. PRIMITIVES
+     ------------------------------------------------------------------------ */
+
+  /* Blue. Brand primary = 700 (#0B3D91). */
+  --v-blue-50:  #EDF2FB;
+  --v-blue-100: #D6E2F7;
+  --v-blue-200: #ADC4EE;
+  --v-blue-300: #8FB0EA;   /* text on night: 8.37:1 */
+  --v-blue-400: #5A84D4;   /* decorative / charts only on light (3.69:1 on white) */
+  --v-blue-500: #3565C2;   /* white text on it: 5.54:1 (dark-theme primary fill) */
+  --v-blue-600: #1F4EA6;   /* white text 7.78:1; light focus ring */
+  --v-blue-700: #0B3D91;   /* BRAND. white text 10.04:1 */
+  --v-blue-800: #0A3074;   /* white text 12.44:1 */
+  --v-blue-900: #0A2354;   /* white text 15.20:1; footer */
+
+  /* Night navy. Dark theme surfaces. 900 = #0A1428 (user-selected). */
+  --v-night-950: #071020;
+  --v-night-900: #0A1428;
+  --v-night-800: #101D36;
+  --v-night-750: #13213D;
+  --v-night-700: #172846;
+  --v-night-600: #24365A;
+  --v-night-400: #6A7DA3;  /* UI borders on night: 4.06:1 on night-800 */
+
+  /* Yellow. Brand accent = 400 (#FFD500). Fill only on light backgrounds:
+     #FFD500 on white is 1.42:1. For yellow-family TEXT on light use 700. */
+  --v-yellow-50:  #FFFBE6;
+  --v-yellow-100: #FFF4CC;
+  --v-yellow-200: #FFEA99;
+  --v-yellow-300: #FFE066;
+  --v-yellow-400: #FFD500;  /* BRAND. night text on it: 12.92:1 */
+  --v-yellow-500: #E6BF00;
+  --v-yellow-600: #B39200;
+  --v-yellow-700: #7A5E00;  /* text on white 6.12:1, on #F5F7FA 5.71:1 */
+  --v-yellow-800: #5C4600;
+  --v-yellow-900: #3D2F00;
+
+  /* Neutral (cool, blue-tinted) */
+  --v-neutral-0:   #FFFFFF;
+  --v-neutral-50:  #F5F7FA;  /* light page background */
+  --v-neutral-100: #EBEEF3;
+  --v-neutral-200: #DCE1E9;  /* dividers (decorative) */
+  --v-neutral-300: #BEC6D3;
+  --v-neutral-400: #7D8AA0;  /* UI borders: 3.49:1 on white, 3.25:1 on #F5F7FA. Not for text. */
+  --v-neutral-500: #5F6C82;  /* subtle text: 5.31:1 on white, 4.95:1 on #F5F7FA */
+  --v-neutral-600: #4C586C;  /* muted text: 7.19:1 on white */
+  --v-neutral-700: #364152;
+  --v-neutral-800: #232D3D;
+  --v-neutral-900: #151D2B;  /* body text: 16.90:1 on white */
+  --v-neutral-950: #0B111C;
+
+  /* Status hues */
+  --v-green-100: #E6F4EC;
+  --v-green-400: #4CC38A;
+  --v-green-700: #12774A;
+  --v-green-950: #0E2B26;
+
+  --v-red-100: #FDECEA;
+  --v-red-300: #FF9A90;
+  --v-red-400: #FF7A6E;
+  --v-red-500: #FF5A4F;
+  --v-red-600: #D4241C;   /* live */
+  --v-red-700: #B42318;   /* error */
+  --v-red-800: #912018;
+  --v-red-950: #3A1418;
+
+  --v-orange-100: #FEF0E6;
+  --v-orange-400: #FFA25C;
+  --v-orange-700: #B54708;
+  --v-orange-950: #3A2410;
+
+  --v-sky-100: #E5F2F9;
+  --v-sky-400: #6CB4E8;
+  --v-sky-700: #0B6E99;
+  --v-sky-950: #0C2740;
+
+  /* Medal metals. Always paired with the place number and a text label;
+     the metal colour is never the only carrier of the information. */
+  --v-medal-gold:   #E8B10E;  /* ink #151D2B on it: 8.63:1 */
+  --v-medal-silver: #C5CDD8;  /* ink on it: 10.54:1 */
+  --v-medal-bronze: #D08A4E;  /* ink on it: 5.98:1 */
+  --v-medal-ink:    #151D2B;
+  --v-medal-edge:   rgb(10 20 40 / 0.28);
+
+  /* ------------------------------------------------------------------------
+     3. SCALES (theme-independent)
+     ------------------------------------------------------------------------ */
+
+  /* Font families. e-Ukraine (text/UI), e-Ukraine Head (display).
+     Licence CC BY 4.0, attribution required (see typography.md). */
+  --v-font-sans: "e-Ukraine", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --v-font-display: "e-Ukraine Head", "e-Ukraine", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --v-weight-regular: 400;
+  --v-weight-medium: 500;
+  --v-weight-bold: 700;
+
+  /* Modular type scale, ratio 1.25 (major third), base 16px.
+     Pairs: size / line height. */
+  --v-text-xs: 0.75rem;     --v-leading-xs: 1rem;        /* 12/16  labels, badges only */
+  --v-text-sm: 0.875rem;    --v-leading-sm: 1.25rem;     /* 14/20  secondary, game cells */
+  --v-text-base: 1rem;      --v-leading-base: 1.5rem;    /* 16/24  body minimum */
+  --v-text-md: 1.125rem;    --v-leading-md: 1.75rem;     /* 18/28  lead (helper step) */
+  --v-text-lg: 1.25rem;     --v-leading-lg: 1.75rem;     /* 20/28  h4 */
+  --v-text-xl: 1.5625rem;   --v-leading-xl: 2rem;        /* 25/32  h3 desktop */
+  --v-text-2xl: 1.9375rem;  --v-leading-2xl: 2.375rem;   /* 31/38  h2 mobile, h1 mobile */
+  --v-text-3xl: 2.4375rem;  --v-leading-3xl: 2.875rem;   /* 39/46  h2 desktop */
+  --v-text-4xl: 3.0625rem;  --v-leading-4xl: 3.5rem;     /* 49/56  h1 desktop */
+  --v-text-5xl: 3.8125rem;  --v-leading-5xl: 4rem;       /* 61/64  display */
+  --v-text-6xl: 4.75rem;    --v-leading-6xl: 4.75rem;    /* 76/76  display XL */
+  --v-text-7xl: 6rem;       --v-leading-7xl: 6rem;       /* 96/96  scoreboard */
+  --v-text-8xl: 7.5rem;     --v-leading-8xl: 7.5rem;     /* 120/120 scoreboard XL */
+
+  /* Fluid role sizes: mobile value at 360px, desktop value from ~1000-1240px. */
+  --v-fs-display: clamp(2.5rem, 1.5rem + 4.5vw, 4.75rem);   /* 40 -> 76 */
+  --v-fs-h1: clamp(1.9375rem, 1.25rem + 3.2vw, 3.0625rem);  /* 31 -> 49 */
+  --v-fs-h2: clamp(1.5625rem, 1.2rem + 1.6vw, 2.4375rem);   /* 25 -> 39 */
+  --v-fs-h3: clamp(1.25rem, 1.05rem + 0.9vw, 1.5625rem);    /* 20 -> 25 */
+  --v-fs-h4: 1.25rem;                                        /* 20 */
+  --v-fs-score: clamp(4rem, 2.5rem + 8vw, 7.5rem);           /* 64 -> 120 */
+  --v-fs-stat: clamp(2.4375rem, 1.9rem + 2.4vw, 3.8125rem);  /* 39 -> 61 */
+
+  --v-leading-tight: 1.05;
+  --v-leading-snug: 1.2;
+  --v-leading-normal: 1.5;
+  --v-leading-relaxed: 1.65;
+
+  --v-tracking-tight: -0.015em;
+  --v-tracking-normal: 0;
+  --v-tracking-wide: 0.03em;
+  --v-tracking-caps: 0.08em;   /* uppercase labels; always with font-feature "case" */
+
+  --v-measure: 68ch;           /* max line length for prose */
+
+  /* Spacing, 4px base */
+  --v-space-0: 0;
+  --v-space-px: 1px;
+  --v-space-0-5: 0.125rem;  /* 2 */
+  --v-space-1: 0.25rem;     /* 4 */
+  --v-space-1-5: 0.375rem;  /* 6 */
+  --v-space-2: 0.5rem;      /* 8 */
+  --v-space-3: 0.75rem;     /* 12 */
+  --v-space-4: 1rem;        /* 16 */
+  --v-space-5: 1.25rem;     /* 20 */
+  --v-space-6: 1.5rem;      /* 24 */
+  --v-space-8: 2rem;        /* 32 */
+  --v-space-10: 2.5rem;     /* 40 */
+  --v-space-12: 3rem;       /* 48 */
+  --v-space-16: 4rem;       /* 64 */
+  --v-space-20: 5rem;       /* 80 */
+  --v-space-24: 6rem;       /* 96 */
+  --v-space-32: 8rem;       /* 128 */
+
+  /* Radii. Sport-sharp: small radii, slanted shapes carry the energy. */
+  --v-radius-none: 0;
+  --v-radius-xs: 2px;
+  --v-radius-sm: 4px;
+  --v-radius-md: 8px;
+  --v-radius-lg: 12px;
+  --v-radius-xl: 20px;
+  --v-radius-full: 9999px;
+
+  /* Slant used by speed shapes, badges and section ticks.
+     Matches the logo parallelogram: 0.375 horizontal per 1 vertical (20.6deg). */
+  --v-slant-ratio: 0.375;
+  --v-slant-angle: 20.6deg;
+
+  /* Borders */
+  --v-border-width: 1px;
+  --v-border-width-strong: 2px;
+  --v-focus-width: 3px;
+  --v-focus-offset: 2px;
+
+  /* Motion */
+  --v-duration-instant: 80ms;
+  --v-duration-fast: 140ms;
+  --v-duration-base: 220ms;
+  --v-duration-slow: 360ms;
+  --v-duration-pulse: 1600ms;   /* live dot */
+  --v-duration-flash: 2400ms;   /* "row updated" highlight fade */
+  --v-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --v-ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --v-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+  /* Z-index */
+  --v-z-base: 0;
+  --v-z-raised: 10;
+  --v-z-sticky: 100;     /* table headers, sticky columns */
+  --v-z-header: 200;     /* site header, bottom nav */
+  --v-z-dropdown: 300;
+  --v-z-overlay: 400;    /* mobile menu, scrims */
+  --v-z-modal: 500;
+  --v-z-toast: 600;
+  --v-z-tooltip: 700;
+
+  /* Touch targets and control heights */
+  --v-touch-min: 44px;     /* every interactive target, public and admin */
+  --v-touch-admin: 56px;   /* lane-side result entry (gloves, haste, bad light) */
+  --v-control-sm: 36px;    /* pointer: fine only; grows to 44px on touch */
+  --v-control-md: 44px;
+  --v-control-lg: 52px;
+  --v-control-xl: 56px;
+  --v-control-score: 64px; /* score input on the entry screen */
+
+  /* Layout */
+  --v-container-max: 1280px;
+  --v-container-prose: 760px;
+  --v-gutter: 16px;          /* 24px at >=768, 32px at >=1280 (set in vfsb.css) */
+  --v-header-h: 56px;        /* 72px at >=1280 */
+  --v-bottom-nav-h: 64px;
+
+  /* Breakpoints. Documentation only: custom properties can't be used in
+     @media. Use the literal values: 768px, 1280px, 1440px.
+     Base (mobile-first) design width is 360px. */
+  --v-bp-sm: 360px;
+  --v-bp-md: 768px;
+  --v-bp-lg: 1280px;
+  --v-bp-xl: 1440px;
+}
+
+/* ==========================================================================
+   2. SEMANTIC ROLES: LIGHT (default)
+   ========================================================================== */
+:root,
+.v-light {
+  color-scheme: light;
+
+  /* Surfaces */
+  --v-color-bg: var(--v-neutral-50);
+  --v-color-surface: var(--v-neutral-0);
+  --v-color-surface-raised: var(--v-neutral-0);
+  --v-color-surface-sunken: var(--v-neutral-100);
+  --v-color-surface-hover: var(--v-blue-50);
+  --v-color-surface-zebra: var(--v-neutral-50);
+  --v-color-surface-highlight: var(--v-yellow-50);
+  --v-color-surface-inverse: var(--v-night-900);
+  --v-color-scrim: rgb(10 20 40 / 0.6);       /* min. scrim behind white text on photos: >=4.8:1 worst case */
+  --v-color-scrim-strong: rgb(10 20 40 / 0.85);
+  --v-color-backdrop: rgb(10 20 40 / 0.55);  /* modal / menu backdrop */
+
+  /* Text */
+  --v-color-text: var(--v-neutral-900);         /* 15.75:1 on bg, 16.90:1 on white */
+  --v-color-text-muted: var(--v-neutral-600);   /* 6.70:1 on bg */
+  --v-color-text-subtle: var(--v-neutral-500);  /* 4.95:1 on bg (placeholders, meta) */
+  --v-color-text-inverse: var(--v-neutral-0);
+  --v-color-text-disabled: var(--v-neutral-400);
+
+  /* Lines */
+  --v-color-border: var(--v-neutral-200);         /* decorative dividers */
+  --v-color-border-strong: var(--v-neutral-400);  /* inputs, controls: 3.49:1 on white */
+
+  /* Brand roles */
+  --v-color-primary: var(--v-blue-700);           /* fills */
+  --v-color-primary-hover: var(--v-blue-800);
+  --v-color-primary-subtle: var(--v-blue-50);
+  --v-color-primary-text: var(--v-blue-700);      /* blue used as text: 10.04:1 */
+  --v-color-on-primary: var(--v-neutral-0);       /* 10.04:1 */
+
+  --v-color-accent: var(--v-yellow-400);
+  --v-color-accent-hover: var(--v-yellow-500);
+  --v-color-accent-subtle: var(--v-yellow-100);
+  --v-color-accent-text: var(--v-yellow-700);     /* yellow-family text on light: 6.12:1 */
+  --v-color-on-accent: var(--v-night-900);        /* 12.92:1 on #FFD500 */
+
+  --v-color-link: var(--v-blue-700);
+  --v-color-link-hover: var(--v-blue-800);
+  --v-color-focus: var(--v-blue-600);             /* 7.78:1 on white */
+  --v-color-indicator: var(--v-blue-700);         /* selected tab bar, current page */
+
+  --v-color-disabled-bg: var(--v-neutral-100);
+  --v-color-disabled-border: var(--v-neutral-200);
+
+  --v-color-danger: var(--v-red-700);
+  --v-color-danger-hover: var(--v-red-800);
+  --v-color-on-danger: var(--v-neutral-0);        /* 6.57:1 */
+
+  /* Chrome */
+  --v-color-header-bg: var(--v-blue-700);
+  --v-color-header-text: var(--v-neutral-0);      /* 10.04:1 */
+  --v-color-header-muted: var(--v-blue-100);      /* 7.69:1 on blue-700 */
+  --v-color-header-indicator: var(--v-yellow-400);/* 7.06:1 against blue-700 */
+  --v-color-header-hover: rgb(255 255 255 / 0.12);
+  --v-color-header-border: transparent;
+  --v-color-footer-bg: var(--v-blue-900);
+  --v-color-footer-text: var(--v-neutral-0);      /* 15.20:1 */
+  --v-color-footer-muted: #A5B2C8;                /* 7.10:1 on blue-900 */
+
+  /* Status: text colour / subtle background / solid fill + its text */
+  --v-color-success: var(--v-green-700);          /* 5.58:1 on white */
+  --v-color-success-subtle: var(--v-green-100);   /* success text on it 4.92:1 */
+  --v-color-success-fill: var(--v-green-700);
+  --v-color-on-success: var(--v-neutral-0);       /* 5.58:1 */
+
+  --v-color-warning: var(--v-yellow-700);         /* 6.12:1 */
+  --v-color-warning-subtle: var(--v-yellow-100);  /* warning text on it 5.56:1 */
+  --v-color-warning-fill: var(--v-yellow-400);
+  --v-color-on-warning: var(--v-night-900);       /* 12.92:1 */
+
+  --v-color-error: var(--v-red-700);              /* 6.57:1 */
+  --v-color-error-subtle: var(--v-red-100);       /* error text on it 5.75:1 */
+  --v-color-error-fill: var(--v-red-700);
+  --v-color-on-error: var(--v-neutral-0);         /* 6.57:1 */
+
+  --v-color-info: var(--v-sky-700);               /* 5.67:1 */
+  --v-color-info-subtle: var(--v-sky-100);        /* 4.97:1 */
+  --v-color-info-fill: var(--v-sky-700);
+  --v-color-on-info: var(--v-neutral-0);
+
+  /* Competition states */
+  --v-color-live: var(--v-red-600);               /* live text 5.16:1 on white */
+  --v-color-live-subtle: var(--v-red-100);
+  --v-color-live-fill: var(--v-red-600);          /* same fill in both themes */
+  --v-color-on-live: var(--v-neutral-0);          /* 5.16:1 */
+
+  --v-color-final: var(--v-blue-700);             /* Фінал / Офіційно */
+  --v-color-final-subtle: var(--v-blue-50);       /* 8.94:1 */
+  --v-color-final-fill: var(--v-blue-700);
+  --v-color-on-final: var(--v-neutral-0);         /* 10.04:1 */
+
+  --v-color-preliminary: var(--v-yellow-700);     /* Попередньо */
+  --v-color-preliminary-subtle: var(--v-yellow-100);
+
+  --v-color-offline: var(--v-neutral-600);        /* Офлайн */
+  --v-color-offline-subtle: var(--v-neutral-100); /* 6.18:1 */
+  --v-color-offline-fill: var(--v-neutral-600);
+  --v-color-on-offline: var(--v-neutral-0);       /* 7.19:1 */
+
+  --v-color-pending: var(--v-orange-700);         /* Очікує синхронізації: 5.43:1 */
+  --v-color-pending-subtle: var(--v-orange-100);  /* 4.86:1 */
+  --v-color-pending-fill: var(--v-orange-700);
+  --v-color-on-pending: var(--v-neutral-0);       /* 5.43:1 */
+
+  /* Rating change (always with arrow shape and number) */
+  --v-color-rating-up: var(--v-green-700);
+  --v-color-rating-down: var(--v-red-700);
+  --v-color-rating-same: var(--v-neutral-600);
+
+  /* Elevation */
+  --v-shadow-1: 0 1px 2px rgb(10 20 40 / 0.08), 0 1px 1px rgb(10 20 40 / 0.04);
+  --v-shadow-2: 0 4px 12px rgb(10 20 40 / 0.10), 0 1px 3px rgb(10 20 40 / 0.06);
+  --v-shadow-3: 0 12px 32px rgb(10 20 40 / 0.16), 0 2px 6px rgb(10 20 40 / 0.08);
+  --v-shadow-sticky-col: 6px 0 8px -6px rgb(10 20 40 / 0.22);
+}
+
+/* ==========================================================================
+   2b. SEMANTIC ROLES: DARK
+   Block A (explicit) and block B (system preference) must stay identical.
+   ========================================================================== */
+
+/* A. Explicit: <html data-theme="dark">, or .v-dark on a subtree */
+:root[data-theme="dark"],
+.v-dark {
+  color-scheme: dark;
+
+  --v-color-bg: var(--v-night-900);
+  --v-color-surface: var(--v-night-800);
+  --v-color-surface-raised: var(--v-night-700);
+  --v-color-surface-sunken: var(--v-night-950);
+  --v-color-surface-hover: #13284F;
+  --v-color-surface-zebra: var(--v-night-750);
+  --v-color-surface-highlight: #2A2610;
+  --v-color-surface-inverse: var(--v-neutral-50);
+  --v-color-scrim: rgb(7 16 32 / 0.6);
+  --v-color-scrim-strong: rgb(7 16 32 / 0.85);
+  --v-color-backdrop: rgb(0 0 0 / 0.6);
+
+  --v-color-text: #EEF2F8;            /* 16.34:1 on bg, 14.94:1 on surface */
+  --v-color-text-muted: #A5B2C8;      /* 8.57:1 on bg, 7.84:1 on surface */
+  --v-color-text-subtle: #8794AD;     /* 6.01:1 on bg, 5.49:1 on surface */
+  --v-color-text-inverse: var(--v-night-900);
+  --v-color-text-disabled: #5D6B85;
+
+  --v-color-border: var(--v-night-600);
+  --v-color-border-strong: var(--v-night-400);  /* 4.06:1 on surface */
+
+  --v-color-primary: var(--v-blue-500);         /* fill; white text 5.54:1 */
+  --v-color-primary-hover: var(--v-blue-600);   /* white text 7.78:1 */
+  --v-color-primary-subtle: #13284F;
+  --v-color-primary-text: var(--v-blue-300);    /* 8.37:1 on bg */
+  --v-color-on-primary: var(--v-neutral-0);
+
+  --v-color-accent: var(--v-yellow-400);
+  --v-color-accent-hover: var(--v-yellow-300);
+  --v-color-accent-subtle: #33290A;
+  --v-color-accent-text: var(--v-yellow-400);   /* 12.92:1 on bg */
+  --v-color-on-accent: var(--v-night-900);
+
+  --v-color-link: var(--v-blue-300);
+  --v-color-link-hover: var(--v-blue-200);
+  --v-color-focus: var(--v-yellow-400);         /* 12.92:1 on bg */
+  --v-color-indicator: var(--v-yellow-400);
+
+  --v-color-disabled-bg: var(--v-night-700);
+  --v-color-disabled-border: var(--v-night-600);
+
+  --v-color-danger: var(--v-red-400);
+  --v-color-danger-hover: var(--v-red-300);
+  --v-color-on-danger: var(--v-night-900);      /* 7.22:1 */
+
+  --v-color-header-bg: var(--v-night-800);
+  --v-color-header-text: #EEF2F8;
+  --v-color-header-muted: #A5B2C8;
+  --v-color-header-indicator: var(--v-yellow-400);
+  --v-color-header-hover: rgb(255 255 255 / 0.08);
+  --v-color-header-border: var(--v-night-600);
+  --v-color-footer-bg: var(--v-night-950);
+  --v-color-footer-text: #EEF2F8;
+  --v-color-footer-muted: #A5B2C8;
+
+  --v-color-success: var(--v-green-400);        /* 8.29:1 on bg */
+  --v-color-success-subtle: var(--v-green-950); /* 6.81:1 */
+  --v-color-success-fill: var(--v-green-400);
+  --v-color-on-success: var(--v-night-900);     /* 8.29:1 */
+
+  --v-color-warning: var(--v-yellow-300);       /* 14.08:1 */
+  --v-color-warning-subtle: #33290A;            /* 11.01:1 */
+  --v-color-warning-fill: var(--v-yellow-400);
+  --v-color-on-warning: var(--v-night-900);
+
+  --v-color-error: var(--v-red-400);            /* 7.22:1 */
+  --v-color-error-subtle: var(--v-red-950);     /* 6.39:1 */
+  --v-color-error-fill: var(--v-red-400);
+  --v-color-on-error: var(--v-night-900);       /* 7.22:1 */
+
+  --v-color-info: var(--v-sky-400);             /* 8.16:1 */
+  --v-color-info-subtle: var(--v-sky-950);      /* 6.76:1 */
+  --v-color-info-fill: var(--v-sky-400);
+  --v-color-on-info: var(--v-night-900);
+
+  --v-color-live: var(--v-red-500);             /* 5.97:1 on bg, 5.46:1 on surface */
+  --v-color-live-subtle: var(--v-red-950);      /* 5.28:1 */
+  --v-color-live-fill: var(--v-red-600);        /* white 5.16:1, same as light */
+  --v-color-on-live: var(--v-neutral-0);
+
+  --v-color-final: var(--v-blue-300);
+  --v-color-final-subtle: #13284F;              /* 6.62:1 */
+  --v-color-final-fill: var(--v-blue-500);      /* white 5.54:1 */
+  --v-color-on-final: var(--v-neutral-0);
+
+  --v-color-preliminary: var(--v-yellow-300);
+  --v-color-preliminary-subtle: #33290A;
+
+  --v-color-offline: #A5B2C8;
+  --v-color-offline-subtle: var(--v-night-700); /* 6.86:1 */
+  --v-color-offline-fill: #A5B2C8;
+  --v-color-on-offline: var(--v-night-900);     /* 8.57:1 */
+
+  --v-color-pending: var(--v-orange-400);       /* 9.25:1 */
+  --v-color-pending-subtle: var(--v-orange-950);/* 7.34:1 */
+  --v-color-pending-fill: var(--v-orange-400);
+  --v-color-on-pending: var(--v-night-900);
+
+  --v-color-rating-up: var(--v-green-400);
+  --v-color-rating-down: var(--v-red-400);
+  --v-color-rating-same: #A5B2C8;
+
+  --v-shadow-1: 0 1px 2px rgb(0 0 0 / 0.40);
+  --v-shadow-2: 0 4px 14px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.30);
+  --v-shadow-3: 0 14px 36px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.35);
+  --v-shadow-sticky-col: 6px 0 8px -6px rgb(0 0 0 / 0.6);
+}
+
+/* B. System preference, unless the page forces light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --v-color-bg: var(--v-night-900);
+    --v-color-surface: var(--v-night-800);
+    --v-color-surface-raised: var(--v-night-700);
+    --v-color-surface-sunken: var(--v-night-950);
+    --v-color-surface-hover: #13284F;
+    --v-color-surface-zebra: var(--v-night-750);
+    --v-color-surface-highlight: #2A2610;
+    --v-color-surface-inverse: var(--v-neutral-50);
+    --v-color-scrim: rgb(7 16 32 / 0.6);
+    --v-color-scrim-strong: rgb(7 16 32 / 0.85);
+    --v-color-backdrop: rgb(0 0 0 / 0.6);
+
+    --v-color-text: #EEF2F8;
+    --v-color-text-muted: #A5B2C8;
+    --v-color-text-subtle: #8794AD;
+    --v-color-text-inverse: var(--v-night-900);
+    --v-color-text-disabled: #5D6B85;
+
+    --v-color-border: var(--v-night-600);
+    --v-color-border-strong: var(--v-night-400);
+
+    --v-color-primary: var(--v-blue-500);
+    --v-color-primary-hover: var(--v-blue-600);
+    --v-color-primary-subtle: #13284F;
+    --v-color-primary-text: var(--v-blue-300);
+    --v-color-on-primary: var(--v-neutral-0);
+
+    --v-color-accent: var(--v-yellow-400);
+    --v-color-accent-hover: var(--v-yellow-300);
+    --v-color-accent-subtle: #33290A;
+    --v-color-accent-text: var(--v-yellow-400);
+    --v-color-on-accent: var(--v-night-900);
+
+    --v-color-link: var(--v-blue-300);
+    --v-color-link-hover: var(--v-blue-200);
+    --v-color-focus: var(--v-yellow-400);
+    --v-color-indicator: var(--v-yellow-400);
+
+    --v-color-disabled-bg: var(--v-night-700);
+    --v-color-disabled-border: var(--v-night-600);
+
+    --v-color-danger: var(--v-red-400);
+    --v-color-danger-hover: var(--v-red-300);
+    --v-color-on-danger: var(--v-night-900);
+
+    --v-color-header-bg: var(--v-night-800);
+    --v-color-header-text: #EEF2F8;
+    --v-color-header-muted: #A5B2C8;
+    --v-color-header-indicator: var(--v-yellow-400);
+    --v-color-header-hover: rgb(255 255 255 / 0.08);
+    --v-color-header-border: var(--v-night-600);
+    --v-color-footer-bg: var(--v-night-950);
+    --v-color-footer-text: #EEF2F8;
+    --v-color-footer-muted: #A5B2C8;
+
+    --v-color-success: var(--v-green-400);
+    --v-color-success-subtle: var(--v-green-950);
+    --v-color-success-fill: var(--v-green-400);
+    --v-color-on-success: var(--v-night-900);
+
+    --v-color-warning: var(--v-yellow-300);
+    --v-color-warning-subtle: #33290A;
+    --v-color-warning-fill: var(--v-yellow-400);
+    --v-color-on-warning: var(--v-night-900);
+
+    --v-color-error: var(--v-red-400);
+    --v-color-error-subtle: var(--v-red-950);
+    --v-color-error-fill: var(--v-red-400);
+    --v-color-on-error: var(--v-night-900);
+
+    --v-color-info: var(--v-sky-400);
+    --v-color-info-subtle: var(--v-sky-950);
+    --v-color-info-fill: var(--v-sky-400);
+    --v-color-on-info: var(--v-night-900);
+
+    --v-color-live: var(--v-red-500);
+    --v-color-live-subtle: var(--v-red-950);
+    --v-color-live-fill: var(--v-red-600);
+    --v-color-on-live: var(--v-neutral-0);
+
+    --v-color-final: var(--v-blue-300);
+    --v-color-final-subtle: #13284F;
+    --v-color-final-fill: var(--v-blue-500);
+    --v-color-on-final: var(--v-neutral-0);
+
+    --v-color-preliminary: var(--v-yellow-300);
+    --v-color-preliminary-subtle: #33290A;
+
+    --v-color-offline: #A5B2C8;
+    --v-color-offline-subtle: var(--v-night-700);
+    --v-color-offline-fill: #A5B2C8;
+    --v-color-on-offline: var(--v-night-900);
+
+    --v-color-pending: var(--v-orange-400);
+    --v-color-pending-subtle: var(--v-orange-950);
+    --v-color-pending-fill: var(--v-orange-400);
+    --v-color-on-pending: var(--v-night-900);
+
+    --v-color-rating-up: var(--v-green-400);
+    --v-color-rating-down: var(--v-red-400);
+    --v-color-rating-same: #A5B2C8;
+
+    --v-shadow-1: 0 1px 2px rgb(0 0 0 / 0.40);
+    --v-shadow-2: 0 4px 14px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.30);
+    --v-shadow-3: 0 14px 36px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.35);
+    --v-shadow-sticky-col: 6px 0 8px -6px rgb(0 0 0 / 0.6);
+  }
+}
+
+/* .v-light inside a dark page must win over block B for its subtree.
+   Custom properties set on the element itself beat inherited ones, so the
+   :root,.v-light block above already does this. Nothing else needed. */
+
+/* ==========================================================================
+   Reduced motion: collapse durations. Components also stop looping
+   animations (live pulse, skeleton shimmer) in vfsb.css.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --v-duration-instant: 0ms;
+    --v-duration-fast: 0ms;
+    --v-duration-base: 0ms;
+    --v-duration-slow: 0ms;
+    --v-duration-flash: 0ms;
+  }
+}

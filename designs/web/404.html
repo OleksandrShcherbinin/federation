@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0B3D91" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101D36" media="(prefers-color-scheme: dark)">
+  <title>Сторінку не знайдено · ВФСБ</title>
+  <meta name="robots" content="noindex">
+  <!-- Served with HTTP status 404 (never 200, never a redirect to home), so search engines drop dead URLs.
+       The server logs each 404 with its referrer: that list feeds the 301 map for old bowling.com.ua URLs
+       (/news/?category_id=0&id=2903, /?id=4, /sport/?sitearea=sports …). -->
+  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens/fonts.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../assets/vfsb.css">
+  <link rel="stylesheet" href="web.css">
+  <link rel="stylesheet" href="content.css">
+  <script src="../assets/mockup.js"></script>
+</head>
+<body>
+  <a class="v-skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- shell:header -->
+  <header class="v-header w-header">
+    <div class="v-container v-header__inner w-header__inner">
+      <a class="w-logo-link" href="index.html">
+        <img class="w-logo" src="../brand/vfsb-lockup-compact-inverse.svg" width="345" height="120" alt="ВФСБ, Всеукраїнська федерація спортивного боулінгу: на головну">
+      </a>
+
+      <!-- Desktop navigation (from 1280 px) -->
+      <nav class="v-nav w-nav" aria-label="Основні розділи">
+        <a class="v-nav__link" href="calendar.html">Календар</a>
+        <a class="v-nav__link" href="tournament.html">Результати</a>
+        <a class="v-nav__link" href="rating.html">Рейтинг</a>
+        <a class="v-nav__link" href="clubs.html">Клуби</a>
+        <a class="v-nav__link" href="news.html">Новини</a>
+        <a class="v-nav__link" href="gallery.html">Фото</a>
+        <a class="v-nav__link" href="federation.html">Федерація</a>
+      </nav>
+
+      <div class="v-header__actions w-header__actions">
+        <!-- Live pill: shown only while a tournament is live; stays visible on phones -->
+        <a class="w-live" href="tournament.html">
+          <span class="w-live__badge"><span class="v-live-dot" aria-hidden="true"></span>Наживо<span class="w-live__sep" aria-hidden="true">·</span>3 етап</span><span class="v-sr-only">: результати 27-го Чемпіонату України</span>
+        </a>
+        <div class="v-lang w-header__lang" role="group" aria-label="Мова сайту">
+          <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+          <a href="#" lang="en" hreflang="en">ENG</a>
+        </div>
+        <a class="v-btn v-btn--accent v-btn--sm w-header__cta" href="registration.html">Заявка на турнір</a>
+
+        <!-- Burger + full-screen menu (below 1280 px). <details> works without JS. -->
+        <details class="v-menu w-menu">
+          <summary class="v-burger" aria-label="Меню">
+            <span class="v-icon v-icon--menu" aria-hidden="true"></span>
+            <span class="v-icon v-icon--x" aria-hidden="true"></span>
+          </summary>
+          <div class="v-menu__panel w-menu__panel">
+            <a class="w-menu__live" href="tournament.html">
+              <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+              <strong>27ЧУ · 3 етап · Київ</strong>
+              <span class="v-small">Кваліфікація · гра 4 з 6</span>
+              <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span>
+            </a>
+            <nav aria-label="Основні розділи (меню)">
+            <a class="v-menu__link" href="calendar.html">Календар <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="tournament.html">Результати <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="rating.html">Рейтинг <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="clubs.html">Клуби <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="news.html">Новини <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="gallery.html">Фото <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="federation.html">Федерація <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            </nav>
+            <div class="w-menu__foot">
+              <a class="v-btn v-btn--accent v-btn--lg v-btn--block" href="registration.html">Заявка на турнір</a>
+              <div class="v-lang" role="group" aria-label="Мова сайту">
+                <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+                <a href="#" lang="en" hreflang="en">ENG</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /shell:header -->
+
+  <main id="main" tabindex="-1">
+    <div class="v-container">
+      <section class="wc-404" aria-labelledby="nf-title">
+        <div class="wc-404__text">
+          <p class="v-overline v-overline--accent">Помилка 404 · сторінку не знайдено</p>
+          <h1 id="nf-title" class="wc-404__title">Гаттер<em>!</em></h1>
+          <p class="wc-404__sub">Мʼяч пішов у жолоб: за цією адресою нічого немає.</p>
+          <p class="v-muted">Можливо, посилання застаріло після переїзду сайту, або в адресі є помилка. Кеглі на місці, тож спробуйте ще раз — з пошуку або з розділів нижче.</p>
+
+          <form class="v-field" role="search" action="news.html">
+            <label class="v-label" for="nf-q">Пошук по сайту</label>
+            <div class="wc-404__search">
+              <div class="v-input-icon">
+                <span class="v-icon v-icon--search" aria-hidden="true"></span>
+                <input class="v-input" id="nf-q" name="q" type="search" placeholder="Наприклад, Коваленко">
+              </div>
+              <button class="v-btn v-btn--primary" type="submit">Знайти</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Illustration: the lane from the bowler's view, ball in the right gutter, all ten pins standing -->
+        <div class="wc-404__art" aria-hidden="true">
+          <svg class="wc-lane" viewBox="0 0 300 360" role="presentation">
+            <!-- gutters -->
+            <path class="lane-gutter" d="M30 344 H60 L106 30 H92 Z"/>
+            <path class="lane-gutter" d="M240 344 H270 L208 30 H194 Z"/>
+            <!-- lane bed and boards -->
+            <path class="lane-bed" d="M60 344 H240 L194 30 H106 Z"/>
+            <g class="lane-board">
+              <path d="M82.5 344 L117 30"/><path d="M105 344 L128 30"/><path d="M127.5 344 L139 30"/>
+              <path d="M150 344 L150 30"/>
+              <path d="M172.5 344 L161 30"/><path d="M195 344 L172 30"/><path d="M217.5 344 L183 30"/>
+            </g>
+            <!-- foul line -->
+            <path class="lane-foul" d="M62 330 H238"/>
+            <!-- target arrows: a V, centre arrow in yellow -->
+            <path class="lane-arrow" d="M96 236 l5 -12 l5 12 z"/>
+            <path class="lane-arrow" d="M114 228 l5 -12 l5 12 z"/>
+            <path class="lane-arrow" d="M132 220 l5 -12 l5 12 z"/>
+            <path class="lane-arrow lane-arrow--key" d="M145 212 l5 -12 l5 12 z"/>
+            <path class="lane-arrow" d="M158 220 l5 -12 l5 12 z"/>
+            <path class="lane-arrow" d="M176 228 l5 -12 l5 12 z"/>
+            <path class="lane-arrow" d="M194 236 l5 -12 l5 12 z"/>
+            <!-- pins (top view), 4-3-2-1 -->
+            <g>
+              <circle class="lane-pin" cx="126" cy="46" r="5"/><circle class="lane-pin" cx="142" cy="46" r="5"/><circle class="lane-pin" cx="158" cy="46" r="5"/><circle class="lane-pin" cx="174" cy="46" r="5"/>
+              <circle class="lane-pin" cx="134" cy="58" r="5"/><circle class="lane-pin" cx="150" cy="58" r="5"/><circle class="lane-pin" cx="166" cy="58" r="5"/>
+              <circle class="lane-pin" cx="142" cy="70" r="5"/><circle class="lane-pin" cx="158" cy="70" r="5"/>
+              <circle class="lane-pin" cx="150" cy="82" r="5"/>
+            </g>
+            <!-- the roll: from the foul line, hooking right into the gutter -->
+            <path class="lane-path" d="M150 326 C 160 292, 204 260, 234 236 L 228 190"/>
+            <!-- ball in the gutter -->
+            <g transform="translate(225.5 172)">
+              <circle class="lane-ball" r="9"/>
+              <circle class="lane-hole" cx="-2.5" cy="-3.5" r="1.5"/><circle class="lane-hole" cx="2" cy="-4.2" r="1.5"/><circle class="lane-hole" cx="0" cy="1" r="1.7"/>
+            </g>
+          </svg>
+          <div class="wc-scorecard">
+            <span><small>Кадр 1</small><b>4</b></span>
+            <span class="is-gutter"><small>Кадр 2</small><b>–</b></span>
+            <span><small>Кадр 3</small><b>4</b></span>
+          </div>
+          <p class="wc-404__legend">У протоколі «–» — промах: жоден кегль не впав.</p>
+        </div>
+      </section>
+
+      <section class="v-section v-section--tight" aria-labelledby="nf-links" style="padding-top: 0">
+        <h2 id="nf-links" class="v-h4" style="margin-bottom: var(--v-space-4)">Куди далі</h2>
+        <ul class="wc-quicklinks" role="list">
+          <li><a class="wc-quicklink" href="tournament.html"><span class="wc-quicklink__icon" style="background: var(--v-color-live-subtle); color: var(--v-color-live)" aria-hidden="true"><span class="v-live-dot"></span></span><span><span class="wc-quicklink__title">Результати наживо</span><span class="wc-quicklink__text">27ЧУ · 3 етап, Київ · гра 4 з 6</span></span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a></li>
+          <li><a class="wc-quicklink" href="calendar.html"><span class="wc-quicklink__icon" aria-hidden="true"><span class="v-icon v-icon--calendar"></span></span><span><span class="wc-quicklink__title">Календар</span><span class="wc-quicklink__text">Етапи сезону 2026–27</span></span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a></li>
+          <li><a class="wc-quicklink" href="rating.html"><span class="wc-quicklink__icon" aria-hidden="true"><span class="v-icon v-icon--chart"></span></span><span><span class="wc-quicklink__title">Рейтинг</span><span class="wc-quicklink__text">Чоловіки й жінки, після 2 етапу</span></span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a></li>
+          <li><a class="wc-quicklink" href="news.html"><span class="wc-quicklink__icon" aria-hidden="true"><span class="v-icon v-icon--news"></span></span><span><span class="wc-quicklink__title">Новини</span><span class="wc-quicklink__text">Підсумки етапів і збірна</span></span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a></li>
+          <li><a class="wc-quicklink" href="clubs.html"><span class="wc-quicklink__icon" aria-hidden="true"><span class="v-icon w-icon--users"></span></span><span><span class="wc-quicklink__title">Клуби</span><span class="wc-quicklink__text">8 клубів у 8 містах</span></span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a></li>
+          <li><a class="wc-quicklink" href="index.html"><span class="wc-quicklink__icon" aria-hidden="true"><span class="v-icon v-icon--home"></span></span><span><span class="wc-quicklink__title">Головна</span><span class="wc-quicklink__text">Усе важливе на одній сторінці</span></span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a></li>
+        </ul>
+        <p class="v-small v-muted v-mt-6">Прийшли за посиланням зі старого сайту bowling.com.ua? Старі адреси ми переадресовуємо, але цю не впізнали. Напишіть на <a class="v-link" href="mailto:info@bowling.com.ua">info@bowling.com.ua</a>, звідки посилання, — додамо переадресацію.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- shell:footer -->
+  <footer class="v-footer v-lanes w-footer">
+    <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="v-container">
+      <div class="w-footer__grid">
+        <div class="w-footer__brand">
+          <a class="w-footer__badge" href="index.html"><img src="../brand/vfsb-badge-inverse.svg" width="88" height="88" alt="ВФСБ: на головну"></a>
+          <p class="w-footer__name">Всеукраїнська федерація спортивного боулінгу</p>
+          <p class="w-footer__about v-footer__muted v-small">Чемпіонати України, офіційний рейтинг спортсменів і клуби з усієї країни. Працюємо з 2005 року.</p>
+        </div>
+        <nav aria-labelledby="ft-competitions">
+          <p class="v-footer__title" id="ft-competitions">Змагання</p>
+          <ul class="v-footer__links">
+            <li><a href="calendar.html">Календар</a></li>
+            <li><a href="tournament.html">Результати</a></li>
+            <li><a href="rating.html">Рейтинг</a></li>
+            <li><a href="clubs.html">Клуби</a></li>
+            <li><a href="registration.html">Заявка на турнір</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="ft-federation">
+          <p class="v-footer__title" id="ft-federation">Федерація</p>
+          <ul class="v-footer__links">
+            <li><a href="news.html">Новини</a></li>
+            <li><a href="gallery.html">Фото</a></li>
+            <li><a href="federation.html">Про федерацію</a></li>
+            <li><a href="federation.html#documents">Документи й положення</a></li>
+          </ul>
+        </nav>
+        <div class="w-footer__contacts">
+          <p class="v-footer__title">Контакти</p>
+          <a class="w-footer__mail" href="mailto:info@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>info@bowling.com.ua</a>
+          <p class="v-footer__muted v-small">Київ, Україна</p>
+          <ul class="w-social" aria-label="Ми в соцмережах">
+            <li><a href="#" aria-label="Facebook"><span class="v-icon w-icon--facebook" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Instagram"><span class="v-icon w-icon--instagram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Telegram"><span class="v-icon w-icon--telegram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="YouTube"><span class="v-icon w-icon--youtube" aria-hidden="true"></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="v-footer__bottom">
+        <span>© ВФСБ 2005–2026</span>
+        <a href="federation.html#privacy">Політика конфіденційності</a>
+        <span>Шрифт e-Ukraine, <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a></span>
+      </div>
+    </div>
+  </footer>
+  <!-- /shell:footer -->
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Турніри · ВФСБ Адмін</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Список турнірів сезону з життєвим циклом і наступним кроком.">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens/fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vfsb.css">
+<link rel="stylesheet" href="admin.css">
+<script src="../assets/mockup.js"></script>
+<script src="admin.js" defer></script>
+</head>
+<body class="a-body">
+<a class="v-skip-link" href="#main">Перейти до вмісту</a>
+<div class="a-scrim a-scrim--nav" aria-hidden="true"></div>
+<aside class="a-sidebar" id="a-sidebar" aria-label="Розділи адмінки">
+<div style="display:flex;align-items:center;padding-right:12px;border-bottom:1px solid rgb(255 255 255 / 0.1)">
+<a class="a-brand" href="index.html" style="border:0;flex:1"><img src="../brand/vfsb-mark.svg" alt="" width="40" height="40"><span class="a-brand__name">ВФСБ</span><span class="a-brand__tag">Адмін</span><span class="v-sr-only">, на головну адмінки</span></a>
+<button class="v-icon-btn a-sidebar__close" type="button" aria-label="Закрити меню" title="Закрити меню" data-a-nav-toggle><span class="v-icon v-icon--x" aria-hidden="true"></span></button>
+</div>
+<nav class="a-nav" aria-label="Головне меню">
+<div class="a-nav__group">
+<ul>
+<li><a class="a-nav__link" href="index.html"><span class="v-icon v-icon--home" aria-hidden="true"></span><span>Огляд</span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Змагання">Змагання</p><ul aria-labelledby="nav-Змагання">
+<li><a class="a-nav__link" href="tournaments.html" aria-current="page"><span class="v-icon v-icon--trophy" aria-hidden="true"></span><span>Турніри</span></a></li>
+<li><a class="a-nav__link" href="registrations.html"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span><span>Заявки</span><span class="a-nav__count">7<span class="v-sr-only"> нових заявок</span></span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--user" aria-hidden="true"></span><span>Спортсмени</span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--shield" aria-hidden="true"></span><span>Клуби</span></a></li>
+<li><a class="a-nav__link" href="rating.html"><span class="v-icon v-icon--chart" aria-hidden="true"></span><span>Рейтинг</span><span class="a-nav__count">1<span class="v-sr-only"> перерахунок чекає затвердження</span></span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Сайт">Сайт</p><ul aria-labelledby="nav-Сайт">
+<li><a class="a-nav__link" href="news-edit.html"><span class="v-icon v-icon--news" aria-hidden="true"></span><span>Новини</span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--image" aria-hidden="true"></span><span>Галерея</span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Доступ">Доступ</p><ul aria-labelledby="nav-Доступ">
+<li><a class="a-nav__link" href="users.html"><span class="v-icon a-icon--key" aria-hidden="true"></span><span>Користувачі та ролі</span></a></li>
+</ul></div>
+</nav>
+<div class="a-sidebar__foot"><ul class="a-list" style="list-style:none"><li style="border:0"><a class="a-nav__link" href="#" data-a-missing><span class="v-icon a-icon--globe" aria-hidden="true"></span><span>Відкрити сайт<span class="v-sr-only"> (нова вкладка)</span></span><span class="v-icon a-icon--external" aria-hidden="true"></span></a></li><li style="border:0"><a class="a-nav__link" href="#" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span><span>Довідка</span></a></li></ul><p class="a-sidebar__meta">Система змагань ВФСБ · макет 0.1</p></div>
+</aside>
+<div class="a-main">
+<header class="a-topbar">
+  <button class="v-icon-btn a-burger" type="button" aria-label="Меню розділів" aria-controls="a-sidebar" aria-expanded="false" data-a-nav-toggle><span class="v-icon v-icon--menu" aria-hidden="true"></span></button>
+  <div class="a-context"><button class="a-context__btn" type="button" aria-haspopup="true" aria-expanded="false" data-a-popover="pop-context"><span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span><span class="a-context__text"><span class="a-context__label">Турнір</span><span class="a-context__name">27ЧУ · 3 етап <span class="a-context__meta">· Київ · 28–30.11</span></span></span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></button><div class="a-popover" id="pop-context" hidden><p class="a-popover__label">Перемкнути турнір</p><a class="a-menu-item" href="results.html" aria-current="true"><span class="a-menu-item__text"><span><b>27ЧУ · 3 етап</b></span><small>Київ · 28–30.11</small></span><span class="v-badge v-badge--live v-badge--slant "><span class="v-live-dot" aria-hidden="true"></span>Триває</span></a><a class="a-menu-item" href="lane-draw.html"><span class="a-menu-item__text"><span><b>Зимовий кубок ВФСБ</b></span><small>Запоріжжя · 12–13.12</small></span><span class="v-badge v-badge--info"><span class="v-icon a-icon--lanes" aria-hidden="true"></span>Жеребкування</span></a><a class="a-menu-item" href="registrations.html"><span class="a-menu-item__text"><span><b>27ЧУ · 4 етап</b></span><small>Дніпро · 24–25.01.2027</small></span><span class="v-badge v-badge--success"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span>Реєстрація відкрита</span></a><a class="a-menu-item" href="tournament-edit.html"><span class="a-menu-item__text"><span><b>27ЧУ · 5 етап</b></span><small>Харків · 21–22.02.2027</small></span><span class="v-badge v-badge--outline"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Чернетка</span></a><div class="a-menu-sep"></div><a class="a-menu-item" href="tournaments.html"><span class="v-icon v-icon--trophy" aria-hidden="true"></span><span class="a-menu-item__text">Усі турніри сезону</span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a></div></div>
+  <span class="a-topbar__spacer"></span>
+  <span class="v-sync v-sync--saved" title="Звʼязок із сервером є. Ваші зміни збережено о 14:30:12."><span class="v-icon v-icon--check" aria-hidden="true"></span><span class="a-sync-text--long">Онлайн · усе збережено</span><span class="a-sync-text--short">Збережено</span><span class="v-sr-only">. Останнє збереження о 14:30:12</span></span>
+  <button class="v-icon-btn a-help" type="button" aria-label="Довідка до цієї сторінки" title="Довідка до цієї сторінки" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span></button>
+  <div class="a-user">
+    <button class="a-user__btn" type="button" aria-haspopup="true" aria-expanded="false" data-a-popover="pop-user">
+      <span class="v-avatar v-avatar--sm" aria-hidden="true">ГМ</span>
+      <span class="a-user__text"><span class="a-user__name">Ганна Мороз</span><span class="a-user__role">Головний секретар змагань</span></span>
+      <span class="v-sr-only">, Головний секретар змагань. Меню користувача</span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span>
+    </button>
+    <div class="a-popover a-popover--right" id="pop-user" hidden>
+      <p class="a-popover__label">Ваша роль</p>
+      <p style="padding:0 12px 8px;font-size:var(--v-text-sm);line-height:var(--v-leading-sm)"><b>Головний секретар змагань</b><br><span class="v-muted">Ролі призначає виконавчий директор.</span></p>
+      <div class="a-menu-sep"></div>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon v-icon--user" aria-hidden="true"></span><span class="a-menu-item__text">Мій профіль</span></a>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span><span class="a-menu-item__text">Довідка для ролі</span></a>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon a-icon--logout" aria-hidden="true"></span><span class="a-menu-item__text">Вийти</span></a>
+    </div>
+  </div>
+</header>
+<main id="main" class="a-content" tabindex="-1">
+
+<nav aria-label="Ви тут"><ol class="a-crumbs"><li><a href="index.html">Огляд</a></li><li><span aria-current="page">Турніри</span></li></ol></nav>
+<div class="a-pagehead">
+  <div class="a-pagehead__row">
+    <div class="a-pagehead__main">
+      <h1 class="a-title">Турніри</h1>
+      <p class="a-pagehead__meta"><span><span class="v-icon v-icon--calendar" aria-hidden="true"></span>Сезон 2026–27 · 9 турнірів</span><span><span class="v-icon v-icon--trophy" aria-hidden="true"></span>27-й Чемпіонат України: 2 з 7 етапів закрито</span></p>
+    </div>
+    <div class="a-pagehead__actions">
+      <a class="v-btn v-btn--secondary" href="#" data-a-missing><span class="v-icon a-icon--sliders" aria-hidden="true"></span>Формати змагань</a>
+      <a class="v-btn v-btn--accent" href="tournament-edit.html" ><span class="v-icon v-icon--plus" aria-hidden="true"></span>Створити турнір</a>
+    </div>
+  </div>
+</div>
+
+<ul class="a-flow" aria-label="Фільтр за станом турніру"><li><button class="a-flow__btn" type="button" aria-pressed="true" style="--_c:var(--v-color-text-muted)"><span class="a-flow__n">9</span><span class="a-flow__label">Усі турніри</span></button></li><li><button class="a-flow__btn" type="button" aria-pressed="false" style="--_c:var(--v-color-border-strong)"><span class="a-flow__n">3</span><span class="a-flow__label">Чернетка</span></button></li><li><button class="a-flow__btn" type="button" aria-pressed="false" style="--_c:var(--v-color-success)"><span class="a-flow__n">1</span><span class="a-flow__label">Реєстрація відкрита</span></button></li><li><button class="a-flow__btn" type="button" aria-pressed="false" style="--_c:var(--v-color-warning)"><span class="a-flow__n">0</span><span class="a-flow__label">Реєстрацію закрито</span></button></li><li><button class="a-flow__btn" type="button" aria-pressed="false" style="--_c:var(--v-color-info)"><span class="a-flow__n">1</span><span class="a-flow__label">Жеребкування</span></button></li><li><button class="a-flow__btn" type="button" aria-pressed="false" style="--_c:var(--v-color-live-fill)"><span class="a-flow__n">1</span><span class="a-flow__label">Триває</span></button></li><li><button class="a-flow__btn" type="button" aria-pressed="false" style="--_c:var(--v-color-preliminary)"><span class="a-flow__n">0</span><span class="a-flow__label">Завершено</span></button></li><li><button class="a-flow__btn" type="button" aria-pressed="false" style="--_c:var(--v-color-text)"><span class="a-flow__n">2</span><span class="a-flow__label">Закрито</span></button></li></ul>
+
+<div class="a-toolbar" role="search" aria-label="Пошук і фільтри турнірів">
+  <div class="v-input-icon"><span class="v-icon v-icon--search" aria-hidden="true"></span><input class="v-input" type="search" placeholder="Назва або місто" aria-label="Пошук турніру за назвою або містом"></div>
+  <div class="v-select-wrap"><select class="v-select" aria-label="Сезон"><option>Сезон 2026–27</option><option>Сезон 2025–26</option><option>Усі сезони</option></select></div>
+  <div class="v-select-wrap"><select class="v-select" aria-label="Тип турніру"><option>Усі типи</option><option>Етапи чемпіонату</option><option>Кубки</option><option>Юніори</option><option>Міжнародні</option></select></div>
+  <div class="a-toolbar__end"><button class="v-btn v-btn--ghost" type="button" ><span class="v-icon v-icon--download" aria-hidden="true"></span>Експорт календаря</button></div>
+</div>
+
+<section class="a-panel" aria-label="Список турнірів">
+<div class="v-table-wrap" role="region" aria-labelledby="t-caption" tabindex="0">
+<table class="v-table a-table a-tlist v-table--sticky-col">
+<caption id="t-caption" class="v-sr-only">Турніри сезону 2026–27, впорядковано за датою</caption>
+<thead><tr>
+<th scope="col">Турнір</th>
+<th scope="col" aria-sort="ascending"><button class="a-sort" type="button">Дати <span class="v-icon a-icon--arrow-up" aria-hidden="true"></span><span class="v-sr-only">, від ранніх</span></button></th>
+<th scope="col">Стан</th>
+<th scope="col" class="is-num">Учасники</th>
+<th scope="col">Наступний крок</th>
+<th scope="col" class="a-col-actions"><span class="v-sr-only">Дії</span></th>
+</tr></thead>
+<tbody>
+<tr><th scope="rowgroup" colspan="6" class="a-group-row">Поточні й майбутні · 7</th></tr>
+<tr>
+<td><a class="a-person__name" href="results.html">27ЧУ · 3 етап</a><span class="a-cell-sub">Етап 3 з 7 · 27-й Чемпіонат</span><span class="a-cell-sub"><span class="v-icon v-icon--map-pin v-icon--sm" aria-hidden="true"></span> Київ, «Страйк Арена», 16 доріжок</span></td>
+<td class="a-num" style="white-space:nowrap">28–30.11.2026</td>
+<td><span class="v-badge v-badge--live v-badge--slant "><span class="v-live-dot" aria-hidden="true"></span>Триває</span><span class="a-cell-sub">Зміна 2 · гра 4 з 6</span></td>
+<td class="is-num"><b>80</b><span class="a-cell-sub">48 + 32</span></td>
+<td><a class="v-link" href="results.html">Контроль результатів</a><span class="a-cell-sub">1 конфлікт · 3 на пристроях</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії: 27ЧУ · 3 етап" title="Дії: 27ЧУ · 3 етап" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr>
+<td><a class="a-person__name" href="lane-draw.html">Зимовий кубок ВФСБ</a><span class="a-cell-sub">Всеукраїнський турнір</span><span class="a-cell-sub"><span class="v-icon v-icon--map-pin v-icon--sm" aria-hidden="true"></span> Запоріжжя, «Пороги», 12 доріжок</span></td>
+<td class="a-num" style="white-space:nowrap">12–13.12.2026</td>
+<td><span class="v-badge v-badge--info"><span class="v-icon a-icon--lanes" aria-hidden="true"></span>Жеребкування</span><span class="a-cell-sub">Чернетка жеребкування, версія 2</span></td>
+<td class="is-num"><b>40</b><span class="a-cell-sub">з 48 місць</span></td>
+<td><a class="v-link" href="lane-draw.html">Затвердити жеребкування</a><span class="a-cell-sub">1 заявку відкликано</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії: Зимовий кубок ВФСБ" title="Дії: Зимовий кубок ВФСБ" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr>
+<td><a class="a-person__name" href="registrations.html">27ЧУ · 4 етап</a><span class="a-cell-sub">Етап 4 з 7 · 27-й Чемпіонат</span><span class="a-cell-sub"><span class="v-icon v-icon--map-pin v-icon--sm" aria-hidden="true"></span> Дніпро, «Сонячний», 16 доріжок</span></td>
+<td class="a-num" style="white-space:nowrap">24–25.01.2027</td>
+<td><span class="v-badge v-badge--success"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span>Реєстрація відкрита</span><span class="a-cell-sub">до 10.01.2027, 23:59</span></td>
+<td class="is-num"><b>58</b><span class="a-cell-sub">заявок на 64 місця</span></td>
+<td><a class="v-link" href="registrations.html">7 нових заявок</a><span class="a-cell-sub">5 очікують оплати</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії: 27ЧУ · 4 етап" title="Дії: 27ЧУ · 4 етап" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr>
+<td><a class="a-person__name" href="tournament-edit.html">27ЧУ · 5 етап</a><span class="a-cell-sub">Етап 5 з 7 · 27-й Чемпіонат</span><span class="a-cell-sub"><span class="v-icon v-icon--map-pin v-icon--sm" aria-hidden="true"></span> Харків, «Слобода», 20 доріжок</span></td>
+<td class="a-num" style="white-space:nowrap">21–22.02.2027</td>
+<td><span class="v-badge v-badge--outline"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Чернетка</span><span class="a-cell-sub">Заповнено 5 з 7 розділів</span></td>
+<td class="is-num"><b>—</b><span class="a-cell-sub"></span></td>
+<td><a class="v-link" href="tournament-edit.html">Продовжити</a><span class="a-cell-sub">Бракує реквізитів і положення</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії: 27ЧУ · 5 етап" title="Дії: 27ЧУ · 5 етап" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr>
+<td><a class="a-person__name" href="#" data-a-missing>Кубок України 2027</a><span class="a-cell-sub">Всеукраїнський · особистий і командний</span><span class="a-cell-sub"><span class="v-icon v-icon--map-pin v-icon--sm" aria-hidden="true"></span> Київ, «Страйк Арена», 16 доріжок</span></td>
+<td class="a-num" style="white-space:nowrap">14–16.03.2027</td>
+<td><span class="v-badge v-badge--outline"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Чернетка</span><span class="a-cell-sub">Заповнено 3 з 7 розділів</span></td>
+<td class="is-num"><b>—</b><span class="a-cell-sub"></span></td>
+<td><a class="v-link" href="#" data-a-missing>Продовжити</a></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії: Кубок України 2027" title="Дії: Кубок України 2027" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr>
+<td><a class="a-person__name" href="#" data-a-missing>Чемпіонат України серед юніорів</a><span class="a-cell-sub">Юніори · до 18 років</span><span class="a-cell-sub"><span class="v-icon v-icon--map-pin v-icon--sm" aria-hidden="true"></span> Вінниця, «Подільський», 10 доріжок</span></td>
+<td class="a-num" style="white-space:nowrap">11–12.04.2027</td>
+<td><span class="v-badge v-badge--outline"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Чернетка</span><span class="a-cell-sub">Заповнено 2 з 7 розділів</span></td>
+<td class="is-num"><b>—</b><span class="a-cell-sub"></span></td>
+<td><a class="v-link" href="#" data-a-missing>Продовжити</a></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії: Чемпіонат України серед юніорів" title="Дії: Чемпіонат України серед юніорів" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr>
+<td><a class="a-person__name" href="#" data-a-missing>Чемпіонат Європи EBF (чоловіки)</a><span class="a-cell-sub">Міжнародний · збірна України</span><span class="a-cell-sub"><span class="v-icon v-icon--map-pin v-icon--sm" aria-hidden="true"></span> За кордоном, Місто уточнюється</span></td>
+<td class="a-num" style="white-space:nowrap">06.2027</td>
+<td><span class="v-badge v-badge--outline"><span class="v-icon a-icon--globe" aria-hidden="true"></span>Лише в календарі</span><span class="a-cell-sub">Без реєстрації в системі</span></td>
+<td class="is-num"><b>—</b><span class="a-cell-sub"></span></td>
+<td><a class="v-link" href="#" data-a-missing>Редагувати запис</a></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії: Чемпіонат Європи EBF (чоловіки)" title="Дії: Чемпіонат Європи EBF (чоловіки)" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr>
+<tr><th scope="rowgroup" colspan="6" class="a-group-row">Минулі · 2</th></tr>
+<tr>
+<td><a class="a-person__name" href="rating.html">27ЧУ · 2 етап</a><span class="a-cell-sub">Етап 2 з 7 · 27-й Чемпіонат</span><span class="a-cell-sub"><span class="v-icon v-icon--map-pin v-icon--sm" aria-hidden="true"></span> Одеса, «Морський», 14 доріжок</span></td>
+<td class="a-num" style="white-space:nowrap">25–26.10.2026</td>
+<td><span class="v-badge v-badge--locked"><span class="v-icon v-icon--lock" aria-hidden="true"></span>Закрито</span><span class="a-cell-sub">Повторно закрито 29.11.2026, 11:05</span></td>
+<td class="is-num"><b>76</b><span class="a-cell-sub">40 + 36</span></td>
+<td><a class="v-link" href="rating.html">Затвердити рейтинг</a><span class="a-cell-sub">Перерахунок після виправлення</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії: 27ЧУ · 2 етап" title="Дії: 27ЧУ · 2 етап" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr>
+<td><a class="a-person__name" href="#" data-a-missing>27ЧУ · 1 етап</a><span class="a-cell-sub">Етап 1 з 7 · 27-й Чемпіонат</span><span class="a-cell-sub"><span class="v-icon v-icon--map-pin v-icon--sm" aria-hidden="true"></span> Львів, «Галич», 12 доріжок</span></td>
+<td class="a-num" style="white-space:nowrap">20–21.09.2026</td>
+<td><span class="v-badge v-badge--locked"><span class="v-icon v-icon--lock" aria-hidden="true"></span>Закрито</span><span class="a-cell-sub">Закрито 21.09.2026, 20:40</span></td>
+<td class="is-num"><b>72</b><span class="a-cell-sub">40 + 32</span></td>
+<td><a class="v-link" href="#" data-a-missing>Протокол PDF</a></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії: 27ЧУ · 1 етап" title="Дії: 27ЧУ · 1 етап" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="a-table-foot"><span>Показано 9 з 9 · порядок за датою</span><span>Стани: <span class="v-badge v-badge--pending"><span class="v-icon a-icon--unlock" aria-hidden="true"></span>Відкрито повторно</span> з’являється, коли суддя відкриває закритий турнір</span></div>
+</section>
+
+<div class="a-cols" style="--a-col-min:360px;margin-top:16px">
+<aside class="a-note" role="note"><span class="a-note__tag"><span class="v-icon v-icon--info" aria-hidden="true"></span>Назви станів — робоча пропозиція</span><div>domain.md не фіксує стани, лише кроки. «Розстановку» з брифу замінено терміном глосарію «Жеребкування». «Завершено» — усі ігри введено, але секретар ще не закрив турнір (REQ-012, AC-3). Перелік легко змінити: стан — це дані, не код.</div></aside>
+<aside class="a-note" role="note"><span class="a-note__tag"><span class="v-icon a-icon--sliders" aria-hidden="true"></span>Формати змагань (OWN-01)</span><div>Кнопка «Формати змагань» відкриває довідник іменованих форматів. Турнір зберігає власну копію налаштувань формату, щоб зміна формату не переписувала минулі результати (пропозиція з rating-rules.md).</div></aside>
+</div>
+<section class="a-board" aria-label="Стани списку (для перегляду макета)"><div class="a-board__head"><h2 class="a-board__title">Стани списку</h2><p class="a-meta">Для перегляду макета.</p></div><div class="a-board__grid">
+<div class="a-specimen"><p class="a-specimen__cap">Перше завантаження</p><div class="a-panel" aria-busy="true"><span class="v-sr-only">Завантаження списку турнірів…</span><div class="a-skel-rows"><div><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:70%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:50%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:60%"></span></div><div><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:70%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:50%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:60%"></span></div><div><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:70%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:50%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:60%"></span></div><div><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:70%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:50%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:60%"></span></div><div><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:70%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:50%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w:60%"></span></div></div></div></div>
+<div class="a-specimen"><p class="a-specimen__cap">Пошук без результатів</p><div class="v-empty a-empty--compact"><svg class="v-empty__art" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 0V90M112 0V90" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" fill="none"/><path d="M60 14 65 28H55Z" style="fill: var(--v-color-accent)"/><g fill="currentColor"><path d="M45 22 50 36H40Z"/><path d="M75 22 80 36H70Z"/><path d="M30 30 35 44H25Z"/><path d="M90 30 95 44H85Z"/><path d="M15 38 20 52H10Z"/><path d="M105 38 110 52H100Z"/><circle cx="60" cy="74" r="10"/></g></svg><p class="v-empty__title">Нічого не знайдено за запитом „Полтава“</p><p class="v-empty__text">У сезоні 2026–27 немає турнірів у цьому місті. Спробуйте інший сезон або скиньте фільтри.</p><div class="v-empty__actions"><button class="v-btn v-btn--secondary" type="button" >Скинути фільтри</button></div></div></div>
+<div class="a-specimen"><p class="a-specimen__cap">Помилка оновлення: старі дані лишаються на екрані</p><div class="v-alert v-alert--warning" role="status"><span class="v-icon v-icon--alert-triangle v-alert__icon" aria-hidden="true"></span><div class="v-alert__content"><p class="v-alert__title">Не вдалося оновити список</p><p class="v-alert__text">Показано збережену копію станом на 14:02. Зміни, зроблені після цього, зʼявляться після оновлення.</p><div class="v-alert__actions"><button class="v-btn v-btn--secondary v-btn--sm" type="button" ><span class="v-icon v-icon--sync" aria-hidden="true"></span>Спробувати ще</button></div></div></div></div>
+<div class="a-specimen"><p class="a-specimen__cap">Новий сезон без турнірів</p><div class="v-empty a-empty--compact"><svg class="v-empty__art" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 0V90M112 0V90" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" fill="none"/><path d="M60 14 65 28H55Z" style="fill: var(--v-color-accent)"/><g fill="currentColor"><path d="M45 22 50 36H40Z"/><path d="M75 22 80 36H70Z"/><path d="M30 30 35 44H25Z"/><path d="M90 30 95 44H85Z"/><path d="M15 38 20 52H10Z"/><path d="M105 38 110 52H100Z"/><circle cx="60" cy="74" r="10"/></g></svg><p class="v-empty__title">У сезоні 2027–28 ще немає турнірів</p><p class="v-empty__text">Створіть перший етап. Формат і реквізити можна скопіювати з минулого сезону.</p><div class="v-empty__actions"><a class="v-btn v-btn--primary" href="tournament-edit.html" ><span class="v-icon v-icon--plus" aria-hidden="true"></span>Створити турнір</a><button class="v-btn v-btn--ghost" type="button" ><span class="v-icon a-icon--copy" aria-hidden="true"></span>Копіювати сезон</button></div></div></div>
+</div></section>
+</main>
+</div>
+</body>
+</html>

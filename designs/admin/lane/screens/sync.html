@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="uk" class="al-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Синхронізація · Введення результатів · ВФСБ</title>
+  <link rel="stylesheet" href="../../../tokens/fonts.css">
+  <link rel="stylesheet" href="../../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../../assets/vfsb.css">
+  <link rel="stylesheet" href="../lane.css">
+  <script src="../../../assets/mockup.js"></script>
+</head>
+<body class="al-body">
+<!--
+  Screen 6 · Sync queue after the connection returns (US-01 "secretary sees a
+  not-synced status", quality.md "without losing or duplicating results",
+  US-05 audit). Shows: conflict (same game entered on two devices with different
+  values → choose + reason), a result the server rejected (→ error.html),
+  sending, automatic retry, synced. Idempotency explained in plain words.
+-->
+<div class="al-app">
+
+  <header class="al-top">
+    <a class="al-iconbtn" href="lanes.html" aria-label="До доріжок гри 4"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span></a>
+    <div class="al-top__title">
+      <h1 class="al-top__h">Синхронізація</h1>
+      <p class="al-top__sub">Цей телефон</p>
+    </div>
+    <span class="al-syncbtn"><span class="v-sync v-sync--error"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Потрібна дія <span class="v-sync__count">2</span></span></span>
+  </header>
+
+  <main class="al-main" id="main">
+    <section class="al-syncsum" aria-labelledby="sum-title">
+      <div class="al-syncsum__head">
+        <span class="al-syncsum__icon" aria-hidden="true"><span class="v-icon al-icon--cloud-check"></span></span>
+        <p class="al-syncsum__title" id="sum-title">Звʼязок відновлено о 14:40</p>
+        <p class="al-syncsum__meta">19 хв без звʼязку · 8 записів у черзі</p>
+      </div>
+      <div class="al-bar" style="--total: 8" role="img" aria-label="Синхронізовано 4, у черзі 2, потрібне рішення 2">
+        <i class="al-bar__synced" style="--n: 4"></i><i class="al-bar__device" style="--n: 2"></i><i class="al-bar__error" style="--n: 2"></i>
+      </div>
+      <ul class="al-legendline" role="list">
+        <li class="al-st al-st--synced"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span><b>4</b> синхронізовано</li>
+        <li class="al-st al-st--device"><span class="v-icon v-icon--clock" aria-hidden="true"></span><b>2</b> у черзі</li>
+        <li class="al-st al-st--error"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span><b>2</b> потрібне рішення</li>
+      </ul>
+    </section>
+
+    <div class="al-pad v-stack">
+      <h2 class="al-h">Потрібне ваше рішення <span class="al-h__end v-num">2</span></h2>
+
+      <article class="al-conflict" aria-labelledby="cf-title">
+        <div class="al-conflict__head">
+          <span class="v-icon al-icon--swap" aria-hidden="true"></span>
+          <h3 class="al-conflict__title" id="cf-title">Два різні результати однієї гри</h3>
+          <p class="al-conflict__who"><strong>Андрій Мельник</strong> · Чорне море · доріжка 9 · гра 4</p>
+        </div>
+        <form class="al-conflict__body">
+          <fieldset class="al-fs">
+            <legend class="al-conflict__q">Який результат правильний?</legend>
+            <div class="al-options">
+              <label class="al-option">
+                <input type="radio" name="cf" checked>
+                <span class="al-option__src"><span class="v-icon al-icon--cloud-check" aria-hidden="true"></span>На сервері</span>
+                <span class="al-option__v">217</span>
+                <span class="al-option__meta">Суддя П. Гайдук, планшет · 14:18</span>
+                <span class="al-option__mark" aria-hidden="true"><span class="v-icon v-icon--check"></span></span>
+              </label>
+              <label class="al-option">
+                <input type="radio" name="cf">
+                <span class="al-option__src"><span class="v-icon al-icon--device" aria-hidden="true"></span>Цей телефон</span>
+                <span class="al-option__v">211</span>
+                <span class="al-option__meta">Ви · 14:19</span>
+                <span class="al-option__mark" aria-hidden="true"><span class="v-icon v-icon--check"></span></span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="al-fs">
+            <legend class="v-label">Причина вибору <span class="v-label__req" aria-hidden="true">*</span><span class="v-sr-only">(обовʼязково)</span></legend>
+            <div class="al-reasons">
+              <label class="al-reason"><input type="radio" name="cfr" checked><span class="v-icon v-icon--check" aria-hidden="true"></span>Звірено з табло</label>
+              <label class="al-reason"><input type="radio" name="cfr">Інше</label>
+            </div>
+          </fieldset>
+          <button class="v-btn v-btn--primary v-btn--block al-btn-xl" type="button">Залишити 217</button>
+          <p class="v-hint">Обидва значення, ваш вибір і причина потраплять у журнал змін результату.</p>
+        </form>
+      </article>
+
+      <article class="al-conflict" aria-labelledby="rj-title">
+        <div class="al-conflict__head">
+          <span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>
+          <h3 class="al-conflict__title" id="rj-title">Сервер не прийняв результат</h3>
+          <p class="al-conflict__who"><strong>Юрій Мороз</strong> · доріжка 6 · гра 4 · <strong class="v-num">215</strong></p>
+        </div>
+        <div class="al-conflict__body">
+          <p class="v-small">Учасника знято з турніру о 14:28. Результат лишається на телефоні.</p>
+          <a class="v-btn v-btn--secondary v-btn--block al-btn-xl" href="error.html">Що робити<span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a>
+        </div>
+      </article>
+
+      <h2 class="al-h" id="queue">У черзі <span class="al-h__end v-num">2</span></h2>
+      <ul class="al-queue" role="list">
+        <li class="al-qitem" style="--_st: var(--v-color-info)">
+          <span class="al-qitem__ic"><span class="v-spinner" aria-hidden="true"></span></span>
+          <div class="al-qitem__main">
+            <p class="al-qitem__name">Роман Лисенко</p>
+            <p class="al-qitem__meta">Доріжка 8 · гра 4 · <span class="al-idchip">№ 4F2A</span></p>
+            <p class="al-qitem__state"><span class="al-st al-st--sending">Надсилаємо…</span></p>
+          </div>
+          <span class="al-qitem__val">233</span>
+        </li>
+        <li class="al-qitem" style="--_st: var(--v-color-pending)">
+          <span class="al-qitem__ic"><span class="v-icon v-icon--clock" aria-hidden="true"></span></span>
+          <div class="al-qitem__main">
+            <p class="al-qitem__name">Святослав Ковальчук-Задорожний</p>
+            <p class="al-qitem__meta">Доріжка 8 · гра 4 · <span class="al-idchip">№ 9C71</span></p>
+            <p class="al-qitem__state"><span class="al-st al-st--device"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Сервер не відповів · ще раз о 14:42</span></p>
+          </div>
+          <span class="al-qitem__val">196</span>
+          <div class="al-qitem__act"><button class="v-btn v-btn--secondary v-btn--sm" type="button"><span class="v-icon v-icon--sync" aria-hidden="true"></span>Повторити зараз</button></div>
+        </li>
+      </ul>
+
+      <div class="al-explain">
+        <span class="v-icon v-icon--shield" aria-hidden="true"></span>
+        <p class="al-explain__title">Чому не буде дублікатів</p>
+        <p class="al-explain__text">Кожен результат має свій номер (наприклад, № 4F2A). Якщо через слабкий звʼязок телефон надішле його двічі, сервер прийме лише раз. Тому «Повторити» завжди безпечно.</p>
+      </div>
+
+      <h2 class="al-h">Синхронізовано <span class="al-h__end v-num">4</span></h2>
+      <ul class="al-queue" role="list">
+        <li class="al-qitem is-synced" style="--_st: var(--v-color-success)">
+          <span class="al-qitem__ic"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span></span>
+          <div class="al-qitem__main"><p class="al-qitem__name">Сергій Кравченко</p><p class="al-qitem__meta">Доріжка 7 · гра 4 · о 14:40</p></div>
+          <span class="al-qitem__val">227</span>
+        </li>
+        <li class="al-qitem is-synced" style="--_st: var(--v-color-success)">
+          <span class="al-qitem__ic"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span></span>
+          <div class="al-qitem__main"><p class="al-qitem__name">Тарас Гуменюк</p><p class="al-qitem__meta">Доріжка 7 · гра 4 · о 14:40</p></div>
+          <span class="al-qitem__val">182</span>
+        </li>
+        <li class="al-qitem is-synced" style="--_st: var(--v-color-success)">
+          <span class="al-qitem__ic"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span></span>
+          <div class="al-qitem__main"><p class="al-qitem__name">Денис Петрук</p><p class="al-qitem__meta">Доріжка 5 · гра 4 · о 14:40</p></div>
+          <span class="al-qitem__val">203</span>
+        </li>
+        <li class="al-qitem is-synced" style="--_st: var(--v-color-success)">
+          <span class="al-qitem__ic"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span></span>
+          <div class="al-qitem__main"><p class="al-qitem__name">Артем Литвиненко</p><p class="al-qitem__meta">Доріжка 6 · гра 4 · о 14:40</p></div>
+          <span class="al-qitem__val">178</span>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <div class="al-dock al-dock--pad">
+    <button class="v-btn v-btn--primary v-btn--block al-btn-xl" type="button"><span class="v-icon al-icon--send" aria-hidden="true"></span>Надіслати все зараз</button>
+  </div>
+</div>
+<script src="../lane.js"></script>
+</body>
+</html>

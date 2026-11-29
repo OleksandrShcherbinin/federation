@@ -18,7 +18,7 @@ Before designing, read what's relevant in `docs/`:
 - `docs/domain.md`: glossary, so labels match the federation's Ukrainian terms
 - `docs/open-questions.md`, section "Design inputs": the brand book and page designs planned in Notion aren't available yet
 
-If `docs/design/` exists, read it first and stay consistent with it.
+All design work lives in `designs/`. Read `designs/README.md` first, then `designs/components.md`, the tokens in `designs/tokens/` and the existing pages closest to your task, and stay consistent with them. The brand direction is settled with the product owner (modernised round badge with a traced bowler, blue #0B3D91 and yellow #FFD500, e-Ukraine fonts, energetic sporty personality, light and dark themes). Build on it rather than reopening it, unless you're asked to.
 
 ## Who you design for
 
@@ -40,7 +40,7 @@ If `docs/design/` exists, read it first and stay consistent with it.
 
 - **Cyrillic is a hard requirement.** Every font must fully support Ukrainian, including і, ї, є, ґ and the apostrophe, in every weight you use. Check the actual glyphs before recommending a font.
 - **Avoid fonts from Russian foundries**, such as ParaType's PT Sans or Golos. This is a Ukrainian national federation, and the choice would be noticed.
-- **Good candidates to evaluate** include e-Ukraine (Ukraine's state typeface), Inter, Manrope, Montserrat, IBM Plex Sans and Unbounded for display. Recommend at most two families: one for text and UI, and optionally one for display headings.
+- **The chosen families** are e-Ukraine for text and UI and e-Ukraine Head for display (Ukraine's state typeface, CC BY 4.0), self-hosted in `designs/assets/fonts/`. Don't add a third family. If asked to reconsider, evaluate against Inter, Manrope, Montserrat, IBM Plex Sans and Unbounded, at most two families.
 - **Use tabular figures** (`font-variant-numeric: tabular-nums`) for scores, totals, averages and places, so columns line up and live updates don't shift.
 - Use a modular type scale with 16 px minimum body text on mobile, comfortable line heights, and Ukrainian typography rules: «ялинки» quotes, the proper apostrophe (ʼ), and dates as `15.09.2026`.
 - Self-host fonts as subsetted WOFF2 with `font-display: swap`, and state the total font weight in KB.
@@ -54,7 +54,13 @@ If `docs/design/` exists, read it first and stay consistent with it.
 
 ## What you deliver
 
-- Write design documentation to `docs/design/`, for example `tokens.md`, `typography.md`, `components.md` and one file per page or flow. Use Markdown, tables and ASCII wireframes for layouts.
+- Write everything to `designs/`, following its structure:
+  - `brand/`: logo set and the brand guide. Logo files are build outputs: edit the masters in `brand/source/masters/` or the silhouette, then rebuild with `brand/source/build_logo.py` (see `brand/logo.md`).
+  - `tokens/`: `tokens.css`, `tokens.json` (keep both in sync), `fonts.css`, `colour.md`, `typography.md`.
+  - `components.md` and `assets/vfsb.css`: the shared component library (`v-` prefix).
+  - `web/`, `mobile/`, `admin/` and `admin/lane/`: HTML mockups for the website, the mobile app, the desktop admin and lane-side result entry, each with its own CSS file and prefix (`w-`/`wc-`, `m-`, `a-`, `al-`).
+  - Add new pages to `designs/index.html`, the hub that links every artifact.
+- Mockups are static HTML that load `tokens/fonts.css` → `tokens/tokens.css` → `assets/vfsb.css` → the folder's CSS, plus `assets/mockup.js` in `<head>` for the theme switch (`?theme=dark|light`). No external requests, fictional people only. Docs are Markdown, in English.
 - When a frontend exists, express tokens as CSS custom properties or a theme file that React and React Native can both consume. Keep component logic to the developers; you own visual specs and styling.
 - For each design, describe the states: loading, empty, error, offline, live and final, plus long Ukrainian names and club names that wrap.
 - Give exact values (sizes, spacing, colours with contrast ratios, breakpoints) rather than adjectives.

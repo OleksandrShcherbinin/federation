@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uk" class="al-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Вибір гри · Введення результатів · ВФСБ</title>
+  <link rel="stylesheet" href="../../../tokens/fonts.css">
+  <link rel="stylesheet" href="../../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../../assets/vfsb.css">
+  <link rel="stylesheet" href="../lane.css">
+  <script src="../../../assets/mockup.js"></script>
+</head>
+<body class="al-body">
+<!--
+  Screen 2 · Choose tournament → event → qualification/final → game (US-01 happy
+  path "picks tournament, then stage, then participant"). Remembers the last
+  context. Shows that the tournament is downloaded for offline work.
+-->
+<div class="al-app">
+
+  <header class="al-top al-top--brand">
+    <img class="al-top__mark" src="../../../brand/vfsb-mark.svg" width="36" height="36" alt="">
+    <div class="al-top__title">
+      <h1 class="al-top__h">Введення результатів</h1>
+      <p class="al-top__sub">Н. Кравець · головний секретар</p>
+    </div>
+    <a class="al-avatarbtn" href="login.html" aria-label="Профіль і вихід: Наталія Кравець"><span class="v-avatar v-avatar--sm" aria-hidden="true">НК</span></a>
+  </header>
+
+  <main class="al-main" id="main">
+    <div class="al-pad v-stack al-pick">
+
+      <section class="al-resume" aria-labelledby="resume-title">
+        <div>
+          <p class="al-resume__k">Продовжити, де зупинилися</p>
+          <p class="al-resume__title" id="resume-title">Гра 4 · доріжки 7–8</p>
+          <p class="al-resume__meta">Чоловіки · кваліфікація · о&nbsp;14:28</p>
+        </div>
+        <a class="v-btn v-btn--accent v-btn--block al-btn-xl" href="entry.html">Продовжити введення<span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a>
+      </section>
+
+      <fieldset class="al-fs">
+        <legend class="al-h"><span class="al-h__n">1</span>Турнір</legend>
+        <label class="al-choice">
+          <input type="radio" name="t" checked>
+          <span class="al-choice__label">27ЧУ · 3 етап <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span></span>
+          <span class="al-choice__meta">28–30.11.2026 · Київ, «Страйк Арена»</span>
+          <span class="al-choice__ready"><span class="v-icon al-icon--device" aria-hidden="true"></span>На телефоні, оновлено о 14:21</span>
+          <span class="al-choice__mark" aria-hidden="true"><span class="v-icon v-icon--check"></span></span>
+        </label>
+      </fieldset>
+
+      <fieldset class="al-fs">
+        <legend class="al-h"><span class="al-h__n">2</span>Вид програми</legend>
+        <div class="al-choices al-choices--2">
+          <label class="al-choice">
+            <input type="radio" name="e" checked>
+            <span class="al-choice__label">Чоловіки</span>
+            <span class="al-choice__meta">32 учасники · зараз</span>
+            <span class="al-choice__mark" aria-hidden="true"><span class="v-icon v-icon--check"></span></span>
+          </label>
+          <label class="al-choice">
+            <input type="radio" name="e">
+            <span class="al-choice__label">Жінки</span>
+            <span class="al-choice__meta">16 учасниць · о&nbsp;16:30</span>
+            <span class="al-choice__mark" aria-hidden="true"><span class="v-icon v-icon--check"></span></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="al-fs">
+        <legend class="al-h"><span class="al-h__n">3</span>Частина</legend>
+        <div class="al-choices al-choices--2">
+          <label class="al-choice">
+            <input type="radio" name="p" checked>
+            <span class="al-choice__label">Кваліфікація</span>
+            <span class="al-choice__meta">6 ігор</span>
+            <span class="al-choice__mark" aria-hidden="true"><span class="v-icon v-icon--check"></span></span>
+          </label>
+          <label class="al-choice is-disabled" aria-disabled="true">
+            <input type="radio" name="p" disabled>
+            <span class="al-choice__label">Фінал</span>
+            <span class="al-choice__meta">30.11, після кваліфікації</span>
+            <span class="al-choice__mark" aria-hidden="true"><span class="v-icon v-icon--lock"></span></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="al-fs">
+        <legend class="al-h"><span class="al-h__n">4</span>Гра <span class="al-h__end v-num">результатів у грі</span></legend>
+        <div class="al-games al-games--row">
+          <label class="al-game is-done"><input type="radio" name="g"><span class="al-game__n">1</span><span class="al-game__s"><span class="v-icon v-icon--check" aria-hidden="true"></span>32</span><span class="v-sr-only">з 32, введено</span></label>
+          <label class="al-game is-done"><input type="radio" name="g"><span class="al-game__n">2</span><span class="al-game__s"><span class="v-icon v-icon--check" aria-hidden="true"></span>32</span><span class="v-sr-only">з 32, введено</span></label>
+          <label class="al-game is-done"><input type="radio" name="g"><span class="al-game__n">3</span><span class="al-game__s"><span class="v-icon v-icon--check" aria-hidden="true"></span>32</span><span class="v-sr-only">з 32, введено</span></label>
+          <label class="al-game"><input type="radio" name="g" checked><span class="al-game__now">Зараз</span><span class="al-game__n">4</span><span class="al-game__s">12</span><span class="v-sr-only">з 32</span></label>
+          <label class="al-game is-later"><input type="radio" name="g"><span class="al-game__n">5</span><span class="al-game__s">—</span><span class="v-sr-only">ще не почалася</span></label>
+          <label class="al-game is-later"><input type="radio" name="g"><span class="al-game__n">6</span><span class="al-game__s">—</span><span class="v-sr-only">ще не почалася</span></label>
+        </div>
+      </fieldset>
+
+      <div class="al-ready" role="status">
+        <span class="v-icon al-icon--device" aria-hidden="true"></span>
+        <p class="al-ready__title">Готово до роботи без інтернету</p>
+        <p class="al-ready__text">На телефоні: 48 учасників, доріжки 1–16, результати ігор 1–3, ваш вхід. Оновлюється саме, коли є звʼязок.</p>
+      </div>
+
+      <a class="v-link-more" href="locked.html">Закриті турніри сезону<span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+    </div>
+  </main>
+
+  <div class="al-dock al-dock--pad">
+    <a class="v-btn v-btn--primary v-btn--block al-btn-xl" href="lanes.html"><span class="v-icon al-icon--lanes" aria-hidden="true"></span>Відкрити гру 4</a>
+  </div>
+</div>
+<script src="../lane.js"></script>
+</body>
+</html>

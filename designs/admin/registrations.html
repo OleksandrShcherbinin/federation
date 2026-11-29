@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявки · 27ЧУ · 4 етап · ВФСБ Адмін</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Заявки на турнір: статус заявки і оплати, фільтри, масові дії, картка заявки з приватними даними.">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens/fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vfsb.css">
+<link rel="stylesheet" href="admin.css">
+<script src="../assets/mockup.js"></script>
+<script src="admin.js" defer></script>
+</head>
+<body class="a-body">
+<a class="v-skip-link" href="#main">Перейти до вмісту</a>
+<div class="a-scrim a-scrim--nav" aria-hidden="true"></div>
+<aside class="a-sidebar" id="a-sidebar" aria-label="Розділи адмінки">
+<div style="display:flex;align-items:center;padding-right:12px;border-bottom:1px solid rgb(255 255 255 / 0.1)">
+<a class="a-brand" href="index.html" style="border:0;flex:1"><img src="../brand/vfsb-mark.svg" alt="" width="40" height="40"><span class="a-brand__name">ВФСБ</span><span class="a-brand__tag">Адмін</span><span class="v-sr-only">, на головну адмінки</span></a>
+<button class="v-icon-btn a-sidebar__close" type="button" aria-label="Закрити меню" title="Закрити меню" data-a-nav-toggle><span class="v-icon v-icon--x" aria-hidden="true"></span></button>
+</div>
+<nav class="a-nav" aria-label="Головне меню">
+<div class="a-nav__group">
+<ul>
+<li><a class="a-nav__link" href="index.html"><span class="v-icon v-icon--home" aria-hidden="true"></span><span>Огляд</span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Змагання">Змагання</p><ul aria-labelledby="nav-Змагання">
+<li><a class="a-nav__link" href="tournaments.html"><span class="v-icon v-icon--trophy" aria-hidden="true"></span><span>Турніри</span></a></li>
+<li><a class="a-nav__link" href="registrations.html" aria-current="page"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span><span>Заявки</span><span class="a-nav__count">7<span class="v-sr-only"> нових заявок</span></span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--user" aria-hidden="true"></span><span>Спортсмени</span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--shield" aria-hidden="true"></span><span>Клуби</span></a></li>
+<li><a class="a-nav__link" href="rating.html"><span class="v-icon v-icon--chart" aria-hidden="true"></span><span>Рейтинг</span><span class="a-nav__count">1<span class="v-sr-only"> перерахунок чекає затвердження</span></span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Сайт">Сайт</p><ul aria-labelledby="nav-Сайт">
+<li><a class="a-nav__link" href="news-edit.html"><span class="v-icon v-icon--news" aria-hidden="true"></span><span>Новини</span></a></li>
+<li><a class="a-nav__link" href="#" data-a-missing><span class="v-icon v-icon--image" aria-hidden="true"></span><span>Галерея</span></a></li>
+</ul></div>
+<div class="a-nav__group">
+<p class="a-nav__label" id="nav-Доступ">Доступ</p><ul aria-labelledby="nav-Доступ">
+<li><a class="a-nav__link" href="users.html"><span class="v-icon a-icon--key" aria-hidden="true"></span><span>Користувачі та ролі</span></a></li>
+</ul></div>
+</nav>
+<div class="a-sidebar__foot"><ul class="a-list" style="list-style:none"><li style="border:0"><a class="a-nav__link" href="#" data-a-missing><span class="v-icon a-icon--globe" aria-hidden="true"></span><span>Відкрити сайт<span class="v-sr-only"> (нова вкладка)</span></span><span class="v-icon a-icon--external" aria-hidden="true"></span></a></li><li style="border:0"><a class="a-nav__link" href="#" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span><span>Довідка</span></a></li></ul><p class="a-sidebar__meta">Система змагань ВФСБ · макет 0.1</p></div>
+</aside>
+<div class="a-main">
+<header class="a-topbar">
+  <button class="v-icon-btn a-burger" type="button" aria-label="Меню розділів" aria-controls="a-sidebar" aria-expanded="false" data-a-nav-toggle><span class="v-icon v-icon--menu" aria-hidden="true"></span></button>
+  <div class="a-context"><button class="a-context__btn" type="button" aria-haspopup="true" aria-expanded="false" data-a-popover="pop-context"><span class="a-context__text"><span class="a-context__label">Турнір</span><span class="a-context__name">27ЧУ · 4 етап <span class="a-context__meta">· Дніпро · 24–25.01.2027</span></span></span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></button><div class="a-popover" id="pop-context" hidden><p class="a-popover__label">Перемкнути турнір</p><a class="a-menu-item" href="results.html"><span class="a-menu-item__text"><span><b>27ЧУ · 3 етап</b></span><small>Київ · 28–30.11</small></span><span class="v-badge v-badge--live v-badge--slant "><span class="v-live-dot" aria-hidden="true"></span>Триває</span></a><a class="a-menu-item" href="lane-draw.html"><span class="a-menu-item__text"><span><b>Зимовий кубок ВФСБ</b></span><small>Запоріжжя · 12–13.12</small></span><span class="v-badge v-badge--info"><span class="v-icon a-icon--lanes" aria-hidden="true"></span>Жеребкування</span></a><a class="a-menu-item" href="registrations.html" aria-current="true"><span class="a-menu-item__text"><span><b>27ЧУ · 4 етап</b></span><small>Дніпро · 24–25.01.2027</small></span><span class="v-badge v-badge--success"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span>Реєстрація відкрита</span></a><a class="a-menu-item" href="tournament-edit.html"><span class="a-menu-item__text"><span><b>27ЧУ · 5 етап</b></span><small>Харків · 21–22.02.2027</small></span><span class="v-badge v-badge--outline"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Чернетка</span></a><div class="a-menu-sep"></div><a class="a-menu-item" href="tournaments.html"><span class="v-icon v-icon--trophy" aria-hidden="true"></span><span class="a-menu-item__text">Усі турніри сезону</span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a></div></div>
+  <span class="a-topbar__spacer"></span>
+  <span class="v-sync v-sync--saved" title="Звʼязок із сервером є. Ваші зміни збережено о 14:30:12."><span class="v-icon v-icon--check" aria-hidden="true"></span><span class="a-sync-text--long">Онлайн · усе збережено</span><span class="a-sync-text--short">Збережено</span><span class="v-sr-only">. Останнє збереження о 14:30:12</span></span>
+  <button class="v-icon-btn a-help" type="button" aria-label="Довідка до цієї сторінки" title="Довідка до цієї сторінки" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span></button>
+  <div class="a-user">
+    <button class="a-user__btn" type="button" aria-haspopup="true" aria-expanded="false" data-a-popover="pop-user">
+      <span class="v-avatar v-avatar--sm" aria-hidden="true">ОЛ</span>
+      <span class="a-user__text"><span class="a-user__name">Оксана Левчук</span><span class="a-user__role">Адміністратор</span></span>
+      <span class="v-sr-only">, Адміністратор. Меню користувача</span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span>
+    </button>
+    <div class="a-popover a-popover--right" id="pop-user" hidden>
+      <p class="a-popover__label">Ваша роль</p>
+      <p style="padding:0 12px 8px;font-size:var(--v-text-sm);line-height:var(--v-leading-sm)"><b>Адміністратор</b><br><span class="v-muted">Ролі призначає виконавчий директор.</span></p>
+      <div class="a-menu-sep"></div>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon v-icon--user" aria-hidden="true"></span><span class="a-menu-item__text">Мій профіль</span></a>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon a-icon--help" aria-hidden="true"></span><span class="a-menu-item__text">Довідка для ролі</span></a>
+      <a class="a-menu-item" href="#" data-a-missing><span class="v-icon a-icon--logout" aria-hidden="true"></span><span class="a-menu-item__text">Вийти</span></a>
+    </div>
+  </div>
+</header>
+<main id="main" class="a-content" tabindex="-1">
+
+<nav aria-label="Ви тут"><ol class="a-crumbs"><li><a href="index.html">Огляд</a></li><li><a href="tournaments.html">Турніри</a></li><li><a href="#">27ЧУ · 4 етап</a></li><li><span aria-current="page">Заявки</span></li></ol></nav>
+<div class="a-pagehead">
+  <div class="a-pagehead__row">
+    <div class="a-pagehead__main">
+      <p class="a-overline">27ЧУ · 4 етап · Дніпро</p>
+      <h1 class="a-title">Заявки</h1>
+      <p class="a-pagehead__meta"><span class="v-badge v-badge--success"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span>Реєстрація відкрита</span><span><span class="v-icon v-icon--calendar" aria-hidden="true"></span>24–25.01.2027 · Дніпро, «Сонячний»</span><span><span class="v-icon v-icon--clock" aria-hidden="true"></span>Реєстрація до 10.01.2027, 23:59</span></p>
+    </div>
+    <div class="a-pagehead__actions">
+      <button class="v-btn v-btn--ghost" type="button" ><span class="v-icon v-icon--download" aria-hidden="true"></span>Експорт у таблицю</button>
+      <button class="v-btn v-btn--secondary" type="button" ><span class="v-icon a-icon--user-plus" aria-hidden="true"></span>Додати заявку вручну</button>
+    </div>
+  </div>
+</div>
+<nav class="v-tabs a-tabs" aria-label="Розділи турніру"><a class="v-tab" href="tournament-edit.html"><span class="v-icon a-icon--sliders" aria-hidden="true"></span>Налаштування</a><a class="v-tab" href="registrations.html" aria-current="page"><span class="v-icon a-icon--clipboard" aria-hidden="true"></span>Заявки</a><a class="v-tab" href="lane-draw.html"><span class="v-icon a-icon--lanes" aria-hidden="true"></span>Жеребкування</a><a class="v-tab" href="results.html"><span class="v-icon v-icon--trophy" aria-hidden="true"></span>Результати</a><a class="v-tab" href="#" data-a-missing><span class="v-icon a-icon--file" aria-hidden="true"></span>Протокол</a></nav>
+
+<div class="a-kpis a-kpis--6" style="margin-bottom:20px">
+  <div class="v-stat"><p class="v-stat__label">Заявок</p><p class="v-stat__value">58</p><p class="v-stat__meta">на 64 місця</p></div>
+  <div class="v-stat"><p class="v-stat__label">Нові</p><p class="v-stat__value">7</p><p class="v-stat__meta">чекають рішення</p></div>
+  <div class="v-stat"><p class="v-stat__label">Підтверджено</p><p class="v-stat__value">46</p><p class="v-stat__meta">учасники</p></div>
+  <div class="v-stat"><p class="v-stat__label">Оплачено</p><p class="v-stat__value">41</p><p class="v-stat__meta">5 ще ні</p></div>
+  <div class="v-stat"><p class="v-stat__label">Очікують місця</p><p class="v-stat__value">3</p><p class="v-stat__meta">лист очікування</p></div>
+  <div class="v-stat"><p class="v-stat__label">Місця</p><div class="a-stack a-stack--xs" style="margin-top:4px">
+    <div class="a-meter-row" style="margin:0"><span>Чоловіки</span><strong>40 з 40</strong></div><div class="a-progress a-progress--full"><span style="--a-val:100%"></span></div>
+    <div class="a-meter-row" style="margin:6px 0 0"><span>Жінки</span><strong>21 з 24</strong></div><div class="a-progress"><span style="--a-val:87%"></span></div></div></div>
+</div>
+
+<div class="a-chips" role="group" aria-label="Фільтр заявок" data-a-single><button class="v-chip" type="button" aria-pressed="true"><span class="v-icon v-icon--check" aria-hidden="true"></span>Усі <span class="v-chip__count">58</span></button><button class="v-chip" type="button" aria-pressed="false">Нові <span class="v-chip__count">7</span></button><button class="v-chip" type="button" aria-pressed="false">Підтверджені <span class="v-chip__count">46</span></button><button class="v-chip" type="button" aria-pressed="false">Оплачено <span class="v-chip__count">41</span></button><button class="v-chip" type="button" aria-pressed="false">Не сплачено <span class="v-chip__count">5</span></button><button class="v-chip" type="button" aria-pressed="false">Лист очікування <span class="v-chip__count">3</span></button><button class="v-chip" type="button" aria-pressed="false">Відхилені <span class="v-chip__count">2</span></button><button class="v-chip" type="button" aria-pressed="false">Юніори <span class="v-chip__count">4</span></button></div>
+<div class="a-toolbar" role="search" aria-label="Пошук і фільтри заявок">
+  <div class="v-input-icon"><span class="v-icon v-icon--search" aria-hidden="true"></span><input class="v-input" type="search" placeholder="Прізвище або клуб" aria-label="Пошук заявки за прізвищем або клубом"></div>
+  <div class="v-select-wrap"><select class="v-select" aria-label="Клуб"><option>Усі клуби</option><option>«Страйк»</option><option>«Леви 300»</option><option>«Дніпро Боул»</option></select></div>
+  <div class="v-select-wrap"><select class="v-select" aria-label="Група"><option>Усі групи</option><option>Чоловіки</option><option>Жінки</option></select></div>
+  <div class="a-toolbar__end"><span class="a-meta">Сортування: спершу нові</span></div>
+</div>
+
+<div class="a-bulkbar" id="bulk-reg" role="region" aria-label="Дії з вибраними заявками">
+  <span class="a-bulkbar__count">Вибрано: <span data-a-count>3</span></span>
+  <button class="v-btn v-btn--sm" type="button" data-a-open="dlg-pay" style="--_bg:#FFFFFF;--_fg:var(--v-blue-700);--_bd:transparent"><span class="v-icon a-icon--card" aria-hidden="true"></span>Позначити оплату</button>
+  <button class="v-btn v-btn--on-dark v-btn--sm" type="button" ><span class="v-icon v-icon--check" aria-hidden="true"></span>Підтвердити</button>
+  <button class="v-btn v-btn--on-dark v-btn--sm" type="button" data-a-open="dlg-reject"><span class="v-icon a-icon--x-circle" aria-hidden="true"></span>Відхилити…</button>
+  <button class="v-btn v-btn--on-dark v-btn--sm" type="button" ><span class="v-icon v-icon--download" aria-hidden="true"></span>Експорт</button>
+  <span class="a-bulkbar__end"><button class="v-btn v-btn--on-dark v-btn--sm" type="button" data-a-clear-selection><span class="v-icon v-icon--x" aria-hidden="true"></span>Зняти вибір</button></span>
+</div>
+
+<section class="a-panel" aria-label="Заявки">
+<div class="v-table-wrap" role="region" aria-labelledby="reg-cap" tabindex="0">
+<table class="v-table a-table a-reglist" data-a-bulk="bulk-reg" style="min-width:980px">
+<caption id="reg-cap" class="v-sr-only">Заявки на 27ЧУ · 4 етап, спершу нові</caption>
+<thead><tr>
+<th scope="col" class="a-col-check"><input type="checkbox" aria-label="Вибрати всі на сторінці"></th>
+<th scope="col">Спортсмен</th>
+<th scope="col" class="is-center"><abbr title="Група">Гр.</abbr></th>
+<th scope="col" aria-sort="descending"><button class="a-sort" type="button">Подано <span class="v-icon a-icon--arrow-down" aria-hidden="true"></span><span class="v-sr-only">, спершу нові</span></button></th>
+<th scope="col">Заявка</th>
+<th scope="col">Оплата</th>
+<th scope="col" class="a-col-actions"><span class="v-sr-only">Дії</span></th>
+</tr></thead>
+<tbody><tr class="is-open">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Дарина Олексієнко"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ДО</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Дарина Олексієнко</a><span class="a-person__sub">«Поділля», Вінниця <span class="v-badge v-badge--outline" style="margin-left:4px"><span class="v-icon v-icon--shield" aria-hidden="true"></span>Юніор</span></span><span class="a-cell-sub"><span class="v-icon v-icon--check v-icon--sm" aria-hidden="true"></span> Згода опікуна є</span></div></div></td>
+<td class="is-center"><abbr title="Жінки">Ж</abbr></td>
+<td class="a-num" style="white-space:nowrap">29.11.2026 · 13:52<span class="a-cell-sub">сама, через форму</span></td>
+<td><span class="v-badge v-badge--info"><span class="v-icon a-icon--flag" aria-hidden="true"></span>Нова</span></td>
+<td><span class="v-badge v-badge--outline">Не сплачено</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--secondary a-row-btn" type="button" data-a-toast="Заявку підтверджено|Дарина Олексієнко · лист із реквізитами надіслано">Підтвердити</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Дарина Олексієнко" title="Дії з заявкою: Дарина Олексієнко" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Матвій Козак"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">МК</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Матвій Козак</a><span class="a-person__sub">«Галицький кегель», Івано-Франківськ <span class="v-badge v-badge--outline" style="margin-left:4px"><span class="v-icon v-icon--shield" aria-hidden="true"></span>Юніор</span></span><span class="a-cell-sub" style="color:var(--v-color-warning);font-weight:500"><span class="v-icon v-icon--alert-triangle v-icon--sm" aria-hidden="true"></span> Немає згоди опікуна</span></div></div></td>
+<td class="is-center"><abbr title="Чоловіки">Ч</abbr></td>
+<td class="a-num" style="white-space:nowrap">29.11.2026 · 12:10<span class="a-cell-sub">представник клубу</span></td>
+<td><span class="v-badge v-badge--info"><span class="v-icon a-icon--flag" aria-hidden="true"></span>Нова</span></td>
+<td><span class="v-badge v-badge--outline">Не сплачено</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--secondary a-row-btn" type="button" aria-disabled="true" title="Спершу потрібна згода опікуна">Підтвердити</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Матвій Козак" title="Дії з заявкою: Матвій Козак" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Анастасія-Вікторія Ковальчук-Задорожна"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">АК</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Анастасія-Вікторія Ковальчук-Задорожна</a><span class="a-person__sub">«Галицький кегель», Івано-Франківськ</span></div></div></td>
+<td class="is-center"><abbr title="Жінки">Ж</abbr></td>
+<td class="a-num" style="white-space:nowrap">29.11.2026 · 09:41<span class="a-cell-sub">представник клубу</span></td>
+<td><span class="v-badge v-badge--info"><span class="v-icon a-icon--flag" aria-hidden="true"></span>Нова</span></td>
+<td><span class="v-badge v-badge--outline">Не сплачено</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--secondary a-row-btn" type="button" data-a-toast="Заявку підтверджено|Анастасія-Вікторія Ковальчук-Задорожна · лист із реквізитами надіслано">Підтвердити</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Анастасія-Вікторія Ковальчук-Задорожна" title="Дії з заявкою: Анастасія-Вікторія Ковальчук-Задорожна" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Олег Кравець"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ОК</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Олег Кравець</a><span class="a-person__sub">«Хортиця», Запоріжжя</span></div></div></td>
+<td class="is-center"><abbr title="Чоловіки">Ч</abbr></td>
+<td class="a-num" style="white-space:nowrap">28.11.2026 · 22:15<span class="a-cell-sub">сам, через форму</span></td>
+<td><span class="v-badge v-badge--info"><span class="v-icon a-icon--flag" aria-hidden="true"></span>Нова</span></td>
+<td><span class="v-badge v-badge--outline">Не сплачено</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--secondary a-row-btn" type="button" data-a-toast="Заявку підтверджено|Олег Кравець · лист із реквізитами надіслано">Підтвердити</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Олег Кравець" title="Дії з заявкою: Олег Кравець" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Вікторія Мазур"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ВМ</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Вікторія Мазур</a><span class="a-person__sub">«Хортиця», Запоріжжя</span></div></div></td>
+<td class="is-center"><abbr title="Жінки">Ж</abbr></td>
+<td class="a-num" style="white-space:nowrap">28.11.2026 · 22:16<span class="a-cell-sub">представник клубу</span></td>
+<td><span class="v-badge v-badge--info"><span class="v-icon a-icon--flag" aria-hidden="true"></span>Нова</span></td>
+<td><span class="v-badge v-badge--outline">Не сплачено</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--secondary a-row-btn" type="button" data-a-toast="Заявку підтверджено|Вікторія Мазур · лист із реквізитами надіслано">Підтвердити</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Вікторія Мазур" title="Дії з заявкою: Вікторія Мазур" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Назар Федорченко"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">НФ</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Назар Федорченко</a><span class="a-person__sub">«Страйк», Київ</span></div></div></td>
+<td class="is-center"><abbr title="Чоловіки">Ч</abbr></td>
+<td class="a-num" style="white-space:nowrap">28.11.2026 · 18:03<span class="a-cell-sub">сам, через форму</span></td>
+<td><span class="v-badge v-badge--info"><span class="v-icon a-icon--flag" aria-hidden="true"></span>Нова</span></td>
+<td><span class="v-badge v-badge--outline">Не сплачено</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--secondary a-row-btn" type="button" data-a-toast="Заявку підтверджено|Назар Федорченко · лист із реквізитами надіслано">Підтвердити</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Назар Федорченко" title="Дії з заявкою: Назар Федорченко" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Юрій Нестеренко"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ЮН</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Юрій Нестеренко</a><span class="a-person__sub">«Дніпро Боул», Дніпро</span></div></div></td>
+<td class="is-center"><abbr title="Чоловіки">Ч</abbr></td>
+<td class="a-num" style="white-space:nowrap">28.11.2026 · 11:20<span class="a-cell-sub">представник клубу</span></td>
+<td><span class="v-badge v-badge--info"><span class="v-icon a-icon--flag" aria-hidden="true"></span>Нова</span></td>
+<td><span class="v-badge v-badge--outline">Не сплачено</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--secondary a-row-btn" type="button" data-a-toast="Заявку підтверджено|Юрій Нестеренко · лист із реквізитами надіслано">Підтвердити</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Юрій Нестеренко" title="Дії з заявкою: Юрій Нестеренко" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="is-selected">
+<td class="a-col-check"><input type="checkbox" checked aria-label="Вибрати: Ігор Бондаренко"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ІБ</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Ігор Бондаренко</a><span class="a-person__sub">«Дніпро Боул», Дніпро</span></div></div></td>
+<td class="is-center"><abbr title="Чоловіки">Ч</abbr></td>
+<td class="a-num" style="white-space:nowrap">27.11.2026 · 16:40<span class="a-cell-sub">представник клубу</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Підтверджена</span></td>
+<td><span class="v-badge v-badge--outline">Не сплачено</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--secondary a-row-btn" type="button" data-a-open="dlg-pay">Позначити оплату</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Ігор Бондаренко" title="Дії з заявкою: Ігор Бондаренко" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="is-selected">
+<td class="a-col-check"><input type="checkbox" checked aria-label="Вибрати: Катерина Руденко"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">КР</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Катерина Руденко</a><span class="a-person__sub">«Дніпро Боул», Дніпро</span></div></div></td>
+<td class="is-center"><abbr title="Жінки">Ж</abbr></td>
+<td class="a-num" style="white-space:nowrap">27.11.2026 · 16:41<span class="a-cell-sub">представник клубу</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Підтверджена</span></td>
+<td><span class="v-badge v-badge--outline">Не сплачено</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--secondary a-row-btn" type="button" data-a-open="dlg-pay">Позначити оплату</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Катерина Руденко" title="Дії з заявкою: Катерина Руденко" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="is-selected">
+<td class="a-col-check"><input type="checkbox" checked aria-label="Вибрати: Артем Литвиненко"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">АЛ</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Артем Литвиненко</a><span class="a-person__sub">«Дніпро Боул», Дніпро</span></div></div></td>
+<td class="is-center"><abbr title="Чоловіки">Ч</abbr></td>
+<td class="a-num" style="white-space:nowrap">27.11.2026 · 16:43<span class="a-cell-sub">представник клубу</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Підтверджена</span></td>
+<td><span class="v-badge v-badge--outline">Не сплачено</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--secondary a-row-btn" type="button" data-a-open="dlg-pay">Позначити оплату</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Артем Литвиненко" title="Дії з заявкою: Артем Литвиненко" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Максим Ткаченко"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">МТ</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Максим Ткаченко</a><span class="a-person__sub">«Слобожанщина», Харків</span></div></div></td>
+<td class="is-center"><abbr title="Чоловіки">Ч</abbr></td>
+<td class="a-num" style="white-space:nowrap">26.11.2026 · 10:05<span class="a-cell-sub">сам, через форму</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Підтверджена</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon a-icon--card" aria-hidden="true"></span>Оплачено</span><span class="a-cell-sub">26.11.2026</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Максим Ткаченко" title="Дії з заявкою: Максим Ткаченко" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Павло Мисник"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ПМ</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Павло Мисник</a><span class="a-person__sub">«Леви 300», Львів</span></div></div></td>
+<td class="is-center"><abbr title="Чоловіки">Ч</abbr></td>
+<td class="a-num" style="white-space:nowrap">26.11.2026 · 08:30<span class="a-cell-sub">сам, через форму</span></td>
+<td><span class="v-badge v-badge--warning"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Лист очікування</span></td>
+<td><span class="a-muted-cell">№ 1 у черзі</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--ghost a-row-btn" type="button">Перевести</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Павло Мисник" title="Дії з заявкою: Павло Мисник" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Денис Пономаренко"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ДП</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Денис Пономаренко</a><span class="a-person__sub">«Слобожанщина», Харків</span></div></div></td>
+<td class="is-center"><abbr title="Чоловіки">Ч</abbr></td>
+<td class="a-num" style="white-space:nowrap">25.11.2026 · 21:47<span class="a-cell-sub">представник клубу</span></td>
+<td><span class="v-badge v-badge--warning"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Лист очікування</span></td>
+<td><span class="a-muted-cell">№ 2 у черзі</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--ghost a-row-btn" type="button">Перевести</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Денис Пономаренко" title="Дії з заявкою: Денис Пономаренко" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Тарас Гуменюк"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ТГ</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Тарас Гуменюк</a><span class="a-person__sub">«Галицький кегель», Івано-Франківськ</span></div></div></td>
+<td class="is-center"><abbr title="Чоловіки">Ч</abbr></td>
+<td class="a-num" style="white-space:nowrap">25.11.2026 · 14:12<span class="a-cell-sub">представник клубу</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Підтверджена</span></td>
+<td><span class="v-badge v-badge--outline">Не сплачено</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--secondary a-row-btn" type="button" data-a-open="dlg-pay">Позначити оплату</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Тарас Гуменюк" title="Дії з заявкою: Тарас Гуменюк" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Олена Гнатюк"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ОГ</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Олена Гнатюк</a><span class="a-person__sub">«Страйк», Київ</span></div></div></td>
+<td class="is-center"><abbr title="Жінки">Ж</abbr></td>
+<td class="a-num" style="white-space:nowrap">24.11.2026 · 19:20<span class="a-cell-sub">сама, через форму</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Підтверджена</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon a-icon--card" aria-hidden="true"></span>Оплачено</span><span class="a-cell-sub">25.11.2026</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Олена Гнатюк" title="Дії з заявкою: Олена Гнатюк" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="is-dim">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Сергій Кравченко"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">СК</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Сергій Кравченко</a><span class="a-person__sub">«Страйк», Київ</span></div></div></td>
+<td class="is-center"><abbr title="Чоловіки">Ч</abbr></td>
+<td class="a-num" style="white-space:nowrap">24.11.2026 · 19:02<span class="a-cell-sub">сам, через форму</span></td>
+<td><span class="v-badge v-badge--error"><span class="v-icon a-icon--x-circle" aria-hidden="true"></span>Відхилена</span><span class="a-cell-sub">Дубль заявки від 20.11</span></td>
+<td><span class="a-muted-cell">—</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Сергій Кравченко" title="Дії з заявкою: Сергій Кравченко" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Юлія Петренко"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ЮП</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Юлія Петренко</a><span class="a-person__sub">«Слобожанщина», Харків</span></div></div></td>
+<td class="is-center"><abbr title="Жінки">Ж</abbr></td>
+<td class="a-num" style="white-space:nowrap">23.11.2026 · 12:00<span class="a-cell-sub">сама, через форму</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Підтверджена</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon a-icon--card" aria-hidden="true"></span>Оплачено</span><span class="a-cell-sub">24.11.2026</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Юлія Петренко" title="Дії з заявкою: Юлія Петренко" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Дмитро Шевчук"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ДШ</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Дмитро Шевчук</a><span class="a-person__sub">«Леви 300», Львів</span></div></div></td>
+<td class="is-center"><abbr title="Чоловіки">Ч</abbr></td>
+<td class="a-num" style="white-space:nowrap">22.11.2026 · 09:15<span class="a-cell-sub">представник клубу</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Підтверджена</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon a-icon--card" aria-hidden="true"></span>Оплачено</span><span class="a-cell-sub">23.11.2026</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Дмитро Шевчук" title="Дії з заявкою: Дмитро Шевчук" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Ірина Савчук"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ІС</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Ірина Савчук</a><span class="a-person__sub">«Леви 300», Львів</span></div></div></td>
+<td class="is-center"><abbr title="Жінки">Ж</abbr></td>
+<td class="a-num" style="white-space:nowrap">22.11.2026 · 09:16<span class="a-cell-sub">представник клубу</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Підтверджена</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon a-icon--card" aria-hidden="true"></span>Оплачено</span><span class="a-cell-sub">23.11.2026</span></td>
+<td class="a-col-actions"><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Ірина Савчук" title="Дії з заявкою: Ірина Савчук" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr><tr class="">
+<td class="a-col-check"><input type="checkbox" aria-label="Вибрати: Олександр Коваленко"></td>
+<td><div class="a-person"><span class="v-avatar v-avatar--sm" aria-hidden="true">ОК</span><div class="a-person__text"><a class="a-person__name" href="#drawer-app" data-a-open="drawer-app">Олександр Коваленко</a><span class="a-person__sub">«Страйк», Київ</span></div></div></td>
+<td class="is-center"><abbr title="Чоловіки">Ч</abbr></td>
+<td class="a-num" style="white-space:nowrap">21.11.2026 · 20:33<span class="a-cell-sub">сам, через форму</span></td>
+<td><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Підтверджена</span></td>
+<td><span class="v-badge v-badge--outline">Не сплачено</span></td>
+<td class="a-col-actions"><button class="v-btn v-btn--secondary a-row-btn" type="button" data-a-open="dlg-pay">Позначити оплату</button><button class="v-icon-btn " type="button" aria-label="Дії з заявкою: Олександр Коваленко" title="Дії з заявкою: Олександр Коваленко" ><span class="v-icon a-icon--more" aria-hidden="true"></span></button></td>
+</tr></tbody></table></div>
+<div class="a-table-foot"><span>Показано 1–20 з 58</span>
+<nav class="v-pagination" aria-label="Сторінки заявок"><a class="v-pagination__step" href="#" aria-disabled="true"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span><span class="v-sr-only">Попередня</span></a><a class="v-pagination__item" href="#" aria-current="page">1</a><a class="v-pagination__item" href="#">2</a><a class="v-pagination__item" href="#">3</a><span class="v-pagination__status">1 з 3</span><a class="v-pagination__step" href="#"><span class="v-sr-only">Наступна</span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a></nav></div>
+</section>
+
+<div class="a-cols" style="--a-col-min:360px;margin-top:16px">
+<aside class="a-note" role="note"><span class="a-note__tag"><span class="v-icon v-icon--info" aria-hidden="true"></span>Два окремі статуси</span><div>Заявка (нова, підтверджена, лист очікування, відхилена) і оплата (не сплачено, оплачено) — різні поля, як у domain.md. Фільтр «Оплачено» шукає за оплатою. Оплату позначає лише адміністратор; онлайн-оплати немає.</div></aside>
+<aside class="a-note" role="note"><span class="a-note__tag"><span class="v-icon a-icon--help" aria-hidden="true"></span>Відкрите питання 1</span><div>Хто подає заявку: спортсмен чи представник клубу. Колонка «Подано» показує, хто саме, щоб адміністратор знав, кому дзвонити. <a href="../../docs/open-questions.md#1-who-registers">open-questions.md, п. 1</a>.</div></aside>
+</div>
+<section class="a-board" aria-label="Стани заявок (для перегляду макета)"><div class="a-board__head"><h2 class="a-board__title">Стани заявок</h2><p class="a-meta">Для перегляду макета: руйнівні дії з причиною, масові дії зі скасуванням, порожній список.</p></div><div class="a-board__grid">
+<div class="a-specimen"><p class="a-specimen__cap">Відхилення: причина обовʼязкова</p><dialog class="a-dialog a-dialog--danger" id="dlg-reject" aria-labelledby="dlg-reject-t" open>
+<div class="a-dialog__head"><span class="a-dialog__icon"><span class="v-icon a-icon--x-circle" aria-hidden="true"></span></span><h2 class="a-dialog__title" id="dlg-reject-t">Відхилити заявку?</h2><button class="v-icon-btn " type="button" aria-label="Закрити" title="Закрити" data-a-close><span class="v-icon v-icon--x" aria-hidden="true"></span></button></div>
+<div class="a-dialog__body">
+<p>Спортсмен отримає лист із причиною. Заявку можна буде відновити протягом реєстрації.</p>
+<div class="v-field"><label class="v-label" for="rej-why">Причина<span class="v-label__req" aria-hidden="true"> *</span></label>
+<div class="a-reasons" role="group" aria-label="Швидкий вибір причини" data-a-single><button class="v-chip" type="button" aria-pressed="true">Дубль заявки</button><button class="v-chip" type="button" aria-pressed="false">Немає згоди опікуна</button><button class="v-chip" type="button" aria-pressed="false">Не та група</button><button class="v-chip" type="button" aria-pressed="false">Інше</button></div>
+<textarea class="v-textarea" id="rej-why" style="min-height:88px">Дубль заявки від 20.11.2026: участь уже підтверджена.</textarea><p class="v-hint">Причину побачить спортсмен. Не пишіть сюди приватних даних.</p></div>
+</div>
+<div class="a-dialog__foot"><button class="v-btn v-btn--ghost" type="button" data-a-close>Скасувати</button><button class="v-btn v-btn--danger" type="button" data-a-close>Відхилити заявку</button></div></dialog></div>
+<div class="a-specimen"><p class="a-specimen__cap">Масова позначка оплати</p><dialog class="a-dialog a-dialog--primary" id="dlg-pay" aria-labelledby="dlg-pay-t" open>
+<div class="a-dialog__head"><span class="a-dialog__icon"><span class="v-icon a-icon--card" aria-hidden="true"></span></span><h2 class="a-dialog__title" id="dlg-pay-t">Позначити оплату: 3 заявки</h2><button class="v-icon-btn " type="button" aria-label="Закрити" title="Закрити" data-a-close><span class="v-icon v-icon--x" aria-hidden="true"></span></button></div>
+<div class="a-dialog__body">
+<ul class="a-consequences"><li>Ігор Бондаренко · 800 ₴</li><li>Катерина Руденко · 800 ₴</li><li>Артем Литвиненко · 800 ₴</li></ul>
+<div class="a-grid-2" style="gap:12px"><div class="v-field"><label class="v-label" for="bp-date">Дата надходження</label><input class="v-input a-input-num" id="bp-date" value="29.11.2026"></div>
+<div class="v-field"><label class="v-label" for="bp-note">Коментар</label><input class="v-input" id="bp-note" value="Один платіж від клубу «Дніпро Боул»"></div></div>
+</div>
+<div class="a-dialog__foot"><button class="v-btn v-btn--ghost" type="button" data-a-close>Скасувати</button><button class="v-btn v-btn--primary" type="button" data-a-close data-a-toast="Оплату позначено для 3 заявок|Можна скасувати протягом 8 секунд"><span class="v-icon v-icon--check" aria-hidden="true"></span>Позначити оплату</button></div></dialog></div>
+<div class="a-specimen"><p class="a-specimen__cap">Юніор без згоди опікуна (у панелі заявки)</p><div class="v-alert v-alert--warning" role="status"><span class="v-icon v-icon--alert-triangle v-alert__icon" aria-hidden="true"></span><div class="v-alert__content"><p class="v-alert__title">Не можна підтвердити: немає згоди опікуна</p><p class="v-alert__text">Матвій Козак — юніор. Попросіть представника клубу завантажити згоду батьків або опікуна; посилання на форму вже в листі.</p><div class="v-alert__actions"><button class="v-btn v-btn--secondary v-btn--sm" type="button" ><span class="v-icon a-icon--mail" aria-hidden="true"></span>Надіслати нагадування</button></div></div></div></div>
+<div class="a-specimen"><p class="a-specimen__cap">Після масової дії: 8 с, щоб скасувати</p><div class="v-toast v-toast--success v-toast--static a-toast-demo" role="status"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span><p class="v-toast__text"><strong>3 заявки підтверджено</strong>Листи з реквізитами надіслано</p><button class="v-toast__action" type="button">Скасувати</button></div></div>
+<div class="a-specimen"><p class="a-specimen__cap">Фільтр «Нові» без заявок</p><div class="v-empty a-empty--compact"><svg class="v-empty__art" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 0V90M112 0V90" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" fill="none"/><path d="M60 14 65 28H55Z" style="fill: var(--v-color-accent)"/><g fill="currentColor"><path d="M45 22 50 36H40Z"/><path d="M75 22 80 36H70Z"/><path d="M30 30 35 44H25Z"/><path d="M90 30 95 44H85Z"/><path d="M15 38 20 52H10Z"/><path d="M105 38 110 52H100Z"/><circle cx="60" cy="74" r="10"/></g></svg><p class="v-empty__title">Нових заявок немає</p><p class="v-empty__text">Усі 51 заявки розглянуто. Нові зʼявляться тут, щойно хтось заповнить форму на сайті.</p><div class="v-empty__actions"><button class="v-btn v-btn--secondary" type="button" >Показати всі заявки</button></div></div></div>
+</div></section><div class="a-scrim a-scrim--drawer" data-a-scrim-for="drawer-app"></div>
+<aside class="a-drawer" id="drawer-app" role="dialog" aria-modal="false" aria-labelledby="drawer-app-t">
+<div class="a-drawer__head"><div class="a-stack a-stack--xs"><div class="a-badges"><span class="v-badge v-badge--info"><span class="v-icon a-icon--flag" aria-hidden="true"></span>Нова</span><span class="v-badge v-badge--outline"><span class="v-icon v-icon--shield" aria-hidden="true"></span>Юніор</span></div><h2 class="a-drawer__title" id="drawer-app-t">Дарина Олексієнко</h2><p class="a-meta">Заявка № 4-058 · подано 29.11.2026 о 13:52 через публічну форму</p></div><button class="v-icon-btn " type="button" aria-label="Закрити панель" title="Закрити панель" data-a-close><span class="v-icon v-icon--x" aria-hidden="true"></span></button></div>
+<div class="a-drawer__body">
+  <section aria-labelledby="pub-h"><h3 class="a-h3" id="pub-h" style="margin-bottom:2px"><span class="v-icon a-icon--globe" aria-hidden="true"></span>Публічні дані</h3><p class="a-meta">Зʼявляться на сайті після підтвердження: лише імʼя, клуб і результати.</p>
+  <dl class="a-kv"><div><dt>Прізвище та імʼя</dt><dd>Дарина Олексієнко</dd></div><div><dt>Клуб</dt><dd>«Поділля», Вінниця</dd></div><div><dt>Група</dt><dd>Жінки · позначка «Юніор»</dd></div></dl></section>
+
+  <section class="a-private" aria-labelledby="priv-h">
+    <div class="a-private__head"><span class="v-icon v-icon--lock" aria-hidden="true"></span><div><h3 class="a-private__title" id="priv-h">Приватні дані · не публікуються</h3><p class="a-private__who">Бачать лише адміністратор, головний секретар і виконавчий директор. Кожен перегляд записується.</p></div></div>
+    <dl class="a-kv"><div><dt>Дата народження</dt><dd class="a-num">14.03.2011 · 15 років</dd></div><div><dt>Телефон</dt><dd class="a-num">+380 67 000 12 34</dd></div><div><dt>Ел. пошта</dt><dd>daryna.o@example.com</dd></div>
+    <div><dt>Опікун</dt><dd>Олена Олексієнко, мати<br><span class="a-num" style="font-weight:400">+380 50 000 56 78</span></dd></div>
+    <div><dt>Згода опікуна</dt><dd><span class="a-state a-state--ok">Завантажено</span><br><a class="v-link" href="#" data-a-missing>Згода_Олексієнко.pdf</a> <span class="a-meta">· 29.11.2026, 13:50</span></dd></div></dl>
+  </section>
+
+  <section aria-labelledby="pay-h"><h3 class="a-h3" id="pay-h"><span class="v-icon a-icon--card" aria-hidden="true"></span>Стартовий внесок</h3>
+  <dl class="a-kv"><div><dt>Сума</dt><dd class="a-num">400 ₴ · тариф для юніорів</dd></div><div><dt>Оплата</dt><dd><span class="v-badge v-badge--outline">Не сплачено</span></dd></div></dl>
+  <div class="a-panel" style="margin-top:12px;background:var(--v-color-surface-sunken);border:0"><div class="a-panel__body a-stack a-stack--sm" style="padding:16px">
+    <p class="a-h3" style="margin:0">Позначити оплату</p>
+    <div class="a-grid-2" style="gap:12px">
+      <div class="v-field"><label class="v-label" for="pay-date">Дата надходження</label><input class="v-input a-input-num" id="pay-date" value="29.11.2026" inputmode="numeric"></div>
+      <div class="v-field"><label class="v-label" for="pay-sum">Сума, ₴</label><input class="v-input a-input-num" id="pay-sum" value="400" inputmode="numeric"></div>
+    </div>
+    <div class="v-field"><label class="v-label" for="pay-note">Коментар</label><input class="v-input" id="pay-note" placeholder="Наприклад, номер платежу у виписці"></div>
+    <div><button class="v-btn v-btn--secondary" type="button" data-a-toast="Оплату позначено|Дарина Олексієнко · 400 ₴ · 29.11.2026"><span class="v-icon v-icon--check" aria-hidden="true"></span>Позначити як оплачено</button></div>
+  </div></div></section>
+
+  <section aria-labelledby="hist-h"><h3 class="a-h3" id="hist-h"><span class="v-icon v-icon--history" aria-hidden="true"></span>Історія заявки</h3>
+  <ul class="a-audit">
+    <li class="a-audit__item"><div class="a-audit__top"><span class="a-audit__what">Лист із реквізитами надіслано</span><span class="a-audit__time">29.11 · 13:52</span></div><p class="a-audit__who">Автоматично, на daryna.o@example.com</p></li>
+    <li class="a-audit__item"><div class="a-audit__top"><span class="a-audit__what">Заявку подано</span><span class="a-audit__time">29.11 · 13:52</span></div><p class="a-audit__who">Публічна форма · згода опікуна додана о 13:50</p></li>
+  </ul></section>
+  <aside class="a-note" role="note"><span class="a-note__tag"><span class="v-icon a-icon--help" aria-hidden="true"></span>Відкрите питання 5</span><div>Чи грає юніорка в основній групі «Жінки» чи в окремій — відкладено. Позначка «Юніор» не змінює групу; групи — це дані. <a href="../../docs/open-questions.md#5-divisions-handicaps-and-juniors">open-questions.md, п. 5</a>.</div></aside>
+</div>
+<div class="a-drawer__foot"><button class="v-btn v-btn--primary" type="button" data-a-toast="Заявку підтверджено|Дарина Олексієнко · лист надіслано"><span class="v-icon v-icon--check" aria-hidden="true"></span>Підтвердити заявку</button><button class="v-btn v-btn--secondary" type="button" >У лист очікування</button><span class="a-push"><button class="v-btn v-btn--ghost" type="button" data-a-open="dlg-reject" style="--_fg:var(--v-color-danger)"><span class="v-icon a-icon--x-circle" aria-hidden="true"></span>Відхилити…</button></span></div>
+</aside>
+</main>
+</div>
+</body>
+</html>

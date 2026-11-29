@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0B3D91" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101D36" media="(prefers-color-scheme: dark)">
+  <title>«Страйк», Київ · Клуби ВФСБ</title>
+  <meta name="description" content="Клуб «Страйк» (Київ): 24 спортсмени, місця в рейтингу сезону 2026–27, результати на етапах Чемпіонату України.">
+  <!-- SSR. og:title "«Страйк», Київ · клуб ВФСБ"; og:description = the line above; og:image = a generated 1200x630 card
+       with the club monogram on brand blue (no athlete photo: we don't pair names and faces without consent). -->
+  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens/fonts.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../assets/vfsb.css">
+  <link rel="stylesheet" href="web.css">
+  <link rel="stylesheet" href="content.css">
+  <script src="../assets/mockup.js"></script>
+</head>
+<body>
+  <a class="v-skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- shell:header -->
+  <header class="v-header w-header">
+    <div class="v-container v-header__inner w-header__inner">
+      <a class="w-logo-link" href="index.html">
+        <img class="w-logo" src="../brand/vfsb-lockup-compact-inverse.svg" width="345" height="120" alt="ВФСБ, Всеукраїнська федерація спортивного боулінгу: на головну">
+      </a>
+
+      <!-- Desktop navigation (from 1280 px) -->
+      <nav class="v-nav w-nav" aria-label="Основні розділи">
+        <a class="v-nav__link" href="calendar.html">Календар</a>
+        <a class="v-nav__link" href="tournament.html">Результати</a>
+        <a class="v-nav__link" href="rating.html">Рейтинг</a>
+        <a class="v-nav__link" href="clubs.html" aria-current="page">Клуби</a>
+        <a class="v-nav__link" href="news.html">Новини</a>
+        <a class="v-nav__link" href="gallery.html">Фото</a>
+        <a class="v-nav__link" href="federation.html">Федерація</a>
+      </nav>
+
+      <div class="v-header__actions w-header__actions">
+        <!-- Live pill: shown only while a tournament is live; stays visible on phones -->
+        <a class="w-live" href="tournament.html">
+          <span class="w-live__badge"><span class="v-live-dot" aria-hidden="true"></span>Наживо<span class="w-live__sep" aria-hidden="true">·</span>3 етап</span><span class="v-sr-only">: результати 27-го Чемпіонату України</span>
+        </a>
+        <div class="v-lang w-header__lang" role="group" aria-label="Мова сайту">
+          <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+          <a href="#" lang="en" hreflang="en">ENG</a>
+        </div>
+        <a class="v-btn v-btn--accent v-btn--sm w-header__cta" href="registration.html">Заявка на турнір</a>
+
+        <!-- Burger + full-screen menu (below 1280 px). <details> works without JS. -->
+        <details class="v-menu w-menu">
+          <summary class="v-burger" aria-label="Меню">
+            <span class="v-icon v-icon--menu" aria-hidden="true"></span>
+            <span class="v-icon v-icon--x" aria-hidden="true"></span>
+          </summary>
+          <div class="v-menu__panel w-menu__panel">
+            <a class="w-menu__live" href="tournament.html">
+              <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+              <strong>27ЧУ · 3 етап · Київ</strong>
+              <span class="v-small">Кваліфікація · гра 4 з 6</span>
+              <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span>
+            </a>
+            <nav aria-label="Основні розділи (меню)">
+            <a class="v-menu__link" href="calendar.html">Календар <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="tournament.html">Результати <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="rating.html">Рейтинг <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="clubs.html" aria-current="page">Клуби <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="news.html">Новини <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="gallery.html">Фото <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="federation.html">Федерація <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            </nav>
+            <div class="w-menu__foot">
+              <a class="v-btn v-btn--accent v-btn--lg v-btn--block" href="registration.html">Заявка на турнір</a>
+              <div class="v-lang" role="group" aria-label="Мова сайту">
+                <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+                <a href="#" lang="en" hreflang="en">ENG</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /shell:header -->
+
+  <main id="main" tabindex="-1">
+    <!-- ===================== CLUB HEAD ===================== -->
+    <section class="v-pagehead w-pagehead">
+      <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="v-container">
+        <nav class="w-crumbs" aria-label="Ви тут">
+          <ol>
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="clubs.html">Клуби</a></li>
+            <li><span aria-current="page">«Страйк»</span></li>
+          </ol>
+        </nav>
+        <div class="wc-clubhead__main">
+          <span class="wc-crest wc-crest--xl wc-crest--shield wc-crest--strike" aria-hidden="true"><span>СТ</span></span>
+          <div>
+            <p class="v-overline">Клуб ВФСБ з 2007 року</p>
+            <h1 class="wc-clubhead__title">«Страйк»</h1>
+            <p class="wc-clubhead__meta">
+              <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Київ</span>
+              <span><span class="v-icon wc-icon--building" aria-hidden="true"></span>Боулінг-центр «Страйк Арена»</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="v-section v-section--tight">
+      <div class="v-container v-stack v-stack--lg">
+
+        <!-- Live: the club's home centre hosts the current stage -->
+        <div class="v-alert v-alert--live" role="status">
+          <span class="v-live-dot v-alert__icon" aria-hidden="true" style="width:12px;height:12px;margin:6px"></span>
+          <div class="v-alert__content">
+            <p class="v-alert__title">Зараз у «Страйк Арені»: 27ЧУ · 3 етап</p>
+            <p class="v-alert__text">Грають 6 спортсменів клубу. Після 3 ігор Олександр Коваленко й Олена Гнатюк — другі у своїх групах.</p>
+          </div>
+          <div class="v-alert__actions"><a class="v-btn v-btn--sm v-btn--secondary" href="tournament.html">Результати наживо</a></div>
+        </div>
+
+        <!-- Key numbers -->
+        <div class="wc-stat-row">
+          <div class="v-stat">
+            <p class="v-stat__label">Спортсменів</p>
+            <p class="v-stat__value">24</p>
+            <p class="v-stat__meta">16 чоловіків · 8 жінок</p>
+          </div>
+          <div class="v-stat v-stat--primary">
+            <p class="v-stat__label">Найвище місце</p>
+            <p class="v-stat__value">2</p>
+            <p class="v-stat__meta">Коваленко й Гнатюк, обидва рейтинги</p>
+          </div>
+          <div class="v-stat">
+            <p class="v-stat__label">Медалі сезону</p>
+            <p class="v-stat__value">4</p>
+            <p class="v-stat__meta">2 золоті · 2 бронзові</p>
+          </div>
+          <div class="v-stat">
+            <p class="v-stat__label">Найкраща гра сезону</p>
+            <p class="v-stat__value">268</p>
+            <p class="v-stat__meta">Сергій Кравченко, 1 етап</p>
+          </div>
+        </div>
+
+        <div class="wc-club-layout">
+          <div class="v-stack v-stack--xl" style="min-width:0">
+            <!-- ===================== ATHLETES ===================== -->
+            <section aria-labelledby="athletes-title">
+              <div class="v-section-head">
+                <div>
+                  <h2 id="athletes-title" class="v-tick wc-h2">Спортсмени</h2>
+                  <p class="wc-section-lead">Місця й очки в рейтингу сезону 2026–27. У чоловіків і жінок окремі рейтинги.</p>
+                </div>
+              </div>
+              <div class="v-table-meta">
+                <span class="v-badge v-badge--final"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційно</span>
+                <span class="v-updated"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Після 2 етапу з 7 · станом на <time datetime="2026-10-26T21:40">26.10.2026, 21:40</time></span>
+              </div>
+              <div class="v-table-wrap wc-athletes">
+                <table class="v-table">
+                  <caption class="v-sr-only">Спортсмени клубу «Страйк» у рейтингу сезону 2026–27</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" class="v-col-place">Місце</th>
+                      <th scope="col">Спортсмен</th>
+                      <th scope="col" class="is-num v-hide-sm">Етапів</th>
+                      <th scope="col" class="is-num">Очки</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="rowgroup" colspan="4" class="wc-group-row">Чоловіки <span>16 у клубі · 6 у рейтингу</span></th></tr>
+                    <tr>
+                      <td class="v-col-place"><span class="v-medal v-medal--silver">2<span class="v-sr-only">, друге місце</span></span></td>
+                      <td><div class="v-athlete"><span class="v-avatar v-avatar--sm" aria-hidden="true">ОК</span><span class="v-athlete__text"><a class="v-athlete__name" href="athlete.html">Олександр Коваленко</a><span class="v-athlete__club v-only-sm">2 етапи</span></span></div></td>
+                      <td class="is-num v-hide-sm">2</td>
+                      <td class="is-num is-total">68</td>
+                    </tr>
+                    <tr>
+                      <td class="v-col-place"><span class="v-place">6</span></td>
+                      <td><div class="v-athlete"><span class="v-avatar v-avatar--sm" aria-hidden="true">СК</span><span class="v-athlete__text"><a class="v-athlete__name" href="athlete.html">Сергій Кравченко</a><span class="v-athlete__club v-only-sm">2 етапи</span></span></div></td>
+                      <td class="is-num v-hide-sm">2</td>
+                      <td class="is-num is-total">52</td>
+                    </tr>
+                    <tr>
+                      <td class="v-col-place"><span class="v-place">14</span></td>
+                      <td><div class="v-athlete"><span class="v-avatar v-avatar--sm" aria-hidden="true">ВД</span><span class="v-athlete__text"><a class="v-athlete__name" href="athlete.html">Володимир Демченко</a><span class="v-athlete__club v-only-sm">2 етапи</span></span></div></td>
+                      <td class="is-num v-hide-sm">2</td>
+                      <td class="is-num is-total">41</td>
+                    </tr>
+                    <tr>
+                      <td class="v-col-place"><span class="v-place">19</span></td>
+                      <td><div class="v-athlete"><span class="v-avatar v-avatar--sm" aria-hidden="true">ПК</span><span class="v-athlete__text"><a class="v-athlete__name" href="athlete.html">Павло Кузьменко</a><span class="v-athlete__club v-only-sm">2 етапи</span></span></div></td>
+                      <td class="is-num v-hide-sm">2</td>
+                      <td class="is-num is-total">33</td>
+                    </tr>
+                    <tr>
+                      <td class="v-col-place"><span class="v-place">23</span></td>
+                      <td><div class="v-athlete"><span class="v-avatar v-avatar--sm" aria-hidden="true">ВМ</span><span class="v-athlete__text"><a class="v-athlete__name" href="athlete.html">Василь Мороз</a><span class="v-athlete__club v-only-sm">1 етап</span></span></div></td>
+                      <td class="is-num v-hide-sm">1</td>
+                      <td class="is-num is-total">27</td>
+                    </tr>
+                    <tr>
+                      <td class="v-col-place"><span class="v-place is-missing" title="Ще не грав у сезоні">—</span></td>
+                      <td><div class="v-athlete"><span class="v-avatar v-avatar--sm" aria-hidden="true">ДТ</span><span class="v-athlete__text"><a class="v-athlete__name" href="athlete.html">Денис Тимошенко</a><span class="v-athlete__club"><span class="v-delta v-delta--new">Новий</span> · дебют на 3 етапі</span></span></div></td>
+                      <td class="is-num v-hide-sm is-missing">0</td>
+                      <td class="is-num is-missing">—</td>
+                    </tr>
+                  </tbody>
+                  <tbody>
+                    <tr><th scope="rowgroup" colspan="4" class="wc-group-row">Жінки <span>8 у клубі · 3 у рейтингу</span></th></tr>
+                    <tr>
+                      <td class="v-col-place"><span class="v-medal v-medal--silver">2<span class="v-sr-only">, друге місце</span></span></td>
+                      <td><div class="v-athlete"><span class="v-avatar v-avatar--sm" aria-hidden="true">ОГ</span><span class="v-athlete__text"><a class="v-athlete__name" href="athlete.html">Олена Гнатюк</a><span class="v-athlete__club v-only-sm">2 етапи</span></span></div></td>
+                      <td class="is-num v-hide-sm">2</td>
+                      <td class="is-num is-total">68</td>
+                    </tr>
+                    <tr>
+                      <td class="v-col-place"><span class="v-place">13</span></td>
+                      <td><div class="v-athlete"><span class="v-avatar v-avatar--sm" aria-hidden="true">ОЛ</span><span class="v-athlete__text"><a class="v-athlete__name" href="athlete.html">Оксана Левченко</a><span class="v-athlete__club v-only-sm">2 етапи</span></span></div></td>
+                      <td class="is-num v-hide-sm">2</td>
+                      <td class="is-num is-total">40</td>
+                    </tr>
+                    <tr>
+                      <td class="v-col-place"><span class="v-place">14</span></td>
+                      <td><div class="v-athlete"><span class="v-avatar v-avatar--sm" aria-hidden="true">АЗ</span><span class="v-athlete__text"><a class="v-athlete__name" href="athlete.html">Анна Захарченко</a><span class="v-athlete__club v-only-sm">1 етап</span></span></div></td>
+                      <td class="is-num v-hide-sm">1</td>
+                      <td class="is-num is-total">27</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="wc-more" style="margin-top: var(--v-space-4)">
+                <a class="v-btn v-btn--secondary" href="rating.html">Усі 24 спортсмени в рейтингу</a>
+              </div>
+            </section>
+
+            <!-- ===================== RECENT RESULTS ===================== -->
+            <section aria-labelledby="results-title">
+              <div class="v-section-head">
+                <h2 id="results-title" class="v-tick wc-h2">Останні результати</h2>
+                <a class="v-link-more" href="calendar.html">Календар <span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a>
+              </div>
+              <ol class="wc-results" role="list">
+                <li class="wc-result wc-result--live">
+                  <div class="v-date"><span class="v-date__day">28</span><span class="v-date__month">лист</span></div>
+                  <div style="min-width:0">
+                    <div class="wc-result__head">
+                      <h3 class="wc-result__title"><a href="tournament.html">27ЧУ · 3 етап, Київ</a></h3>
+                      <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+                    </div>
+                    <p class="wc-meta"><time datetime="2026-11-28">28–30.11.2026</time><span>Кваліфікація, гра 4 з 6</span><span>6 спортсменів клубу</span></p>
+                    <a class="v-link-more" href="tournament.html">Таблиця наживо <span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a>
+                  </div>
+                </li>
+                <li class="wc-result">
+                  <div class="v-date"><span class="v-date__day">25</span><span class="v-date__month">жовт</span></div>
+                  <div style="min-width:0">
+                    <div class="wc-result__head">
+                      <h3 class="wc-result__title"><a href="tournament.html">27ЧУ · 2 етап, Одеса</a></h3>
+                      <span class="v-badge v-badge--final"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційно</span>
+                    </div>
+                    <p class="wc-meta"><time datetime="2026-10-25">25–26.10.2026</time><span>Одеса, «Маяк Боулінг»</span><span>5 спортсменів клубу</span></p>
+                    <ul class="wc-podium" role="list">
+                      <li><span class="v-medal v-medal--bronze">3<span class="v-sr-only">, бронза</span></span><span><a href="athlete.html">Олександр Коваленко</a> <span class="wc-podium__group">· чоловіки</span></span><span class="wc-podium__pts">32 очки</span></li>
+                      <li><span class="v-medal v-medal--bronze">3<span class="v-sr-only">, бронза</span></span><span><a href="athlete.html">Олена Гнатюк</a> <span class="wc-podium__group">· жінки</span></span><span class="wc-podium__pts">32 очки</span></li>
+                      <li><span class="v-place">7</span><span><a href="athlete.html">Сергій Кравченко</a> <span class="wc-podium__group">· чоловіки</span></span><span class="wc-podium__pts">27 очок</span></li>
+                    </ul>
+                  </div>
+                </li>
+                <li class="wc-result">
+                  <div class="v-date"><span class="v-date__day">20</span><span class="v-date__month">вер</span></div>
+                  <div style="min-width:0">
+                    <div class="wc-result__head">
+                      <h3 class="wc-result__title"><a href="tournament.html">27ЧУ · 1 етап, Львів</a></h3>
+                      <span class="v-badge v-badge--final"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційно</span>
+                    </div>
+                    <p class="wc-meta"><time datetime="2026-09-20">20–21.09.2026</time><span>Львів, «Леополь Боул»</span><span>6 спортсменів клубу</span></p>
+                    <ul class="wc-podium" role="list">
+                      <li><span class="v-medal v-medal--gold">1<span class="v-sr-only">, золото</span></span><span><a href="athlete.html">Олександр Коваленко</a> <span class="wc-podium__group">· чоловіки</span></span><span class="wc-podium__pts">36 очок</span></li>
+                      <li><span class="v-medal v-medal--gold">1<span class="v-sr-only">, золото</span></span><span><a href="athlete.html">Олена Гнатюк</a> <span class="wc-podium__group">· жінки</span></span><span class="wc-podium__pts">36 очок</span></li>
+                      <li><span class="v-place">7</span><span><a href="athlete.html">Анна Захарченко</a> <span class="wc-podium__group">· жінки</span></span><span class="wc-podium__pts">27 очок</span></li>
+                    </ul>
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </div>
+
+          <!-- ===================== ASIDE ===================== -->
+          <aside class="v-stack v-stack--md" aria-label="Про клуб і контакти">
+            <section class="wc-aside-card" aria-labelledby="about-title">
+              <h2 id="about-title" class="wc-aside-card__title">Про клуб</h2>
+              <p class="v-muted">Один із найстаріших клубів федерації. Домашній центр щороку приймає етап чемпіонату.</p>
+              <dl class="wc-dl">
+                <div><span class="v-icon wc-icon--building" aria-hidden="true"></span><dt>Домашній центр</dt><dd>Боулінг-центр «Страйк Арена», 16 доріжок</dd></div>
+                <div><span class="v-icon v-icon--calendar" aria-hidden="true"></span><dt>Тренування</dt><dd>вт, чт 19:00–22:00 · сб 10:00–13:00</dd></div>
+                <div><span class="v-icon v-icon--shield" aria-hidden="true"></span><dt>Членство у ВФСБ</dt><dd>з 2007 року, внески сплачено на 2026 рік</dd></div>
+              </dl>
+            </section>
+            <section class="wc-aside-card" aria-labelledby="contacts-title">
+              <h2 id="contacts-title" class="wc-aside-card__title">Контакти клубу</h2>
+              <dl class="wc-dl">
+                <div><span class="v-icon wc-icon--phone" aria-hidden="true"></span><dt>Телефон</dt><dd><a href="tel:+380440000000">+380 44 000 00 00</a></dd></div>
+                <div><span class="v-icon w-icon--mail" aria-hidden="true"></span><dt>Email</dt><dd><a href="mailto:club@example.org">club@example.org</a></dd></div>
+                <div><span class="v-icon wc-icon--globe" aria-hidden="true"></span><dt>Сайт або соцмережі</dt><dd class="wc-placeholder">Клуб ще не додав</dd></div>
+              </dl>
+              <p class="v-small v-muted">Тут лише загальні контакти клубу, які він погодив для публікації. Особисті телефони спортсменів на сайті не показуємо.</p>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== STATES (spec) ===================== -->
+    <section class="v-section wc-spec" aria-labelledby="states-title">
+      <div class="v-container">
+        <div class="wc-spec__head">
+          <p class="v-overline">Макет · стани</p>
+          <h2 id="states-title" class="v-h3">Новий клуб і клуб без контактів</h2>
+        </div>
+        <div class="wc-spec__grid">
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Ще немає спортсменів у рейтингу</p>
+            <div class="v-empty">
+              <span class="wc-crest wc-crest--lg wc-crest--octagon wc-crest--sloboda" aria-hidden="true"><span>НК</span></span>
+              <p class="v-empty__title">Спортсмени зʼявляться після першого етапу</p>
+              <p class="v-empty__text">Клуб вступив до федерації 15.11.2026. Його спортсмени потраплять у рейтинг, щойно зіграють етап чемпіонату.</p>
+              <div class="v-empty__actions"><a class="v-btn v-btn--secondary" href="registration.html">Заявка на 4 етап</a></div>
+            </div>
+          </div>
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Контакти не погоджено</p>
+            <section class="wc-aside-card">
+              <h3 class="wc-aside-card__title">Контакти клубу</h3>
+              <p class="v-muted">Клуб ще не надав контактів для публікації. Звʼязатися з клубом можна через виконавчу дирекцію федерації.</p>
+              <a class="v-link-more" href="federation.html#contacts">Контакти федерації <span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- shell:footer -->
+  <footer class="v-footer v-lanes w-footer">
+    <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="v-container">
+      <div class="w-footer__grid">
+        <div class="w-footer__brand">
+          <a class="w-footer__badge" href="index.html"><img src="../brand/vfsb-badge-inverse.svg" width="88" height="88" alt="ВФСБ: на головну"></a>
+          <p class="w-footer__name">Всеукраїнська федерація спортивного боулінгу</p>
+          <p class="w-footer__about v-footer__muted v-small">Чемпіонати України, офіційний рейтинг спортсменів і клуби з усієї країни. Працюємо з 2005 року.</p>
+        </div>
+        <nav aria-labelledby="ft-competitions">
+          <p class="v-footer__title" id="ft-competitions">Змагання</p>
+          <ul class="v-footer__links">
+            <li><a href="calendar.html">Календар</a></li>
+            <li><a href="tournament.html">Результати</a></li>
+            <li><a href="rating.html">Рейтинг</a></li>
+            <li><a href="clubs.html">Клуби</a></li>
+            <li><a href="registration.html">Заявка на турнір</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="ft-federation">
+          <p class="v-footer__title" id="ft-federation">Федерація</p>
+          <ul class="v-footer__links">
+            <li><a href="news.html">Новини</a></li>
+            <li><a href="gallery.html">Фото</a></li>
+            <li><a href="federation.html">Про федерацію</a></li>
+            <li><a href="federation.html#documents">Документи й положення</a></li>
+          </ul>
+        </nav>
+        <div class="w-footer__contacts">
+          <p class="v-footer__title">Контакти</p>
+          <a class="w-footer__mail" href="mailto:info@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>info@bowling.com.ua</a>
+          <p class="v-footer__muted v-small">Київ, Україна</p>
+          <ul class="w-social" aria-label="Ми в соцмережах">
+            <li><a href="#" aria-label="Facebook"><span class="v-icon w-icon--facebook" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Instagram"><span class="v-icon w-icon--instagram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Telegram"><span class="v-icon w-icon--telegram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="YouTube"><span class="v-icon w-icon--youtube" aria-hidden="true"></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="v-footer__bottom">
+        <span>© ВФСБ 2005–2026</span>
+        <a href="federation.html#privacy">Політика конфіденційності</a>
+        <span>Шрифт e-Ukraine, <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a></span>
+      </div>
+    </div>
+  </footer>
+  <!-- /shell:footer -->
+</body>
+</html>

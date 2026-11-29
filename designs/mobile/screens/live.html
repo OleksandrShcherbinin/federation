@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Наживо · застосунок ВФСБ</title>
+<link rel="stylesheet" href="../../tokens/fonts.css">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../assets/vfsb.css">
+<link rel="stylesheet" href="../app.css">
+<script src="../../assets/mockup.js"></script>
+<script src="../app.js"></script>
+</head>
+<body class="m-app">
+<a class="m-back-to-index" href="../index.html"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span>Усі екрани</a>
+
+<div class="m-screen">
+  <div class="m-statusbar" aria-hidden="true"><span>14:30</span><span class="m-statusbar__icons"><i class="m-sb-signal"></i><i class="m-sb-wifi"></i><i class="m-sb-battery"></i></span></div>
+
+  <header class="m-top">
+    <nav class="m-nav" aria-label="Навігація екрана">
+      <div class="m-nav__start"><a class="m-back" href="calendar.html"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span>Турніри</a></div>
+      <div class="m-nav__title" aria-hidden="true"></div>
+      <div class="m-nav__end">
+        <button class="v-icon-btn" type="button" aria-label="Пошук учасника"><span class="v-icon v-icon--search" aria-hidden="true"></span></button>
+        <button class="v-icon-btn" type="button" aria-label="Поділитися посиланням на етап"><span class="v-icon m-icon--share" aria-hidden="true"></span></button>
+      </div>
+    </nav>
+    <div class="m-offline-banner" data-show-state="offline" role="status">
+      <span class="v-icon v-icon--cloud-off" aria-hidden="true"></span>
+      <span><b>Немає звʼязку</b>Показано результати станом на 14:18. Оновимо самі, щойно зʼявиться інтернет.</span>
+    </div>
+  </header>
+
+  <main class="m-scroll" aria-labelledby="t-title" style="--m-head-top: 92px">
+    <div class="m-ptr" data-show-state="refreshing" role="status"><span class="m-ptr__spinner" aria-hidden="true"></span>Оновлюємо…</div>
+
+    <div class="m-tourhead">
+      <div class="m-tourhead__badges">
+        <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+        <span class="v-badge v-badge--offline" data-show-state="offline"><span class="v-icon v-icon--cloud-off" aria-hidden="true"></span>Офлайн</span>
+        <span class="v-badge v-badge--outline">Кваліфікація · гра 4 з 6</span>
+      </div>
+      <h1 class="m-tourhead__title" id="t-title">27ЧУ · 3 етап</h1>
+      <p class="m-meta"><span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Київ · «Страйк Арена» · 28–30.11.2026</span></p>
+    </div>
+
+    <div class="m-sticky">
+      <div class="m-controls">
+        <div class="v-segmented v-segmented--block" role="radiogroup" aria-label="Група" data-panels="group">
+          <label class="v-segmented__option"><input type="radio" name="g" value="men" checked><span>Чоловіки <span class="m-seg-count">32</span></span></label>
+          <label class="v-segmented__option"><input type="radio" name="g" value="women"><span>Жінки <span class="m-seg-count">24</span></span></label>
+        </div>
+      </div>
+      <div class="m-updated m-pad">
+        <span class="v-updated" data-hide-state="offline"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Оновлено о <time datetime="2026-11-29T14:30:05">14:30:05</time></span>
+        <span class="v-updated" data-show-state="offline"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Станом на <time datetime="2026-11-29T14:18:40">14:18:40</time> · 12 хв тому</span>
+        <span data-hide-state="offline">щохвилини</span>
+      </div>
+    </div>
+
+    <!-- Men -->
+    <section class="m-standings" data-panel-of="group" data-panel="men" aria-label="Кваліфікація, чоловіки">
+      <div class="m-standings__head" aria-hidden="true"><span><abbr title="Місце">Міс.</abbr></span><span>Спортсмен</span><span class="is-num">Гра 4</span><span class="is-num">Сума</span></div>
+      <ol class="m-standings__list" role="list">
+        <li><a class="m-row" href="athlete.html" aria-label="1 місце. Дмитро Шевчук, «Леви 300». Сума 922, середній 230,50. Гра 4: 235. Зіграно 4 з 6.">
+          <span class="m-row__place"><span class="v-medal v-medal--gold">1</span></span>
+          <span><span class="m-row__name">Дмитро Шевчук</span><span class="m-row__club">«Леви 300»</span></span>
+          <span class="m-row__game">235</span>
+          <span class="m-row__total">922<span class="m-row__avg">сер. 230,50</span></span>
+        </a></li>
+        <li><a class="m-row is-followed is-updated" href="athlete.html" aria-label="2 місце. Олександр Коваленко, «Страйк». Ви стежите. Сума 912, середній 228,00. Гра 4: 244, щойно оновлено. Зіграно 4 з 6.">
+          <span class="m-row__place"><span class="v-medal v-medal--silver">2</span></span>
+          <span><span class="m-row__name">Олександр Коваленко<span class="m-fav"><span class="v-icon m-icon--star-fill"></span></span></span><span class="m-row__club">«Страйк»</span></span>
+          <span class="m-row__game">244</span>
+          <span class="m-row__total">912<span class="m-row__avg">сер. 228,00</span></span>
+        </a></li>
+        <li><a class="m-row is-followed" href="athlete.html" aria-label="3 місце. Андрій Мельник, «Чорне море». Ви стежите. Сума 897, середній 224,25. Гра 4: 221. Зіграно 4 з 6.">
+          <span class="m-row__place"><span class="v-medal v-medal--bronze">3</span></span>
+          <span><span class="m-row__name">Андрій Мельник<span class="m-fav"><span class="v-icon m-icon--star-fill"></span></span></span><span class="m-row__club">«Чорне море»</span></span>
+          <span class="m-row__game">221</span>
+          <span class="m-row__total">897<span class="m-row__avg">сер. 224,25</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="4 місце. Ігор Бондаренко, «Дніпро Боул». Сума 881, середній 220,25. Гра 4: 232.">
+          <span class="m-row__place"><span class="v-place">4</span></span>
+          <span><span class="m-row__name">Ігор Бондаренко</span><span class="m-row__club">«Дніпро Боул»</span></span>
+          <span class="m-row__game">232</span>
+          <span class="m-row__total">881<span class="m-row__avg">сер. 220,25</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="5 місце. Максим Ткаченко, «Слобожанщина». Сума 865, середній 216,25. Гра 4: 209.">
+          <span class="m-row__place"><span class="v-place">5</span></span>
+          <span><span class="m-row__name">Максим Ткаченко</span><span class="m-row__club">«Слобожанщина»</span></span>
+          <span class="m-row__game">209</span>
+          <span class="m-row__total">865<span class="m-row__avg">сер. 216,25</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="6 місце. Сергій Кравченко, «Страйк». Сума 864, середній 216,00. Гра 4: 203.">
+          <span class="m-row__place"><span class="v-place">6</span></span>
+          <span><span class="m-row__name">Сергій Кравченко</span><span class="m-row__club">«Страйк»</span></span>
+          <span class="m-row__game">203</span>
+          <span class="m-row__total">864<span class="m-row__avg">сер. 216,00</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="7 місце. Тарас Гуменюк, «Галицький кегель». Сума 852, середній 213,00. Гра 4: 196.">
+          <span class="m-row__place"><span class="v-place">7</span></span>
+          <span><span class="m-row__name">Тарас Гуменюк</span><span class="m-row__club">«Галицький кегель»</span></span>
+          <span class="m-row__game">196</span>
+          <span class="m-row__total">852<span class="m-row__avg">сер. 213,00</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="8 місце. Віталій Олійник, «Хортиця». Сума 850, середній 212,50. Гра 4: 211.">
+          <span class="m-row__place"><span class="v-place">8</span></span>
+          <span><span class="m-row__name">Віталій Олійник</span><span class="m-row__club">«Хортиця»</span></span>
+          <span class="m-row__game">211</span>
+          <span class="m-row__total">850<span class="m-row__avg">сер. 212,50</span></span>
+        </a></li>
+        <li class="m-cutline" role="separator" aria-label="Межа виходу у фінал: топ-8">Фінал · топ-8</li>
+        <li><a class="m-row" href="athlete.html" aria-label="9 місце. Роман Лисенко, «Поділля». Сума 838, середній 209,50. Гра 4: 217.">
+          <span class="m-row__place"><span class="v-place">9</span></span>
+          <span><span class="m-row__name">Роман Лисенко</span><span class="m-row__club">«Поділля»</span></span>
+          <span class="m-row__game">217</span>
+          <span class="m-row__total">838<span class="m-row__avg">сер. 209,50</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="10 місце. Богдан Ярошенко, «Леви 300». Сума 824, середній 206,00. Гра 4: 213.">
+          <span class="m-row__place"><span class="v-place">10</span></span>
+          <span><span class="m-row__name">Богдан Ярошенко</span><span class="m-row__club">«Леви 300»</span></span>
+          <span class="m-row__game">213</span>
+          <span class="m-row__total">824<span class="m-row__avg">сер. 206,00</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="11 місце. Артем Литвиненко, «Дніпро Боул». Сума 807, середній 201,75. Гра 4: 198.">
+          <span class="m-row__place"><span class="v-place">11</span></span>
+          <span><span class="m-row__name">Артем Литвиненко</span><span class="m-row__club">«Дніпро Боул»</span></span>
+          <span class="m-row__game">198</span>
+          <span class="m-row__total">807<span class="m-row__avg">сер. 201,75</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="12 місце. Євген Савченко, «Чорне море». Сума 684, середній 228,00. Гра 4 триває. Зіграно 3 з 6.">
+          <span class="m-row__place"><span class="v-place">12</span></span>
+          <span><span class="m-row__name">Євген Савченко</span><span class="m-row__club">«Чорне море» · зіграно 3 з 6</span></span>
+          <span class="m-row__game"><span class="m-playing"><span class="v-live-dot" aria-hidden="true"></span>грає</span></span>
+          <span class="m-row__total">684<span class="m-row__avg">сер. 228,00</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="13 місце. Павло Мороз, «Хортиця». Сума 641, середній 213,67. Гра 4 триває. Зіграно 3 з 6.">
+          <span class="m-row__place"><span class="v-place">13</span></span>
+          <span><span class="m-row__name">Павло Мороз</span><span class="m-row__club">«Хортиця» · зіграно 3 з 6</span></span>
+          <span class="m-row__game"><span class="m-playing"><span class="v-live-dot" aria-hidden="true"></span>грає</span></span>
+          <span class="m-row__total">641<span class="m-row__avg">сер. 213,67</span></span>
+        </a></li>
+      </ol>
+    </section>
+
+    <!-- Women -->
+    <section class="m-standings" data-panel-of="group" data-panel="women" aria-label="Кваліфікація, жінки" hidden>
+      <div class="m-standings__head" aria-hidden="true"><span><abbr title="Місце">Міс.</abbr></span><span>Спортсменка</span><span class="is-num">Гра 4</span><span class="is-num">Сума</span></div>
+      <ol class="m-standings__list" role="list">
+        <li><a class="m-row is-followed" href="athlete.html" aria-label="1 місце. Олена Гнатюк, «Страйк». Ви стежите. Сума 869, середній 217,25. Гра 4: 231.">
+          <span class="m-row__place"><span class="v-medal v-medal--gold">1</span></span>
+          <span><span class="m-row__name">Олена Гнатюк<span class="m-fav"><span class="v-icon m-icon--star-fill"></span></span></span><span class="m-row__club">«Страйк»</span></span>
+          <span class="m-row__game">231</span>
+          <span class="m-row__total">869<span class="m-row__avg">сер. 217,25</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="2 місце. Ірина Савчук, «Леви 300». Сума 864, середній 216,00. Гра 4: 207.">
+          <span class="m-row__place"><span class="v-medal v-medal--silver">2</span></span>
+          <span><span class="m-row__name">Ірина Савчук</span><span class="m-row__club">«Леви 300»</span></span>
+          <span class="m-row__game">207</span>
+          <span class="m-row__total">864<span class="m-row__avg">сер. 216,00</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="3 місце. Наталія Марченко, «Чорне море». Сума 842, середній 210,50. Гра 4: 219.">
+          <span class="m-row__place"><span class="v-medal v-medal--bronze">3</span></span>
+          <span><span class="m-row__name">Наталія Марченко</span><span class="m-row__club">«Чорне море»</span></span>
+          <span class="m-row__game">219</span>
+          <span class="m-row__total">842<span class="m-row__avg">сер. 210,50</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="4 місце. Юлія Петренко, «Слобожанщина». Сума 830, середній 207,50. Гра 4: 202.">
+          <span class="m-row__place"><span class="v-place">4</span></span>
+          <span><span class="m-row__name">Юлія Петренко</span><span class="m-row__club">«Слобожанщина»</span></span>
+          <span class="m-row__game">202</span>
+          <span class="m-row__total">830<span class="m-row__avg">сер. 207,50</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="5 місце. Анастасія-Вікторія Ковальчук-Задорожна, «Галицький кегель». Сума 823, середній 205,75. Гра 4: 226.">
+          <span class="m-row__place"><span class="v-place">5</span></span>
+          <span><span class="m-row__name">Анастасія-Вікторія Ковальчук-Задорожна</span><span class="m-row__club">«Галицький кегель», Івано-Франківськ</span></span>
+          <span class="m-row__game">226</span>
+          <span class="m-row__total">823<span class="m-row__avg">сер. 205,75</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="6 місце. Катерина Руденко, «Дніпро Боул». Сума 811, середній 202,75. Гра 4: 194.">
+          <span class="m-row__place"><span class="v-place">6</span></span>
+          <span><span class="m-row__name">Катерина Руденко</span><span class="m-row__club">«Дніпро Боул»</span></span>
+          <span class="m-row__game">194</span>
+          <span class="m-row__total">811<span class="m-row__avg">сер. 202,75</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="7 місце. Анна Захарченко, «Страйк». Сума 798, середній 199,50. Гра 4: 213.">
+          <span class="m-row__place"><span class="v-place">7</span></span>
+          <span><span class="m-row__name">Анна Захарченко</span><span class="m-row__club">«Страйк»</span></span>
+          <span class="m-row__game">213</span>
+          <span class="m-row__total">798<span class="m-row__avg">сер. 199,50</span></span>
+        </a></li>
+        <li><a class="m-row" href="athlete.html" aria-label="8 місце. Марія Бойко, «Поділля». Сума 776, середній 194,00. Гра 4: 186.">
+          <span class="m-row__place"><span class="v-place">8</span></span>
+          <span><span class="m-row__name">Марія Бойко</span><span class="m-row__club">«Поділля»</span></span>
+          <span class="m-row__game">186</span>
+          <span class="m-row__total">776<span class="m-row__avg">сер. 194,00</span></span>
+        </a></li>
+        <li class="m-cutline" role="separator" aria-label="Межа виходу у фінал: топ-8">Фінал · топ-8</li>
+        <li><a class="m-row" href="athlete.html" aria-label="9 місце. Софія Кушнір, «Галицький кегель». Сума 584, середній 194,67. Гра 4 триває. Зіграно 3 з 6.">
+          <span class="m-row__place"><span class="v-place">9</span></span>
+          <span><span class="m-row__name">Софія Кушнір</span><span class="m-row__club">«Галицький кегель» · зіграно 3 з 6</span></span>
+          <span class="m-row__game"><span class="m-playing"><span class="v-live-dot" aria-hidden="true"></span>грає</span></span>
+          <span class="m-row__total">584<span class="m-row__avg">сер. 194,67</span></span>
+        </a></li>
+      </ol>
+    </section>
+
+    <div class="m-legend">
+      <div><span class="m-swatch" aria-hidden="true"></span><span><span class="v-icon m-icon--star-fill" style="--v-icon-size:14px;color:var(--v-color-accent-text)" aria-hidden="true"></span> — спортсмени, за якими ви стежите</span></div>
+      <div><span class="m-playing" style="flex:none;width:18px;justify-content:center"><span class="v-live-dot" aria-hidden="true"></span></span><span>«грає» — гра 4 ще триває; місця рахуються за сумою зіграних ігор</span></div>
+    </div>
+
+    <div class="m-card" style="margin: 16px var(--m-gutter) 0">
+      <div class="m-li m-li--block" style="min-height:0;padding:14px 16px">
+        <span class="m-li__icon m-li__icon--yellow"><span class="v-icon v-icon--trophy" aria-hidden="true"></span></span>
+        <span><span class="m-li__label" style="font-weight:700">Фінал · 30.11.2026, 12:00</span><span class="m-li__sub">Топ-8 кожної групи. Формат фіналу визначає положення етапу.</span></span>
+      </div>
+    </div>
+  </main>
+
+  <nav class="v-bottom-nav v-bottom-nav--static m-tabbar" aria-label="Розділи застосунку">
+    <a class="v-bottom-nav__item" href="home.html"><span class="v-icon v-icon--home m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--home-fill m-tab-icon--fill" aria-hidden="true"></span>Головна</a>
+    <a class="v-bottom-nav__item" href="calendar.html" aria-current="page"><span class="v-icon v-icon--calendar m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--calendar-fill m-tab-icon--fill" aria-hidden="true"></span>Турніри<span class="m-tab-live" aria-hidden="true"></span><span class="v-sr-only">, триває турнір</span></a>
+    <a class="v-bottom-nav__item" href="rating.html"><span class="v-icon m-icon--podium m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--podium-fill m-tab-icon--fill" aria-hidden="true"></span>Рейтинг</a>
+    <a class="v-bottom-nav__item" href="#"><span class="v-icon m-icon--star m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--star-fill m-tab-icon--fill" aria-hidden="true"></span>Обране</a>
+    <a class="v-bottom-nav__item" href="profile.html"><span class="v-icon v-icon--user m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--user-fill m-tab-icon--fill" aria-hidden="true"></span>Профіль</a>
+  </nav>
+  <div class="m-home-indicator" aria-hidden="true"></div>
+</div>
+</body>
+</html>

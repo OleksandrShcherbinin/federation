@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="uk" class="al-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Доріжки 1–16 · гра 4 · Введення результатів · ВФСБ</title>
+  <link rel="stylesheet" href="../../../tokens/fonts.css">
+  <link rel="stylesheet" href="../../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../../assets/vfsb.css">
+  <link rel="stylesheet" href="../lane.css">
+  <script src="../../../assets/mockup.js"></script>
+</head>
+<body class="al-body">
+<!--
+  Screen 3 · Lane overview for the current game (US-01, US-02 "lists what is
+  missing"). 16 lanes in 8 pairs, 2 athletes per lane. Progress counts results
+  saved on the device or the server. Filters = the status legend.
+-->
+<div class="al-app">
+
+  <header class="al-top">
+    <a class="al-iconbtn" href="pick.html" aria-label="Змінити турнір або гру"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span></a>
+    <div class="al-top__title">
+      <h1 class="al-top__h">Доріжки 1–16</h1>
+      <p class="al-top__sub"><span class="al-gametag">Гра 4</span>&nbsp; Чоловіки</p>
+    </div>
+    <a class="al-syncbtn" href="sync.html" aria-label="Синхронізація: відкрити чергу"><span class="v-sync v-sync--pending"><span class="v-icon v-icon--sync" aria-hidden="true"></span>Очікує <span class="v-sync__count">3</span></span></a>
+  </header>
+
+  <main class="al-main" id="main">
+    <section class="al-progress" aria-labelledby="prog-title">
+      <p class="al-progress__k">27ЧУ · 3 етап · кваліфікація</p>
+      <div class="al-progress__top">
+        <p class="al-progress__big" id="prog-title">12<small>з 32 результатів</small></p>
+        <p class="al-progress__note">Оновлено<br>о <b class="v-num">14:30</b></p>
+      </div>
+      <div class="al-bar" role="img" aria-label="Синхронізовано 9, на пристрої 3, введено 2, помилка 1, не введено 17">
+        <i class="al-bar__synced" style="--n: 9"></i><i class="al-bar__device" style="--n: 3"></i><i class="al-bar__draft" style="--n: 2"></i><i class="al-bar__error" style="--n: 1"></i>
+      </div>
+    </section>
+
+    <a class="al-alertlink" href="sync.html">
+      <span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>
+      <span><span class="al-alertlink__t">Потрібне ваше рішення</span><span class="al-alertlink__s">Андрій Мельник, доріжка 9: два різні результати</span></span>
+      <span class="v-icon v-icon--chevron-right al-alertlink__go" aria-hidden="true"></span>
+    </a>
+
+    <div class="al-chips" role="group" aria-label="Показати доріжки за станом">
+      <button class="v-chip" type="button" aria-pressed="true">Усі <span class="v-chip__count">32</span></button>
+      <button class="v-chip al-st--empty" type="button" aria-pressed="false"><span class="v-icon al-icon--empty" aria-hidden="true"></span>Не введено <span class="v-chip__count">17</span></button>
+      <button class="v-chip al-st--draft" type="button" aria-pressed="false"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Введено <span class="v-chip__count">2</span></button>
+      <button class="v-chip al-st--device" type="button" aria-pressed="false"><span class="v-icon v-icon--clock" aria-hidden="true"></span>На пристрої <span class="v-chip__count">3</span></button>
+      <button class="v-chip al-st--synced" type="button" aria-pressed="false"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Синхронізовано <span class="v-chip__count">9</span></button>
+      <button class="v-chip al-st--error" type="button" aria-pressed="false"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Помилка <span class="v-chip__count">1</span></button>
+    </div>
+
+    <ul class="al-pairs" role="list" aria-label="Пари доріжок">
+      <li>
+        <a class="al-pair is-done" href="entry.html" aria-label="Доріжки 1–2">
+          <div class="al-pair__head">
+            <span class="al-pair__no"><small>Дор</small>1–2</span>
+            <span class="al-pair__sum"><span class="al-st al-st--synced"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Синхронізовано</span><span class="al-pair__count">4 з 4 на сервері</span></span>
+            <span class="v-icon v-icon--chevron-right al-pair__go" aria-hidden="true"></span>
+          </div>
+          <p class="al-pair__inline">Коваленко <b class="v-num">219</b> · Савченко <b class="v-num">213</b> · Ткаченко <b class="v-num">199</b> · Гриценко <b class="v-num">188</b></p>
+        </a>
+      </li>
+      <li>
+        <a class="al-pair is-done" href="entry.html" aria-label="Доріжки 3–4">
+          <div class="al-pair__head">
+            <span class="al-pair__no"><small>Дор</small>3–4</span>
+            <span class="al-pair__sum"><span class="al-st al-st--synced"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Синхронізовано</span><span class="al-pair__count">4 з 4 на сервері</span></span>
+            <span class="v-icon v-icon--chevron-right al-pair__go" aria-hidden="true"></span>
+          </div>
+          <p class="al-pair__inline">Шевчук <b class="v-num">246</b> · Поліщук <b class="v-num">181</b> · Бондаренко <b class="v-num">207</b> · Остапчук <b class="v-num">194</b></p>
+        </a>
+      </li>
+      <li>
+        <a class="al-pair" href="entry.html" aria-label="Доріжки 5–6">
+          <div class="al-pair__head">
+            <span class="al-pair__no"><small>Дор</small>5–6</span>
+            <span class="al-pair__sum"><span class="al-st al-st--device"><span class="v-icon v-icon--clock" aria-hidden="true"></span>На пристрої</span><span class="al-pair__count">3 чекають звʼязку</span></span>
+            <span class="v-icon v-icon--chevron-right al-pair__go" aria-hidden="true"></span>
+          </div>
+          <ul class="al-pair__list" role="list"><li><span class="al-pair__lane">5</span><span class="al-pair__name">Віталій Олійник</span><span class="al-pair__score">222</span><span class="al-sti al-st--synced" title="Синхронізовано"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span><span class="v-sr-only">Синхронізовано</span></span></li><li><span class="al-pair__lane">5</span><span class="al-pair__name">Денис Петрук</span><span class="al-pair__score">203</span><span class="al-sti al-st--device" title="На пристрої"><span class="v-icon v-icon--clock" aria-hidden="true"></span><span class="v-sr-only">На пристрої</span></span></li><li><span class="al-pair__lane">6</span><span class="al-pair__name">Артем Литвиненко</span><span class="al-pair__score">178</span><span class="al-sti al-st--device" title="На пристрої"><span class="v-icon v-icon--clock" aria-hidden="true"></span><span class="v-sr-only">На пристрої</span></span></li><li><span class="al-pair__lane">6</span><span class="al-pair__name">Юрій Мороз</span><span class="al-pair__score">215</span><span class="al-sti al-st--device" title="На пристрої"><span class="v-icon v-icon--clock" aria-hidden="true"></span><span class="v-sr-only">На пристрої</span></span></li></ul>
+        </a>
+      </li>
+      <li>
+        <a class="al-pair is-current" href="entry.html" aria-label="Доріжки 7–8">
+          <span class="al-pair__flag">Ви тут</span><div class="al-pair__head">
+            <span class="al-pair__no"><small>Дор</small>7–8</span>
+            <span class="al-pair__sum"><span class="al-st al-st--draft"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Введено</span><span class="al-pair__count">2 з 4, не збережено</span></span>
+            <span class="v-icon v-icon--chevron-right al-pair__go" aria-hidden="true"></span>
+          </div>
+          <ul class="al-pair__list" role="list"><li><span class="al-pair__lane">7</span><span class="al-pair__name">Сергій Кравченко</span><span class="al-pair__score">227</span><span class="al-sti al-st--draft" title="Введено"><span class="v-icon v-icon--pencil" aria-hidden="true"></span><span class="v-sr-only">Введено</span></span></li><li><span class="al-pair__lane">7</span><span class="al-pair__name">Тарас Гуменюк</span><span class="al-pair__score">128</span><span class="al-sti al-st--draft" title="Введено"><span class="v-icon v-icon--pencil" aria-hidden="true"></span><span class="v-sr-only">Введено</span></span></li><li><span class="al-pair__lane">8</span><span class="al-pair__name">Святослав Ковальчук-Задорожний</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li><li><span class="al-pair__lane">8</span><span class="al-pair__name">Роман Лисенко</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li></ul>
+        </a>
+      </li>
+      <li>
+        <a class="al-pair is-error" href="sync.html" aria-label="Доріжки 9–10">
+          <div class="al-pair__head">
+            <span class="al-pair__no"><small>Дор</small>9–10</span>
+            <span class="al-pair__sum"><span class="al-st al-st--error"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Помилка</span><span class="al-pair__count">Два різні значення</span></span>
+            <span class="v-icon v-icon--chevron-right al-pair__go" aria-hidden="true"></span>
+          </div>
+          <ul class="al-pair__list" role="list"><li><span class="al-pair__lane">9</span><span class="al-pair__name">Андрій Мельник</span><span class="al-pair__score">211 / 217</span><span class="al-sti al-st--error" title="Помилка"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span><span class="v-sr-only">Помилка</span></span></li><li><span class="al-pair__lane">9</span><span class="al-pair__name">Остап Семенюк</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li><li><span class="al-pair__lane">10</span><span class="al-pair__name">Богдан Ярошенко</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li><li><span class="al-pair__lane">10</span><span class="al-pair__name">Павло Кузьменко</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li></ul>
+        </a>
+      </li>
+      <li>
+        <a class="al-pair" href="entry.html" aria-label="Доріжки 11–12">
+          <div class="al-pair__head">
+            <span class="al-pair__no"><small>Дор</small>11–12</span>
+            <span class="al-pair__sum"><span class="al-st al-st--empty"><span class="v-icon al-icon--empty" aria-hidden="true"></span>Не введено</span><span class="al-pair__count">0 з 4</span></span>
+            <span class="v-icon v-icon--chevron-right al-pair__go" aria-hidden="true"></span>
+          </div>
+          <ul class="al-pair__list" role="list"><li><span class="al-pair__lane">11</span><span class="al-pair__name">Руслан Федоренко</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li><li><span class="al-pair__lane">11</span><span class="al-pair__name">Антон Білоус</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li><li><span class="al-pair__lane">12</span><span class="al-pair__name">Кирило Онищенко</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li><li><span class="al-pair__lane">12</span><span class="al-pair__name">Станіслав Вовк</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li></ul>
+        </a>
+      </li>
+      <li>
+        <a class="al-pair" href="entry.html" aria-label="Доріжки 13–14">
+          <div class="al-pair__head">
+            <span class="al-pair__no"><small>Дор</small>13–14</span>
+            <span class="al-pair__sum"><span class="al-st al-st--empty"><span class="v-icon al-icon--empty" aria-hidden="true"></span>Не введено</span><span class="al-pair__count">0 з 4</span></span>
+            <span class="v-icon v-icon--chevron-right al-pair__go" aria-hidden="true"></span>
+          </div>
+          <ul class="al-pair__list" role="list"><li><span class="al-pair__lane">13</span><span class="al-pair__name">Ілля Зінченко</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li><li><span class="al-pair__lane">13</span><span class="al-pair__name">Назар Стасюк</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li><li><span class="al-pair__lane">14</span><span class="al-pair__name">Григорій Тимошенко</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li><li><span class="al-pair__lane">14</span><span class="al-pair__name">Валентин Кухар</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li></ul>
+        </a>
+      </li>
+      <li>
+        <a class="al-pair" href="entry.html" aria-label="Доріжки 15–16">
+          <div class="al-pair__head">
+            <span class="al-pair__no"><small>Дор</small>15–16</span>
+            <span class="al-pair__sum"><span class="al-st al-st--empty"><span class="v-icon al-icon--empty" aria-hidden="true"></span>Не введено</span><span class="al-pair__count">0 з 4</span></span>
+            <span class="v-icon v-icon--chevron-right al-pair__go" aria-hidden="true"></span>
+          </div>
+          <ul class="al-pair__list" role="list"><li><span class="al-pair__lane">15</span><span class="al-pair__name">Захар Головко</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li><li><span class="al-pair__lane">15</span><span class="al-pair__name">Василь Дячук</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li><li><span class="al-pair__lane">16</span><span class="al-pair__name">Вадим Рибак</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li><li><span class="al-pair__lane">16</span><span class="al-pair__name">Петро Лукʼяненко</span><span class="al-pair__score is-none">—</span><span class="al-sti al-st--empty" title="Не введено"><span class="v-icon al-icon--empty" aria-hidden="true"></span><span class="v-sr-only">Не введено</span></span></li></ul>
+        </a>
+      </li>
+    </ul>
+  </main>
+</div>
+<script src="../lane.js"></script>
+</body>
+</html>

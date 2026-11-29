@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0B3D91" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101D36" media="(prefers-color-scheme: dark)">
+  <title>Заявка на 27ЧУ · 4 етап · ВФСБ</title>
+  <meta name="description" content="Онлайн-заявка на 4 етап 27-го Чемпіонату України з боулінгу, Дніпро, 24–25.01.2027. Реєстрація до 17.01.2027.">
+  <!-- SSR form, works without JS (plain POST, server-side validation re-renders the page with the error summary).
+       JS adds: "who registers" switch, junior detection, copy buttons. No login (open question 1: one public form
+       for athletes and club representatives; an administrator confirms every application).
+       og:title "Заявка на 27ЧУ · 4 етап, Дніпро"; og:description "Реєстрація до 17.01.2027. Стартовий внесок 1 200 ₴." -->
+  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens/fonts.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../assets/vfsb.css">
+  <link rel="stylesheet" href="web.css">
+  <link rel="stylesheet" href="content.css">
+  <script src="../assets/mockup.js"></script>
+</head>
+<body>
+  <a class="v-skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- shell:header -->
+  <header class="v-header w-header">
+    <div class="v-container v-header__inner w-header__inner">
+      <a class="w-logo-link" href="index.html">
+        <img class="w-logo" src="../brand/vfsb-lockup-compact-inverse.svg" width="345" height="120" alt="ВФСБ, Всеукраїнська федерація спортивного боулінгу: на головну">
+      </a>
+
+      <!-- Desktop navigation (from 1280 px) -->
+      <nav class="v-nav w-nav" aria-label="Основні розділи">
+        <a class="v-nav__link" href="calendar.html" aria-current="page">Календар</a>
+        <a class="v-nav__link" href="tournament.html">Результати</a>
+        <a class="v-nav__link" href="rating.html">Рейтинг</a>
+        <a class="v-nav__link" href="clubs.html">Клуби</a>
+        <a class="v-nav__link" href="news.html">Новини</a>
+        <a class="v-nav__link" href="gallery.html">Фото</a>
+        <a class="v-nav__link" href="federation.html">Федерація</a>
+      </nav>
+
+      <div class="v-header__actions w-header__actions">
+        <!-- Live pill: shown only while a tournament is live; stays visible on phones -->
+        <a class="w-live" href="tournament.html">
+          <span class="w-live__badge"><span class="v-live-dot" aria-hidden="true"></span>Наживо<span class="w-live__sep" aria-hidden="true">·</span>3 етап</span><span class="v-sr-only">: результати 27-го Чемпіонату України</span>
+        </a>
+        <div class="v-lang w-header__lang" role="group" aria-label="Мова сайту">
+          <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+          <a href="#" lang="en" hreflang="en">ENG</a>
+        </div>
+        <a class="v-btn v-btn--accent v-btn--sm w-header__cta" href="registration.html">Заявка на турнір</a>
+
+        <!-- Burger + full-screen menu (below 1280 px). <details> works without JS. -->
+        <details class="v-menu w-menu">
+          <summary class="v-burger" aria-label="Меню">
+            <span class="v-icon v-icon--menu" aria-hidden="true"></span>
+            <span class="v-icon v-icon--x" aria-hidden="true"></span>
+          </summary>
+          <div class="v-menu__panel w-menu__panel">
+            <a class="w-menu__live" href="tournament.html">
+              <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+              <strong>27ЧУ · 3 етап · Київ</strong>
+              <span class="v-small">Кваліфікація · гра 4 з 6</span>
+              <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span>
+            </a>
+            <nav aria-label="Основні розділи (меню)">
+            <a class="v-menu__link" href="calendar.html" aria-current="page">Календар <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="tournament.html">Результати <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="rating.html">Рейтинг <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="clubs.html">Клуби <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="news.html">Новини <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="gallery.html">Фото <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="federation.html">Федерація <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            </nav>
+            <div class="w-menu__foot">
+              <a class="v-btn v-btn--accent v-btn--lg v-btn--block" href="registration.html">Заявка на турнір</a>
+              <div class="v-lang" role="group" aria-label="Мова сайту">
+                <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+                <a href="#" lang="en" hreflang="en">ENG</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /shell:header -->
+
+  <main id="main" tabindex="-1">
+    <!-- ===================== PAGE HEAD ===================== -->
+    <section class="v-pagehead w-pagehead">
+      <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="v-container">
+        <nav class="w-crumbs" aria-label="Ви тут">
+          <ol>
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="calendar.html">Календар</a></li>
+            <li><span aria-current="page">Заявка на турнір</span></li>
+          </ol>
+        </nav>
+        <h1>Заявка на турнір</h1>
+        <p class="w-pagehead__lead">Без дзвінків і таблиць: 3–5 хвилин з телефона. Спортсмен реєструється сам або представник клубу — одразу кількох.</p>
+      </div>
+    </section>
+
+    <div class="v-section v-section--tight">
+      <div class="v-container wc-reg">
+
+        <!-- ===================== FORM ===================== -->
+        <form class="wc-reg__form" action="#success" method="post" novalidate aria-describedby="req-legend">
+          <div class="wc-reg__intro">
+            <p id="req-legend"><span class="v-label__req" aria-hidden="true">*</span> — обовʼязкові поля</p>
+            <p>Крок 1–4 · займає 3–5 хвилин</p>
+          </div>
+
+          <!-- 1. Tournament -->
+          <fieldset class="wc-step">
+            <legend><span class="wc-step__num" aria-hidden="true">1</span>Турнір</legend>
+            <div class="wc-step__body">
+              <fieldset class="wc-subfield">
+                <legend class="v-label">Етап <span class="v-label__req" aria-hidden="true">*</span></legend>
+                <div class="wc-options">
+                  <label class="wc-option">
+                    <input type="radio" name="tournament" value="27-4" checked required>
+                    <span class="wc-option__main">
+                      <span class="wc-option__title">27ЧУ · 4 етап</span>
+                      <span class="wc-option__meta">24–25.01.2027 · Дніпро, боулінг-центр «Січ Боул»</span>
+                      <span class="wc-option__note"><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Реєстрація відкрита</span>до 17.01.2027 · внесок 1 200 ₴</span>
+                    </span>
+                  </label>
+                  <label class="wc-option">
+                    <input type="radio" name="tournament" value="club-cup-2026">
+                    <span class="wc-option__main">
+                      <span class="wc-option__title">Кубок ВФСБ серед клубів</span>
+                      <span class="wc-option__meta">19–20.12.2026 · Запоріжжя · командний турнір</span>
+                      <span class="wc-option__note"><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Реєстрація відкрита</span>до 10.12.2026 · заявку подає клуб</span>
+                    </span>
+                  </label>
+                  <label class="wc-option">
+                    <input type="radio" name="tournament" value="27-5" disabled aria-describedby="t5-note">
+                    <span class="wc-option__main">
+                      <span class="wc-option__title">27ЧУ · 5 етап</span>
+                      <span class="wc-option__meta">21–22.02.2027 · Харків, «Спарта Боулінг»</span>
+                      <span class="wc-option__note" id="t5-note"><span class="v-badge"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Скоро</span>реєстрація з 20.12.2026</span>
+                    </span>
+                  </label>
+                  <label class="wc-option">
+                    <input type="radio" name="tournament" value="cup-2027" disabled aria-describedby="cup-note">
+                    <span class="wc-option__main">
+                      <span class="wc-option__title">Кубок України 2027</span>
+                      <span class="wc-option__meta">14–16.03.2027 · Київ, «Страйк Арена»</span>
+                      <span class="wc-option__note" id="cup-note"><span class="v-badge"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Скоро</span>реєстрація з 15.01.2027</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="wc-subfield">
+                <legend class="v-label">Група <span class="v-label__req" aria-hidden="true">*</span></legend>
+                <div class="v-segmented v-segmented--block" role="radiogroup" aria-label="Група">
+                  <label class="v-segmented__option"><input type="radio" name="group" value="men" checked required><span>Чоловіки</span></label>
+                  <label class="v-segmented__option"><input type="radio" name="group" value="women"><span>Жінки</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="wc-subfield">
+                <legend class="v-label">Вид програми</legend>
+                <p class="wc-included"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span><span><strong>Особистий залік</strong> — 6 ігор кваліфікації й фінал для найкращих. Входить у кожну заявку.</span></p>
+                <label class="v-check">
+                  <input type="checkbox" name="team" aria-describedby="team-hint">
+                  <span>Також граю в командному заліку (четвірки, 3 гри)</span>
+                </label>
+                <p class="v-hint" id="team-hint">Склад команди подає представник клубу до 20.01.2027. Командні ігри входять в особисту таблицю, але не в рейтинг.</p>
+              </fieldset>
+            </div>
+          </fieldset>
+
+          <!-- 2. Who registers -->
+          <fieldset class="wc-step">
+            <legend><span class="wc-step__num" aria-hidden="true">2</span>Хто подає заявку</legend>
+            <div class="wc-step__body">
+              <div class="v-segmented v-segmented--block" role="radiogroup" aria-label="Хто подає заявку">
+                <label class="v-segmented__option"><input type="radio" name="mode" value="self" checked data-mode-switch><span>Реєструю себе</span></label>
+                <label class="v-segmented__option"><input type="radio" name="mode" value="club" data-mode-switch><span>Я представник клубу</span></label>
+              </div>
+              <p class="v-hint">Представник клубу може додати кількох спортсменів в одну заявку. Облікового запису не потрібно.</p>
+
+              <div class="wc-step__body" data-mode-panel="club" hidden>
+                <p class="wc-step__sub">Представник клубу</p>
+                <div class="v-form-row v-form-row--2">
+                  <div class="v-field">
+                    <label class="v-label" for="rep-name">Прізвище та імʼя <span class="v-label__req" aria-hidden="true">*</span></label>
+                    <input class="v-input" id="rep-name" name="rep_name" autocomplete="name" required>
+                  </div>
+                  <div class="v-field">
+                    <label class="v-label" for="rep-club">Клуб <span class="v-label__req" aria-hidden="true">*</span></label>
+                    <div class="v-select-wrap">
+                      <select class="v-select" id="rep-club" name="rep_club" required>
+                        <option value="">Оберіть клуб</option>
+                        <option>«Галицький кегель», Івано-Франківськ</option>
+                        <option>«Дніпро Боул», Дніпро</option>
+                        <option>«Леви 300», Львів</option>
+                        <option>«Поділля», Вінниця</option>
+                        <option selected>«Слобожанщина», Харків</option>
+                        <option>«Страйк», Київ</option>
+                        <option>«Хортиця», Запоріжжя</option>
+                        <option>«Чорне море», Одеса</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="v-field">
+                    <div class="wc-label-row"><label class="v-label" for="rep-phone">Телефон <span class="v-label__req" aria-hidden="true">*</span></label><span class="wc-private"><span class="v-icon v-icon--lock" aria-hidden="true"></span>Не публікується</span></div>
+                    <input class="v-input" id="rep-phone" name="rep_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required>
+                  </div>
+                  <div class="v-field">
+                    <div class="wc-label-row"><label class="v-label" for="rep-email">Email <span class="v-label__req" aria-hidden="true">*</span></label><span class="wc-private"><span class="v-icon v-icon--lock" aria-hidden="true"></span>Не публікується</span></div>
+                    <input class="v-input" id="rep-email" name="rep_email" type="email" autocomplete="email" placeholder="name@gmail.com" required>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 3. Athlete -->
+          <fieldset class="wc-step">
+            <legend><span class="wc-step__num" aria-hidden="true">3</span><span data-athletes-title>Спортсмен</span></legend>
+            <div class="wc-step__body">
+              <p class="wc-privacy-note"><span class="v-icon v-icon--shield" aria-hidden="true"></span><span>На сайті публікуємо лише <strong>імʼя, прізвище, клуб і результати</strong>. Дату народження й контакти бачать тільки секретар і адміністратор федерації.</span></p>
+
+              <div class="wc-step__body" data-athlete="1">
+                <p class="wc-step__sub" data-mode-panel="club" hidden>Спортсмен 1</p>
+                <div class="v-form-row v-form-row--2">
+                  <div class="v-field">
+                    <label class="v-label" for="a1-surname">Прізвище <span class="v-label__req" aria-hidden="true">*</span></label>
+                    <input class="v-input" id="a1-surname" name="a1_surname" autocomplete="family-name" value="Ткаченко" required>
+                  </div>
+                  <div class="v-field">
+                    <label class="v-label" for="a1-name">Імʼя <span class="v-label__req" aria-hidden="true">*</span></label>
+                    <input class="v-input" id="a1-name" name="a1_name" autocomplete="given-name" value="Максим" required>
+                  </div>
+                </div>
+                <div class="v-field">
+                  <label class="v-label" for="a1-club">Клуб <span class="v-label__req" aria-hidden="true">*</span></label>
+                  <div class="v-select-wrap">
+                    <select class="v-select" id="a1-club" name="a1_club" aria-describedby="a1-club-hint" required>
+                      <option value="">Оберіть клуб</option>
+                      <option>Без клубу (особисто)</option>
+                      <option>«Галицький кегель», Івано-Франківськ</option>
+                      <option>«Дніпро Боул», Дніпро</option>
+                      <option>«Леви 300», Львів</option>
+                      <option>«Поділля», Вінниця</option>
+                      <option selected>«Слобожанщина», Харків</option>
+                      <option>«Страйк», Київ</option>
+                      <option>«Хортиця», Запоріжжя</option>
+                      <option>«Чорне море», Одеса</option>
+                    </select>
+                  </div>
+                  <p class="v-hint" id="a1-club-hint">Вашого клубу немає в списку? Оберіть «Без клубу» й напишіть назву в коментарі.</p>
+                </div>
+                <div class="v-field">
+                  <div class="wc-label-row"><label class="v-label" for="a1-bday">Дата народження <span class="v-label__req" aria-hidden="true">*</span></label><span class="wc-private"><span class="v-icon v-icon--lock" aria-hidden="true"></span>Не публікується</span></div>
+                  <input class="v-input wc-input-date" id="a1-bday" name="a1_bday" inputmode="numeric" autocomplete="bday" placeholder="ДД.ММ.РРРР" value="14.03.1996" aria-describedby="a1-bday-hint" required data-bday>
+                  <p class="v-hint" id="a1-bday-hint">Потрібна, щоб перевірити групу й чи потрібна згода батьків (до 18 років).</p>
+                </div>
+                <div class="v-form-row v-form-row--2">
+                  <div class="v-field">
+                    <div class="wc-label-row"><label class="v-label" for="a1-phone">Телефон <span class="v-label__req" aria-hidden="true">*</span></label><span class="wc-private"><span class="v-icon v-icon--lock" aria-hidden="true"></span>Не публікується</span></div>
+                    <input class="v-input" id="a1-phone" name="a1_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" value="+380 67 123 45 67" required>
+                  </div>
+                  <div class="v-field">
+                    <div class="wc-label-row"><label class="v-label" for="a1-email">Email <span class="v-label__req" aria-hidden="true">*</span></label><span class="wc-private"><span class="v-icon v-icon--lock" aria-hidden="true"></span>Не публікується</span></div>
+                    <input class="v-input" id="a1-email" name="a1_email" type="email" autocomplete="email" placeholder="name@gmail.com" aria-describedby="a1-email-hint" required>
+                    <p class="v-hint" id="a1-email-hint">Сюди надішлемо номер заявки й реквізити.</p>
+                  </div>
+                </div>
+
+                <!-- Junior: shown when the athlete is under 18 on the first tournament day -->
+                <div class="wc-guardian" data-guardian hidden>
+                  <p class="wc-guardian__title"><span class="v-icon v-icon--info" aria-hidden="true"></span>Спортсмену менше 18 років: потрібна згода батьків</p>
+                  <p class="v-small">Заявку юніора приймаємо лише зі згодою одного з батьків або законного представника. Його контакти теж не публікуються.</p>
+                  <div class="v-form-row v-form-row--2">
+                    <div class="v-field">
+                      <label class="v-label" for="g1-name">Прізвище та імʼя представника <span class="v-label__req" aria-hidden="true">*</span></label>
+                      <input class="v-input" id="g1-name" name="g1_name" autocomplete="off">
+                    </div>
+                    <div class="v-field">
+                      <label class="v-label" for="g1-phone">Телефон представника <span class="v-label__req" aria-hidden="true">*</span></label>
+                      <input class="v-input" id="g1-phone" name="g1_phone" type="tel" inputmode="tel" placeholder="+380 __ ___ __ __">
+                    </div>
+                  </div>
+                  <label class="v-check">
+                    <input type="checkbox" name="g1_consent">
+                    <span>Я батько, мати або законний представник і даю згоду на участь дитини в турнірі та на обробку її персональних даних <span class="v-label__req" aria-hidden="true">*</span></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Club representative: further athletes -->
+              <div class="wc-athlete-block" data-mode-panel="club" hidden>
+                <div class="wc-athlete-block__head">
+                  <p class="wc-athlete-block__title">Спортсмен 2</p>
+                  <button class="v-btn v-btn--ghost v-btn--sm" type="button"><span class="v-icon v-icon--x" aria-hidden="true"></span>Прибрати</button>
+                </div>
+                <div class="v-form-row v-form-row--2">
+                  <div class="v-field">
+                    <label class="v-label" for="a2-surname">Прізвище <span class="v-label__req" aria-hidden="true">*</span></label>
+                    <input class="v-input" id="a2-surname" name="a2_surname" value="Остапенко">
+                  </div>
+                  <div class="v-field">
+                    <label class="v-label" for="a2-name">Імʼя <span class="v-label__req" aria-hidden="true">*</span></label>
+                    <input class="v-input" id="a2-name" name="a2_name" value="Ілля">
+                  </div>
+                </div>
+                <p class="v-hint">Клуб, група й інші поля — як у спортсмена 1. Розгорніть, щоб змінити.</p>
+              </div>
+              <button class="v-btn v-btn--secondary" type="button" data-mode-panel="club" hidden><span class="v-icon v-icon--plus" aria-hidden="true"></span>Додати спортсмена</button>
+            </div>
+          </fieldset>
+
+          <!-- 4. Payment and consent -->
+          <fieldset class="wc-step">
+            <legend><span class="wc-step__num" aria-hidden="true">4</span>Оплата і згода</legend>
+            <div class="wc-step__body">
+              <div class="wc-bank">
+                <div class="wc-bank__fee">
+                  <span><span class="v-label">Стартовий внесок</span><br><span class="v-hint">за одного спортсмена, особистий залік</span></span>
+                  <strong>1 200 ₴</strong>
+                </div>
+                <p class="v-small">Онлайн-оплати поки немає. Оплатіть за реквізитами після подання заявки — ми надішлемо їх і на email. Адміністратор позначить оплату й підтвердить заявку, зазвичай протягом 2 робочих днів.</p>
+                <dl class="wc-bank__rows">
+                  <div><dt>Отримувач</dt><dd>ГО «Всеукраїнська федерація спортивного боулінгу»</dd></div>
+                  <div><dt>IBAN</dt><dd>UA00 0000 0000 0000 0000 0000 000</dd><button class="v-icon-btn" type="button" data-copy-value="UA000000000000000000000000000" aria-label="Копіювати IBAN"><span class="v-icon wc-icon--copy" aria-hidden="true"></span></button></div>
+                  <div><dt>Код ЄДРПОУ</dt><dd>00000000</dd><button class="v-icon-btn" type="button" data-copy-value="00000000" aria-label="Копіювати код ЄДРПОУ"><span class="v-icon wc-icon--copy" aria-hidden="true"></span></button></div>
+                  <div><dt>Призначення платежу</dt><dd>Стартовий внесок, 27ЧУ 4 етап, Ткаченко М., заявка № …</dd><button class="v-icon-btn" type="button" data-copy-value="Стартовий внесок, 27ЧУ 4 етап, Ткаченко М." aria-label="Копіювати призначення платежу"><span class="v-icon wc-icon--copy" aria-hidden="true"></span></button></div>
+                </dl>
+              </div>
+
+              <div class="v-field">
+                <label class="v-label" for="comment">Коментар для секретаря <span class="v-subtle">(необовʼязково)</span></label>
+                <textarea class="v-textarea" id="comment" name="comment" rows="3" placeholder="Наприклад: граю лівою рукою, прошу не ставити в першу зміну"></textarea>
+              </div>
+
+              <div class="v-stack v-stack--xs">
+                <label class="v-check">
+                  <input type="checkbox" name="consent_pd" required>
+                  <span>Даю згоду на обробку моїх персональних даних для участі в турнірі відповідно до <a class="v-link" href="federation.html#privacy">Політики конфіденційності</a> <span class="v-label__req" aria-hidden="true">*</span></span>
+                </label>
+                <label class="v-check">
+                  <input type="checkbox" name="consent_rules" required>
+                  <span>Я ознайомлений(-а) з <a class="v-link" href="federation.html#documents">Положенням 27ЧУ</a> <span class="v-label__req" aria-hidden="true">*</span></span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="wc-submit">
+            <button class="v-btn v-btn--accent v-btn--lg" type="submit">Надіслати заявку<span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></button>
+            <p class="wc-submit__note">Після надсилання ви отримаєте лист із номером заявки. Змінити дані можна, написавши на <a class="v-link" href="mailto:info@bowling.com.ua">info@bowling.com.ua</a>.</p>
+          </div>
+        </form>
+
+        <!-- ===================== SUMMARY ===================== -->
+        <aside class="wc-reg__aside" aria-labelledby="summary-title">
+          <div class="wc-summary">
+            <h2 id="summary-title" class="wc-summary__title">Ваша заявка</h2>
+            <dl class="wc-summary__list">
+              <div><dt>Турнір</dt><dd>27ЧУ · 4 етап</dd></div>
+              <div><dt>Дати</dt><dd>24–25.01.2027</dd></div>
+              <div><dt>Місце</dt><dd>Дніпро, боулінг-центр «Січ Боул»</dd></div>
+              <div><dt>Група</dt><dd>Чоловіки</dd></div>
+              <div><dt>Вид програми</dt><dd>Особистий залік</dd></div>
+              <div><dt>Внесок</dt><dd>1 200 ₴, за реквізитами</dd></div>
+            </dl>
+            <p class="wc-countdown"><strong>49</strong><span>днів до кінця реєстрації<br>до 17.01.2027, 23:59</span></p>
+            <div>
+              <p class="wc-step__sub" style="margin-bottom: var(--v-space-3)">Що буде далі</p>
+              <ol class="wc-next">
+                <li><div><p class="wc-next__title">Лист із номером заявки</p><p class="wc-next__text">Одразу після надсилання, разом із реквізитами.</p></div></li>
+                <li><div><p class="wc-next__title">Оплата до 17.01.2027</p><p class="wc-next__text">За реквізитами, з номером заявки в призначенні.</p></div></li>
+                <li><div><p class="wc-next__title">Підтвердження</p><p class="wc-next__text">Адміністратор перевіряє оплату — до 2 робочих днів.</p></div></li>
+                <li><div><p class="wc-next__title">Жеребкування 22.01.2027</p><p class="wc-next__text">Ваше імʼя в стартовому листі на сторінці турніру.</p></div></li>
+              </ol>
+            </div>
+            <a class="v-link-more" href="federation.html#documents"><span class="v-icon w-icon--file" aria-hidden="true"></span>Положення 27ЧУ · PDF, 1,4 МБ</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ===================== STATES (spec) ===================== -->
+    <section class="v-section wc-spec" aria-labelledby="states-title">
+      <div class="v-container">
+        <div class="wc-spec__head">
+          <p class="v-overline">Макет · стани форми</p>
+          <h2 id="states-title" class="v-h3">Помилки, юніор, успіх, закрита реєстрація</h2>
+          <p>Перевіряємо поле, коли користувач з нього виходить, і всю форму при надсиланні. Введене не стираємо. Після невдалого надсилання фокус переходить на підсумок помилок угорі. Режим представника клубу: <a class="v-link" href="registration.html?mode=club#main">registration.html?mode=club</a>.</p>
+        </div>
+        <div class="wc-spec__grid wc-spec__grid--wide">
+
+          <!-- A. Errors -->
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Помилки після натискання «Надіслати заявку»</p>
+            <div class="v-alert v-alert--error wc-error-summary" role="alert" tabindex="-1">
+              <span class="v-icon v-icon--alert-circle v-alert__icon" aria-hidden="true"></span>
+              <div class="v-alert__content">
+                <p class="v-alert__title">Заявку не надіслано: виправте 4 поля</p>
+                <ul>
+                  <li><a href="#e-surname">Прізвище: вкажіть прізвище</a></li>
+                  <li><a href="#e-bday">Дата народження: такої дати не існує</a></li>
+                  <li><a href="#e-phone">Телефон: номер неповний</a></li>
+                  <li><a href="#e-consent">Згода на обробку даних: без неї заявку не прийняти</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="wc-step">
+              <div class="wc-step__body">
+                <div class="v-form-row v-form-row--2">
+                  <div class="v-field">
+                    <label class="v-label" for="e-surname">Прізвище <span class="v-label__req" aria-hidden="true">*</span></label>
+                    <input class="v-input" id="e-surname" aria-invalid="true" aria-describedby="e-surname-err">
+                    <p class="v-error-text" id="e-surname-err"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Вкажіть прізвище, як у документі.</p>
+                  </div>
+                  <div class="v-field">
+                    <label class="v-label" for="e-name">Імʼя <span class="v-label__req" aria-hidden="true">*</span></label>
+                    <input class="v-input" id="e-name" value="Максим">
+                  </div>
+                </div>
+                <div class="v-field">
+                  <div class="wc-label-row"><label class="v-label" for="e-bday">Дата народження <span class="v-label__req" aria-hidden="true">*</span></label><span class="wc-private"><span class="v-icon v-icon--lock" aria-hidden="true"></span>Не публікується</span></div>
+                  <input class="v-input" id="e-bday" inputmode="numeric" value="31.02.1996" aria-invalid="true" aria-describedby="e-bday-err">
+                  <p class="v-error-text" id="e-bday-err"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Такої дати не існує. Введіть у форматі ДД.ММ.РРРР, наприклад 14.03.1996.</p>
+                </div>
+                <div class="v-field">
+                  <div class="wc-label-row"><label class="v-label" for="e-phone">Телефон <span class="v-label__req" aria-hidden="true">*</span></label><span class="wc-private"><span class="v-icon v-icon--lock" aria-hidden="true"></span>Не публікується</span></div>
+                  <input class="v-input" id="e-phone" type="tel" value="+380 67 123" aria-invalid="true" aria-describedby="e-phone-err">
+                  <p class="v-error-text" id="e-phone-err"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Номер неповний: потрібно 12 цифр разом із кодом країни, наприклад +380 67 123 45 67.</p>
+                </div>
+                <div class="v-field">
+                  <label class="v-check" style="padding-bottom:0">
+                    <input type="checkbox" id="e-consent" aria-invalid="true" aria-describedby="e-consent-err">
+                    <span>Даю згоду на обробку моїх персональних даних <span class="v-label__req" aria-hidden="true">*</span></span>
+                  </label>
+                  <p class="v-error-text" id="e-consent-err"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Без згоди ми не можемо прийняти заявку: дані потрібні секретарю для стартового листа.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- B. Junior -->
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Юніор: з датою народження після 24.01.2009 зʼявляється згода батьків</p>
+            <div class="wc-step">
+              <div class="wc-step__body">
+                <div class="v-field">
+                  <div class="wc-label-row"><label class="v-label" for="j-bday">Дата народження <span class="v-label__req" aria-hidden="true">*</span></label><span class="wc-private"><span class="v-icon v-icon--lock" aria-hidden="true"></span>Не публікується</span></div>
+                  <input class="v-input" id="j-bday" inputmode="numeric" value="14.05.2011">
+                </div>
+                <div class="wc-guardian">
+                  <p class="wc-guardian__title"><span class="v-icon v-icon--info" aria-hidden="true"></span>Спортсмену менше 18 років: потрібна згода батьків</p>
+                  <p class="v-small">Заявку юніора приймаємо лише зі згодою одного з батьків або законного представника. Його контакти теж не публікуються.</p>
+                  <div class="v-field">
+                    <label class="v-label" for="j-g-name">Прізвище та імʼя представника <span class="v-label__req" aria-hidden="true">*</span></label>
+                    <input class="v-input" id="j-g-name" value="Ковальчук Оксана">
+                  </div>
+                  <div class="v-field">
+                    <label class="v-label" for="j-g-phone">Телефон представника <span class="v-label__req" aria-hidden="true">*</span></label>
+                    <input class="v-input" id="j-g-phone" type="tel" value="+380 50 765 43 21">
+                  </div>
+                  <label class="v-check">
+                    <input type="checkbox" checked>
+                    <span>Я батько, мати або законний представник і даю згоду на участь дитини в турнірі та на обробку її персональних даних <span class="v-label__req" aria-hidden="true">*</span></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <p class="wc-spec__caption v-mt-6">Повторна заявка (перевірка на сервері)</p>
+            <div class="v-alert v-alert--warning" role="status">
+              <span class="v-icon v-icon--alert-triangle v-alert__icon" aria-hidden="true"></span>
+              <div class="v-alert__content">
+                <p class="v-alert__title">Максим Ткаченко вже має заявку на 4 етап</p>
+                <p class="v-alert__text">Заявка № 4-0098 від 21.11.2026, оплату підтверджено. Повторна не потрібна. Щоб змінити дані, напишіть на info@bowling.com.ua.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- C. Success -->
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Заявку надіслано</p>
+            <div class="wc-success" id="success" tabindex="-1">
+              <div class="wc-success__head">
+                <span class="wc-success__icon" aria-hidden="true"><span class="v-icon v-icon--check"></span></span>
+                <h3 class="v-h3">Заявку надіслано</h3>
+                <p>Максим Ткаченко · «Слобожанщина» · 27ЧУ · 4 етап · чоловіки</p>
+                <p class="wc-success__id">Номер заявки <strong>4-0127</strong> <span class="v-badge v-badge--pending"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Очікує оплати</span></p>
+              </div>
+              <ol class="wc-next">
+                <li class="is-done"><span class="v-icon v-icon--check wc-next__check" aria-hidden="true"></span><div><p class="wc-next__title">Лист уже надіслано <span class="v-sr-only">(виконано)</span></p><p class="wc-next__text">Номер заявки й реквізити — на m•••••••@gmail.com. Немає листа за 10 хвилин? Перевірте «Спам».</p></div></li>
+                <li><div><p class="wc-next__title">Оплатіть 1 200 ₴ до 17.01.2027</p><p class="wc-next__text">За реквізитами з листа. У призначенні платежу вкажіть номер 4-0127.</p></div></li>
+                <li><div><p class="wc-next__title">Адміністратор підтвердить заявку</p><p class="wc-next__text">Зазвичай протягом 2 робочих днів після оплати. Надішлемо лист «Заявку підтверджено».</p></div></li>
+                <li><div><p class="wc-next__title">Жеребкування 22.01.2027</p><p class="wc-next__text">Ваше імʼя зʼявиться в списку учасників і стартовому листі на сторінці турніру.</p></div></li>
+              </ol>
+              <div class="v-cluster">
+                <a class="v-btn v-btn--primary" href="tournament.html">Сторінка турніру</a>
+                <a class="v-btn v-btn--secondary" href="registration.html">Ще одна заявка</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- D. Closed -->
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Реєстрацію закрито</p>
+            <div class="v-empty">
+              <span class="wc-success__icon" style="background: var(--v-color-surface-sunken); color: var(--v-color-text-muted)" aria-hidden="true"><span class="v-icon v-icon--lock"></span></span>
+              <p class="v-empty__title">Реєстрацію на 4 етап закрито</p>
+              <p class="v-empty__text">Заявки приймали до 17.01.2027, 23:59. Учасників — 50, стартовий лист опубліковано 22.01.2027. Наступна реєстрація — на 5 етап, вона вже відкрита.</p>
+              <div class="v-empty__actions">
+                <a class="v-btn v-btn--secondary" href="tournament.html">Стартовий лист</a>
+                <a class="v-btn v-btn--ghost" href="calendar.html">Календар</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- shell:footer -->
+  <footer class="v-footer v-lanes w-footer">
+    <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="v-container">
+      <div class="w-footer__grid">
+        <div class="w-footer__brand">
+          <a class="w-footer__badge" href="index.html"><img src="../brand/vfsb-badge-inverse.svg" width="88" height="88" alt="ВФСБ: на головну"></a>
+          <p class="w-footer__name">Всеукраїнська федерація спортивного боулінгу</p>
+          <p class="w-footer__about v-footer__muted v-small">Чемпіонати України, офіційний рейтинг спортсменів і клуби з усієї країни. Працюємо з 2005 року.</p>
+        </div>
+        <nav aria-labelledby="ft-competitions">
+          <p class="v-footer__title" id="ft-competitions">Змагання</p>
+          <ul class="v-footer__links">
+            <li><a href="calendar.html">Календар</a></li>
+            <li><a href="tournament.html">Результати</a></li>
+            <li><a href="rating.html">Рейтинг</a></li>
+            <li><a href="clubs.html">Клуби</a></li>
+            <li><a href="registration.html">Заявка на турнір</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="ft-federation">
+          <p class="v-footer__title" id="ft-federation">Федерація</p>
+          <ul class="v-footer__links">
+            <li><a href="news.html">Новини</a></li>
+            <li><a href="gallery.html">Фото</a></li>
+            <li><a href="federation.html">Про федерацію</a></li>
+            <li><a href="federation.html#documents">Документи й положення</a></li>
+          </ul>
+        </nav>
+        <div class="w-footer__contacts">
+          <p class="v-footer__title">Контакти</p>
+          <a class="w-footer__mail" href="mailto:info@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>info@bowling.com.ua</a>
+          <p class="v-footer__muted v-small">Київ, Україна</p>
+          <ul class="w-social" aria-label="Ми в соцмережах">
+            <li><a href="#" aria-label="Facebook"><span class="v-icon w-icon--facebook" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Instagram"><span class="v-icon w-icon--instagram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Telegram"><span class="v-icon w-icon--telegram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="YouTube"><span class="v-icon w-icon--youtube" aria-hidden="true"></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="v-footer__bottom">
+        <span>© ВФСБ 2005–2026</span>
+        <a href="federation.html#privacy">Політика конфіденційності</a>
+        <span>Шрифт e-Ukraine, <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a></span>
+      </div>
+    </div>
+  </footer>
+  <!-- /shell:footer -->
+
+  <div class="v-toast-region" role="status" aria-live="polite" id="toasts"></div>
+
+  <script>
+    (function () {
+      /* 1. Who registers: self / club representative */
+      var panels = document.querySelectorAll('[data-mode-panel="club"]');
+      var title = document.querySelector('[data-athletes-title]');
+      function setMode(mode) {
+        panels.forEach(function (p) { p.hidden = mode !== 'club'; });
+        title.textContent = mode === 'club' ? 'Спортсмени' : 'Спортсмен';
+      }
+      document.querySelectorAll('[data-mode-switch]').forEach(function (r) {
+        r.addEventListener('change', function () { if (r.checked) setMode(r.value); });
+      });
+      if (/[?&]mode=club\b/.test(location.search)) {
+        document.querySelector('[data-mode-switch][value="club"]').checked = true;
+        setMode('club');
+      }
+
+      /* 2. Junior: under 18 on the first tournament day (24.01.2027) -> guardian consent */
+      var START = new Date(2027, 0, 24);
+      document.querySelectorAll('[data-bday]').forEach(function (input) {
+        var box = input.closest('[data-athlete]').querySelector('[data-guardian]');
+        function check() {
+          var m = input.value.trim().match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+          if (!m) { box.hidden = true; return; }
+          var d = new Date(+m[3], +m[2] - 1, +m[1]);
+          var adult = new Date(d.getFullYear() + 18, d.getMonth(), d.getDate());
+          box.hidden = adult <= START;
+          box.querySelectorAll('input').forEach(function (i) { i.required = !box.hidden; });
+        }
+        input.addEventListener('blur', check);
+        check();
+      });
+
+      /* 3. Copy bank details */
+      var region = document.getElementById('toasts');
+      document.querySelectorAll('[data-copy-value]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy-value');
+          var done = function () {
+            region.innerHTML = '<div class="v-toast v-toast--success"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span><p class="v-toast__text">' + btn.getAttribute('aria-label').replace('Копіювати', 'Скопійовано:') + '</p></div>';
+            clearTimeout(region.t); region.t = setTimeout(function () { region.innerHTML = ''; }, 5000);
+          };
+          if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, done);
+          else done();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

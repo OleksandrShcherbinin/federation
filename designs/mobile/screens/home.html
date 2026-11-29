@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Головна · застосунок ВФСБ</title>
+<link rel="stylesheet" href="../../tokens/fonts.css">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../assets/vfsb.css">
+<link rel="stylesheet" href="../app.css">
+<script src="../../assets/mockup.js"></script>
+<script src="../app.js"></script>
+</head>
+<body class="m-app">
+<a class="m-back-to-index" href="../index.html"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span>Усі екрани</a>
+
+<div class="m-screen">
+  <div class="m-statusbar" aria-hidden="true"><span>14:30</span><span class="m-statusbar__icons"><i class="m-sb-signal"></i><i class="m-sb-wifi"></i><i class="m-sb-battery"></i></span></div>
+
+  <header class="m-top">
+    <div class="m-brandbar">
+      <a class="m-brandbar__brand" href="#" aria-label="ВФСБ, головна">
+        <img src="../../brand/vfsb-mark.svg" alt="" width="36" height="36">
+        <span class="m-brandbar__word">ВФСБ<span class="m-brandbar__season">27ЧУ · сезон 2026–27</span></span>
+      </a>
+      <a class="v-icon-btn m-badge-btn" href="notifications.html" aria-label="Сповіщення, 2 нових" style="color: var(--v-color-text)">
+        <span class="v-icon m-icon--bell" aria-hidden="true"></span>
+        <span class="m-badge-btn__count" aria-hidden="true">2</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="m-scroll">
+    <!-- Live tournament -->
+    <section class="m-livecard" aria-labelledby="live-title">
+      <div class="m-livecard__media" style="--m-media-pos: 50% 22%">
+        <img src="../../assets/photos/athlete-04.webp" alt="" width="1000" height="1500">
+        <div class="m-livecard__top">
+          <span class="v-badge v-badge--live v-badge--slant v-badge--lg"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+          <div class="v-speed m-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="m-livecard__head">
+          <h2 class="m-livecard__title" id="live-title">27ЧУ · 3 етап</h2>
+          <p class="m-livecard__venue">Київ · «Страйк Арена» · 28–30.11.2026</p>
+        </div>
+      </div>
+      <div class="m-livecard__body">
+        <p class="m-livecard__progress-label"><span>Кваліфікація · гра 4 з 6</span><span>фінал 30.11</span></p>
+        <div class="m-games-progress" role="img" aria-label="Зіграно 3 гри, триває гра 4 з 6"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-now"></i><i></i><i></i></div>
+
+        <ul class="m-livecard__list" role="list" aria-label="Ваші спортсмени на цьому етапі">
+          <li><a class="m-livecard__row" href="athlete.html" aria-label="Олександр Коваленко, «Страйк», чоловіки: 2 місце, сума 912, гра 4 — 244">
+            <span class="m-livecard__place is-silver">2</span>
+            <span><span class="m-livecard__name">Олександр Коваленко</span><span class="m-livecard__sub">«Страйк» · чоловіки</span></span>
+            <span class="m-livecard__total">912<small>сума</small></span>
+          </a></li>
+          <li><a class="m-livecard__row" href="athlete.html" aria-label="Андрій Мельник, «Чорне море», чоловіки: 3 місце, сума 897">
+            <span class="m-livecard__place is-bronze">3</span>
+            <span><span class="m-livecard__name">Андрій Мельник</span><span class="m-livecard__sub">«Чорне море» · чоловіки</span></span>
+            <span class="m-livecard__total">897<small>сума</small></span>
+          </a></li>
+          <li><a class="m-livecard__row" href="athlete.html" aria-label="Олена Гнатюк, «Страйк», жінки: 1 місце, сума 869">
+            <span class="m-livecard__place is-gold">1</span>
+            <span><span class="m-livecard__name">Олена Гнатюк</span><span class="m-livecard__sub">«Страйк» · жінки</span></span>
+            <span class="m-livecard__total">869<small>сума</small></span>
+          </a></li>
+        </ul>
+
+        <div class="m-livecard__foot">
+          <a class="v-btn v-btn--accent" href="live.html">Дивитися наживо <span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a>
+          <span class="m-livecard__updated"><span class="v-icon v-icon--clock" aria-hidden="true"></span><span class="v-sr-only">Оновлено о</span><time datetime="2026-11-29T14:30">14:30</time></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming -->
+    <section class="m-section" aria-labelledby="up-title">
+      <div class="m-section__head">
+        <h2 class="m-section__title" id="up-title">Найближчі турніри</h2>
+        <a class="m-section__more" href="calendar.html">Календар<span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+      </div>
+      <div class="m-hscroll">
+        <a class="m-card m-upcoming" href="calendar.html">
+          <span class="v-date" aria-hidden="true"><span class="v-date__day">24</span><span class="v-date__month">січ</span></span>
+          <span>
+            <span class="v-badge v-badge--info">Реєстрація до 10.01</span>
+            <span class="m-upcoming__title" style="display:block">27ЧУ · 4 етап</span>
+            <span class="m-meta" style="margin-top:4px"><span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Дніпро</span></span>
+          </span>
+        </a>
+        <a class="m-card m-upcoming" href="calendar.html">
+          <span class="v-date" aria-hidden="true"><span class="v-date__day">21</span><span class="v-date__month">лют</span></span>
+          <span>
+            <span class="v-badge v-badge--outline">Заплановано</span>
+            <span class="m-upcoming__title" style="display:block">27ЧУ · 5 етап</span>
+            <span class="m-meta" style="margin-top:4px"><span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Харків</span></span>
+          </span>
+        </a>
+        <a class="m-card m-upcoming" href="calendar.html">
+          <span class="v-date" aria-hidden="true"><span class="v-date__day">14</span><span class="v-date__month">бер</span></span>
+          <span>
+            <span class="v-badge v-badge--outline">Заплановано</span>
+            <span class="m-upcoming__title" style="display:block">Кубок України 2027</span>
+            <span class="m-meta" style="margin-top:4px"><span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Київ</span></span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Rating leaders -->
+    <section class="m-section" aria-labelledby="lead-title">
+      <div class="m-section__head">
+        <h2 class="m-section__title" id="lead-title">Лідери рейтингу</h2>
+        <a class="m-section__more" href="rating.html">Увесь<span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+      </div>
+      <div class="m-card m-leaders">
+        <div class="m-leaders__seg">
+          <div class="v-segmented v-segmented--block" role="radiogroup" aria-label="Група рейтингу" data-panels="leaders">
+            <label class="v-segmented__option"><input type="radio" name="lg" value="men" checked><span>Чоловіки</span></label>
+            <label class="v-segmented__option"><input type="radio" name="lg" value="women"><span>Жінки</span></label>
+          </div>
+        </div>
+        <div data-panel-of="leaders" data-panel="men">
+          <a class="m-leader" href="athlete.html" aria-label="1 місце, золото. Олександр Коваленко, «Страйк». 68 очок. Піднявся на 1">
+            <span class="v-medal v-medal--gold" aria-hidden="true">1</span>
+            <span class="v-avatar" aria-hidden="true">ОК</span>
+            <span><span class="m-row__name">Олександр Коваленко<span class="m-fav" aria-hidden="true"><span class="v-icon m-icon--star-fill"></span></span></span><span class="m-row__club">«Страйк» · <span class="v-delta v-delta--up">1</span></span></span>
+            <span class="m-leader__pts">68<small>очок</small></span>
+          </a>
+          <a class="m-leader" href="athlete.html" aria-label="2 місце, срібло. Андрій Мельник, «Чорне море». 66 очок. Піднявся на 2">
+            <span class="v-medal v-medal--silver" aria-hidden="true">2</span>
+            <span class="v-avatar" aria-hidden="true">АМ</span>
+            <span><span class="m-row__name">Андрій Мельник<span class="m-fav" aria-hidden="true"><span class="v-icon m-icon--star-fill"></span></span></span><span class="m-row__club">«Чорне море» · <span class="v-delta v-delta--up">2</span></span></span>
+            <span class="m-leader__pts">66<small>очок</small></span>
+          </a>
+          <a class="m-leader" href="athlete.html" aria-label="3 місце, бронза. Дмитро Шевчук, «Леви 300». 63 очки. Опустився на 2">
+            <span class="v-medal v-medal--bronze" aria-hidden="true">3</span>
+            <span class="v-avatar" aria-hidden="true">ДШ</span>
+            <span><span class="m-row__name">Дмитро Шевчук</span><span class="m-row__club">«Леви 300» · <span class="v-delta v-delta--down">2</span></span></span>
+            <span class="m-leader__pts">63<small>очки</small></span>
+          </a>
+        </div>
+        <div data-panel-of="leaders" data-panel="women" hidden>
+          <a class="m-leader" href="athlete.html" aria-label="1 місце, золото. Олена Гнатюк, «Страйк». 70 очок">
+            <span class="v-medal v-medal--gold" aria-hidden="true">1</span>
+            <span class="v-avatar" aria-hidden="true">ОГ</span>
+            <span><span class="m-row__name">Олена Гнатюк<span class="m-fav" aria-hidden="true"><span class="v-icon m-icon--star-fill"></span></span></span><span class="m-row__club">«Страйк» · <span class="v-delta v-delta--same">0</span></span></span>
+            <span class="m-leader__pts">70<small>очок</small></span>
+          </a>
+          <a class="m-leader" href="athlete.html" aria-label="2 місце, срібло. Ірина Савчук, «Леви 300». 68 очок">
+            <span class="v-medal v-medal--silver" aria-hidden="true">2</span>
+            <span class="v-avatar" aria-hidden="true">ІС</span>
+            <span><span class="m-row__name">Ірина Савчук</span><span class="m-row__club">«Леви 300» · <span class="v-delta v-delta--up">1</span></span></span>
+            <span class="m-leader__pts">68<small>очок</small></span>
+          </a>
+          <a class="m-leader" href="athlete.html" aria-label="3 місце, бронза. Наталія Марченко, «Чорне море». 64 очки">
+            <span class="v-medal v-medal--bronze" aria-hidden="true">3</span>
+            <span class="v-avatar" aria-hidden="true">НМ</span>
+            <span><span class="m-row__name">Наталія Марченко</span><span class="m-row__club">«Чорне море» · <span class="v-delta v-delta--down">1</span></span></span>
+            <span class="m-leader__pts">64<small>очки</small></span>
+          </a>
+        </div>
+        <p class="m-leaders__foot"><span class="v-badge v-badge--final"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційно</span>після 2 етапу з 7 · 27.10.2026</p>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section class="m-section" aria-labelledby="news-title">
+      <div class="m-section__head">
+        <h2 class="m-section__title" id="news-title">Новини</h2>
+        <a class="m-section__more" href="#">Усі<span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+      </div>
+      <div class="m-card" style="margin-inline: var(--m-gutter)">
+        <a class="m-news" href="#">
+          <span>
+            <span class="m-kicker" style="display:block">Чемпіонат України</span>
+            <span class="m-news__title" style="display:block">3 етап стартував у Києві: 56 спортсменів на 16 доріжках</span>
+            <span class="m-news__date" style="display:block">28.11.2026</span>
+          </span>
+          <span class="m-news__img" style="--m-media-pos: 50% 30%"><img src="../../assets/photos/athlete-03.webp" alt="" width="1000" height="1497" loading="lazy"></span>
+        </a>
+        <a class="m-news" href="#">
+          <span>
+            <span class="m-kicker" style="display:block">Календар</span>
+            <span class="m-news__title" style="display:block">Відкрито реєстрацію на 4 етап у Дніпрі</span>
+            <span class="m-news__date" style="display:block">20.11.2026</span>
+          </span>
+          <span class="m-news__img" style="--m-media-pos: 50% 30%"><img src="../../assets/photos/athlete-06.webp" alt="" width="1000" height="1497" loading="lazy"></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="v-bottom-nav v-bottom-nav--static m-tabbar" aria-label="Розділи застосунку">
+    <a class="v-bottom-nav__item" href="home.html" aria-current="page"><span class="v-icon v-icon--home m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--home-fill m-tab-icon--fill" aria-hidden="true"></span>Головна</a>
+    <a class="v-bottom-nav__item" href="calendar.html"><span class="v-icon v-icon--calendar m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--calendar-fill m-tab-icon--fill" aria-hidden="true"></span>Турніри<span class="m-tab-live" aria-hidden="true"></span><span class="v-sr-only">, триває турнір</span></a>
+    <a class="v-bottom-nav__item" href="rating.html"><span class="v-icon m-icon--podium m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--podium-fill m-tab-icon--fill" aria-hidden="true"></span>Рейтинг</a>
+    <a class="v-bottom-nav__item" href="#"><span class="v-icon m-icon--star m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--star-fill m-tab-icon--fill" aria-hidden="true"></span>Обране</a>
+    <a class="v-bottom-nav__item" href="profile.html"><span class="v-icon v-icon--user m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--user-fill m-tab-icon--fill" aria-hidden="true"></span>Профіль</a>
+  </nav>
+  <div class="m-home-indicator" aria-hidden="true"></div>
+</div>
+</body>
+</html>

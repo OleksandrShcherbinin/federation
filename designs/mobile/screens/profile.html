@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Профіль · застосунок ВФСБ</title>
+<link rel="stylesheet" href="../../tokens/fonts.css">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../assets/vfsb.css">
+<link rel="stylesheet" href="../app.css">
+<script src="../../assets/mockup.js"></script>
+<script src="../app.js"></script>
+</head>
+<body class="m-app">
+<a class="m-back-to-index" href="../index.html"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span>Усі екрани</a>
+
+<div class="m-screen">
+  <div class="m-statusbar" aria-hidden="true"><span>14:30</span><span class="m-statusbar__icons"><i class="m-sb-signal"></i><i class="m-sb-wifi"></i><i class="m-sb-battery"></i></span></div>
+
+  <header class="m-top">
+    <div class="m-largetitle" style="padding-top: 8px"><h1 id="p-title">Профіль</h1></div>
+  </header>
+
+  <main class="m-scroll" aria-labelledby="p-title">
+    <div class="m-notice" style="margin-top: 4px">
+      <span class="m-notice__icon"><span class="v-icon v-icon--user" aria-hidden="true"></span></span>
+      <div>
+        <p class="m-notice__title">Вхід для спортсменів — згодом</p>
+        <p class="m-notice__text">Поки що застосунок працює без акаунта: обране й налаштування зберігаються на цьому пристрої.</p>
+      </div>
+    </div>
+
+    <h2 class="m-group-label">Обране</h2>
+    <div class="m-group">
+      <ul class="m-list" role="list">
+          <li><a class="m-li" href="onboarding.html"><span class="m-li__icon m-li__icon--yellow"><span class="v-icon m-icon--star-fill" aria-hidden="true"></span></span><span><span class="m-li__label">Спортсмени</span></span><span class="m-li__value">3<span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></span></a></li>
+          <li><a class="m-li" href="onboarding.html"><span class="m-li__icon m-li__icon--"><span class="v-icon m-icon--users" aria-hidden="true"></span></span><span><span class="m-li__label">Клуби</span></span><span class="m-li__value">1<span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></span></a></li>
+      </ul>
+    </div>
+
+    <h2 class="m-group-label">Оформлення</h2>
+    <div class="m-group">
+      <ul class="m-list" role="list">
+        <li><div class="m-li m-li--block" style="row-gap: 10px; padding-bottom: 12px">
+          <span class="m-li__icon m-li__icon--night"><span class="v-icon m-icon--moon-fill" aria-hidden="true"></span></span>
+          <span class="m-li__label" id="theme-l">Тема</span>
+          <div class="m-li__wide v-segmented v-segmented--block m-seg-inline" role="radiogroup" aria-labelledby="theme-l">
+            <label class="v-segmented__option"><input type="radio" name="theme" value="auto" data-theme-choice checked><span>Авто</span></label>
+            <label class="v-segmented__option"><input type="radio" name="theme" value="light" data-theme-choice><span>Світла</span></label>
+            <label class="v-segmented__option"><input type="radio" name="theme" value="dark" data-theme-choice><span>Темна</span></label>
+          </div>
+        </div></li>
+          <li><a class="m-li" href="#"><span class="m-li__icon m-li__icon--sky"><span class="v-icon m-icon--text-size" aria-hidden="true"></span></span><span><span class="m-li__label">Розмір тексту</span></span><span class="m-li__value">Як у системі<span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></span></a></li>
+          <li><a class="m-li" href="#"><span class="m-li__icon m-li__icon--green"><span class="v-icon m-icon--globe" aria-hidden="true"></span></span><span><span class="m-li__label">Мова</span></span><span class="m-li__value">Українська<span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></span></a></li>
+      </ul>
+    </div>
+    <p class="m-group-note">«Авто» перемикає світлу й темну тему разом із системою.</p>
+
+    <h2 class="m-group-label">Сповіщення</h2>
+    <div class="m-group">
+      <ul class="m-list" role="list">
+          <li><a class="m-li" href="notifications.html?tab=settings"><span class="m-li__icon m-li__icon--red"><span class="v-icon m-icon--bell-fill" aria-hidden="true"></span></span><span><span class="m-li__label">Сповіщення</span></span><span class="m-li__value">Увімкнено<span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></span></a></li>
+      </ul>
+    </div>
+
+    <h2 class="m-group-label">Федерація</h2>
+    <div class="m-group">
+      <ul class="m-list" role="list">
+          <li><a class="m-li" href="#"><span class="m-li__icon m-li__icon--"><span class="v-icon v-icon--shield" aria-hidden="true"></span></span><span><span class="m-li__label">Про ВФСБ</span></span><span class="m-li__value"><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></span></a></li>
+          <li><a class="m-li" href="#"><span class="m-li__icon m-li__icon--"><span class="v-icon m-icon--doc" aria-hidden="true"></span></span><span><span class="m-li__label">Положення про рейтинг</span></span><span class="m-li__value"><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></span></a></li>
+          <li><a class="m-li" href="#"><span class="m-li__icon m-li__icon--"><span class="v-icon m-icon--globe" aria-hidden="true"></span></span><span><span class="m-li__label">Сайт bowling.com.ua</span><span class="v-sr-only"> (відкриється в браузері)</span></span><span class="m-li__value"><span class="v-icon m-icon--external" aria-hidden="true"></span></span></a></li>
+          <li><a class="m-li" href="#"><span class="m-li__icon m-li__icon--"><span class="v-icon m-icon--mail" aria-hidden="true"></span></span><span><span class="m-li__label">Написати федерації</span><span class="v-sr-only"> (відкриється в браузері)</span></span><span class="m-li__value"><span class="v-icon m-icon--external" aria-hidden="true"></span></span></a></li>
+      </ul>
+    </div>
+
+    <h2 class="m-group-label">Застосунок</h2>
+    <div class="m-group">
+      <ul class="m-list" role="list">
+          <li><a class="m-li" href="#"><span class="m-li__icon m-li__icon--grey"><span class="v-icon v-icon--lock" aria-hidden="true"></span></span><span><span class="m-li__label">Конфіденційність</span></span><span class="m-li__value"><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></span></a></li>
+          <li><a class="m-li" href="#"><span class="m-li__icon m-li__icon--grey"><span class="v-icon v-icon--info" aria-hidden="true"></span></span><span><span class="m-li__label">Про застосунок</span></span><span class="m-li__value">1.0.0<span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></span></a></li>
+      </ul>
+    </div>
+
+    <div class="m-credit">
+      <img src="../../brand/vfsb-mark.svg" alt="" width="44" height="44">
+      <p><b>Всеукраїнська федерація спортивного боулінгу</b><br>Офіційний застосунок · з 2005 року</p>
+      <p style="margin-top: 8px">Шрифти e-Ukraine та e-Ukraine Head, Мінцифри України, ліцензія CC BY 4.0</p>
+    </div>
+  </main>
+
+  <nav class="v-bottom-nav v-bottom-nav--static m-tabbar" aria-label="Розділи застосунку">
+    <a class="v-bottom-nav__item" href="home.html"><span class="v-icon v-icon--home m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--home-fill m-tab-icon--fill" aria-hidden="true"></span>Головна</a>
+    <a class="v-bottom-nav__item" href="calendar.html"><span class="v-icon v-icon--calendar m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--calendar-fill m-tab-icon--fill" aria-hidden="true"></span>Турніри<span class="m-tab-live" aria-hidden="true"></span><span class="v-sr-only">, триває турнір</span></a>
+    <a class="v-bottom-nav__item" href="rating.html"><span class="v-icon m-icon--podium m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--podium-fill m-tab-icon--fill" aria-hidden="true"></span>Рейтинг</a>
+    <a class="v-bottom-nav__item" href="#"><span class="v-icon m-icon--star m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--star-fill m-tab-icon--fill" aria-hidden="true"></span>Обране</a>
+    <a class="v-bottom-nav__item" href="profile.html" aria-current="page"><span class="v-icon v-icon--user m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--user-fill m-tab-icon--fill" aria-hidden="true"></span>Профіль</a>
+  </nav>
+  <div class="m-home-indicator" aria-hidden="true"></div>
+</div>
+</body>
+</html>

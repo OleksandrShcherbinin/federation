@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Календар змагань 2026–27 · ВФСБ</title>
+  <meta name="description" content="Календар турнірів Всеукраїнської федерації спортивного боулінгу на сезон 2026–27: етапи Чемпіонату України, кубки, міжнародні старти, реєстрація.">
+  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens/fonts.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../assets/vfsb.css">
+  <link rel="stylesheet" href="web.css">
+  <script src="../assets/mockup.js"></script>
+  <script src="web.js" defer></script>
+</head>
+<body>
+  <a class="v-skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- =====================================================================
+       SITE HEADER (shared shell, identical on every public page).
+       Set aria-current="page" on the nav + menu link of the current section.
+       ===================================================================== -->
+  <header class="v-header w-header">
+    <div class="v-container v-header__inner w-header__inner">
+      <a class="w-logo-link" href="index.html">
+        <img class="w-logo" src="../brand/vfsb-lockup-compact-inverse.svg" width="345" height="120" alt="ВФСБ, Всеукраїнська федерація спортивного боулінгу: на головну">
+      </a>
+
+      <!-- Desktop navigation (from 1280 px) -->
+      <nav class="v-nav w-nav" aria-label="Основні розділи">
+        <a class="v-nav__link" href="calendar.html" aria-current="page">Календар</a>
+        <a class="v-nav__link" href="tournament.html">Результати</a>
+        <a class="v-nav__link" href="rating.html">Рейтинг</a>
+        <a class="v-nav__link" href="clubs.html">Клуби</a>
+        <a class="v-nav__link" href="news.html">Новини</a>
+        <a class="v-nav__link" href="gallery.html">Фото</a>
+        <a class="v-nav__link" href="federation.html">Федерація</a>
+      </nav>
+
+      <div class="v-header__actions w-header__actions">
+        <!-- Live pill: shown only while a tournament is live; stays visible on phones -->
+        <a class="w-live" href="tournament.html">
+          <span class="w-live__badge"><span class="v-live-dot" aria-hidden="true"></span>Наживо<span class="w-live__sep" aria-hidden="true">·</span>3 етап</span><span class="v-sr-only">: результати 27-го Чемпіонату України</span>
+        </a>
+        <div class="v-lang w-header__lang" role="group" aria-label="Мова сайту">
+          <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+          <a href="#" lang="en" hreflang="en">ENG</a>
+        </div>
+        <a class="v-btn v-btn--accent v-btn--sm w-header__cta" href="registration.html">Заявка на турнір</a>
+
+        <!-- Burger + full-screen menu (below 1280 px). <details> works without JS. -->
+        <details class="v-menu w-menu">
+          <summary class="v-burger" aria-label="Меню">
+            <span class="v-icon v-icon--menu" aria-hidden="true"></span>
+            <span class="v-icon v-icon--x" aria-hidden="true"></span>
+          </summary>
+          <div class="v-menu__panel w-menu__panel">
+            <a class="w-menu__live" href="tournament.html">
+              <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+              <strong>27ЧУ · 3 етап · Київ</strong>
+              <span class="v-small">Кваліфікація · гра 4 з 6</span>
+              <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span>
+            </a>
+            <nav aria-label="Основні розділи (меню)">
+            <a class="v-menu__link" href="calendar.html" aria-current="page">Календар <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="tournament.html">Результати <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="rating.html">Рейтинг <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="clubs.html">Клуби <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="news.html">Новини <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="gallery.html">Фото <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="federation.html">Федерація <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            </nav>
+            <div class="w-menu__foot">
+              <a class="v-btn v-btn--accent v-btn--lg v-btn--block" href="registration.html">Заявка на турнір</a>
+              <div class="v-lang" role="group" aria-label="Мова сайту">
+                <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+                <a href="#" lang="en" hreflang="en">ENG</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- ======================= END SITE HEADER ======================= -->
+
+  <main id="main" tabindex="-1" class="w-page-main">
+    <div class="v-pagehead w-pagehead">
+      <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="v-container">
+        <nav class="w-crumbs" aria-label="Навігаційний ланцюжок">
+          <ol><li><a href="index.html">Головна</a></li><li><span aria-current="page">Календар</span></li></ol>
+        </nav>
+        <p class="v-overline v-mt-4">Сезон 2026–27</p>
+        <h1>Календар змагань</h1>
+        <p class="w-pagehead__lead">7 етапів 27-го Чемпіонату України, кубки й міжнародні старти. Положення, заявка й результати — у картці кожного турніру.</p>
+        <div class="w-tourhead__actions">
+          <a class="v-btn v-btn--on-dark v-btn--sm" href="#"><span class="v-icon w-icon--ics" aria-hidden="true"></span>Додати в мій календар</a>
+          <a class="v-btn v-btn--on-dark v-btn--sm" href="#"><span class="v-icon v-icon--download" aria-hidden="true"></span>Календар PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="v-container">
+      <!-- ===== Filters (one row of scope controls above the list) ===== -->
+      <form class="w-filters w-overlap" aria-label="Фільтри календаря" onsubmit="return false">
+        <div class="w-filters__row">
+          <div>
+            <p class="w-filters__label" id="f-type">Тип</p>
+            <div class="w-chips" role="group" aria-labelledby="f-type">
+              <button class="v-chip" type="button" aria-pressed="true" data-cal="type:all"><span class="v-icon v-icon--check" aria-hidden="true"></span>Усі <span class="v-chip__count">13</span></button>
+              <button class="v-chip" type="button" aria-pressed="false" data-cal="type:ua">Всеукраїнські <span class="v-chip__count">11</span></button>
+              <button class="v-chip" type="button" aria-pressed="false" data-cal="type:ebf">EBF <span class="v-chip__count">1</span></button>
+              <button class="v-chip" type="button" aria-pressed="false" data-cal="type:ibf">IBF <span class="v-chip__count">1</span></button>
+            </div>
+          </div>
+          <div>
+            <p class="w-filters__label" id="f-status">Статус</p>
+            <div class="w-chips" role="group" aria-labelledby="f-status">
+              <button class="v-chip" type="button" aria-pressed="true" data-cal="status:all"><span class="v-icon v-icon--check" aria-hidden="true"></span>Усі</button>
+              <button class="v-chip" type="button" aria-pressed="false" data-cal="status:live"><span class="v-live-dot" aria-hidden="true" style="color: var(--v-color-live)"></span>Наживо <span class="v-chip__count">1</span></button>
+              <button class="v-chip" type="button" aria-pressed="false" data-cal="status:open">Реєстрація відкрита <span class="v-chip__count">2</span></button>
+              <button class="v-chip" type="button" aria-pressed="false" data-cal="status:upcoming">Майбутні <span class="v-chip__count">10</span></button>
+              <button class="v-chip" type="button" aria-pressed="false" data-cal="status:past">Завершені <span class="v-chip__count">2</span></button>
+            </div>
+          </div>
+        </div>
+        <details class="w-filters__more" open>
+          <summary><span class="v-icon v-icon--filter" aria-hidden="true"></span>Сезон, місто, категорія <span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></summary>
+          <div class="w-filters__row w-filters__row--selects">
+            <div class="v-field">
+              <label class="v-label" for="f-season">Сезон</label>
+              <div class="v-select-wrap"><select class="v-select" id="f-season"><option>2026–27 (поточний)</option><option>2025–26</option><option>2024–25</option></select></div>
+            </div>
+            <div class="v-field">
+              <label class="v-label" for="f-city">Місто</label>
+              <div class="v-select-wrap"><select class="v-select" id="f-city"><option>Усі міста</option><option>Вінниця</option><option>Дніпро</option><option>Запоріжжя</option><option>Івано-Франківськ</option><option>Київ</option><option>Львів</option><option>Одеса</option><option>Харків</option></select></div>
+            </div>
+            <div class="v-field">
+              <label class="v-label" for="f-cat">Категорія</label>
+              <div class="v-select-wrap"><select class="v-select" id="f-cat"><option>Усі категорії</option><option>Чоловіки</option><option>Жінки</option><option>Юніори</option><option>Сеньйори</option><option>Команди</option></select></div>
+            </div>
+            <button class="v-btn v-btn--ghost" type="reset">Скинути</button>
+          </div>
+        </details>
+      </form>
+
+      <div class="w-cal-layout">
+        <div>
+          <div class="w-cal-summary" role="status">
+            <span><strong class="v-num" data-cal-count>13</strong> турнірів у сезоні 2026–27</span>
+            <span>Час київський</span>
+          </div>
+
+          <!-- ===== Agenda, grouped by month ===== -->
+          <section class="w-month" aria-labelledby="m-2026-09">
+            <h2 class="w-month__title" id="m-2026-09">Вересень 2026 <span>1 турнір</span></h2>
+            <ol class="w-agenda" role="list">
+              <li data-type="ua" data-status="past">
+                <article class="v-card v-card--interactive">
+                  <div class="v-event v-event--final w-ev w-ev--past">
+                    <div class="v-date" aria-hidden="true"><span class="v-date__day">20</span><span class="v-date__month">вер</span><span class="v-date__range">–21</span></div>
+                    <div class="w-ev__main">
+                      <div class="w-ev__badges"><span class="v-badge v-badge--final"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційно</span><span class="v-badge v-badge--outline w-ev__type">Всеукраїнський</span></div>
+                      <h3 class="w-ev__title"><a class="v-card__link" href="tournament.html">27-й Чемпіонат України · 1 етап</a></h3>
+                      <div class="v-card__meta">
+                        <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2026-09-20">20</time>–<time datetime="2026-09-21">21.09.2026</time></span>
+                        <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Львів, «Леополь Боул»</span>
+                        <span><span class="v-icon w-icon--users" aria-hidden="true"></span>Чоловіки, жінки · 44 учасники</span>
+                      </div>
+                    </div>
+                    <div class="w-ev__side">
+                      <div class="w-ev__winners" aria-label="Переможці">
+                        <span><span class="v-icon v-icon--trophy" aria-hidden="true"></span>Олександр Коваленко</span>
+                        <span><span class="v-icon v-icon--trophy" aria-hidden="true"></span>Олена Гнатюк</span>
+                      </div>
+                      <a class="v-btn v-btn--secondary v-btn--sm" href="tournament.html">Результати</a>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="w-month" aria-labelledby="m-2026-10">
+            <h2 class="w-month__title" id="m-2026-10">Жовтень 2026 <span>1 турнір</span></h2>
+            <ol class="w-agenda" role="list">
+              <li data-type="ua" data-status="past">
+                <article class="v-card v-card--interactive">
+                  <div class="v-event v-event--final w-ev w-ev--past">
+                    <div class="v-date" aria-hidden="true"><span class="v-date__day">25</span><span class="v-date__month">жовт</span><span class="v-date__range">–26</span></div>
+                    <div class="w-ev__main">
+                      <div class="w-ev__badges"><span class="v-badge v-badge--final"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційно</span><span class="v-badge v-badge--outline w-ev__type">Всеукраїнський</span></div>
+                      <h3 class="w-ev__title"><a class="v-card__link" href="tournament.html">27-й Чемпіонат України · 2 етап</a></h3>
+                      <div class="v-card__meta">
+                        <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2026-10-25">25</time>–<time datetime="2026-10-26">26.10.2026</time></span>
+                        <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Одеса, «Маяк Боулінг»</span>
+                        <span><span class="v-icon w-icon--users" aria-hidden="true"></span>Чоловіки, жінки · 46 учасників</span>
+                      </div>
+                    </div>
+                    <div class="w-ev__side">
+                      <div class="w-ev__winners" aria-label="Переможці">
+                        <span><span class="v-icon v-icon--trophy" aria-hidden="true"></span>Дмитро Шевчук</span>
+                        <span><span class="v-icon v-icon--trophy" aria-hidden="true"></span>Ірина Савчук</span>
+                      </div>
+                      <a class="v-btn v-btn--secondary v-btn--sm" href="tournament.html">Результати</a>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="w-month" aria-labelledby="m-2026-11">
+            <h2 class="w-month__title" id="m-2026-11">Листопад 2026 <span>1 турнір</span></h2>
+            <ol class="w-agenda" role="list">
+              <li class="w-today" aria-hidden="true">Сьогодні · 29.11.2026</li>
+              <li data-type="ua" data-status="live">
+                <article class="v-card v-card--interactive w-ev--live">
+                  <div class="v-event v-event--live w-ev">
+                    <div class="v-date" aria-hidden="true"><span class="v-date__day">28</span><span class="v-date__month">лист</span><span class="v-date__range">–30</span></div>
+                    <div class="w-ev__main">
+                      <div class="w-ev__badges"><span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span><span class="v-badge v-badge--outline w-ev__type">Всеукраїнський</span><span class="v-badge v-badge--locked"><span class="v-icon v-icon--lock" aria-hidden="true"></span>Реєстрацію закрито</span></div>
+                      <h3 class="w-ev__title"><a class="v-card__link" href="tournament.html">27-й Чемпіонат України · 3 етап</a></h3>
+                      <div class="v-card__meta">
+                        <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2026-11-28">28</time>–<time datetime="2026-11-30">30.11.2026</time></span>
+                        <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Київ, «Страйк Арена»</span>
+                        <span><span class="v-icon w-icon--users" aria-hidden="true"></span>Чоловіки, жінки · 48 учасників</span>
+                      </div>
+                    </div>
+                    <div class="w-ev__side">
+                      <div class="w-progress-line"><span><strong>Гра 4 з 6</strong> · кваліфікація</span><div class="w-progress" aria-hidden="true"><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-live"></span><span></span><span></span></div></div>
+                      <a class="v-btn v-btn--sm w-btn--live" href="tournament.html"><span class="v-live-dot" aria-hidden="true"></span>Дивитися наживо</a>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="w-month" aria-labelledby="m-2026-12">
+            <h2 class="w-month__title" id="m-2026-12">Грудень 2026 <span>1 турнір</span></h2>
+            <ol class="w-agenda" role="list">
+              <li data-type="ua" data-status="upcoming open">
+                <article class="v-card v-card--interactive">
+                  <div class="v-event v-event--upcoming w-ev">
+                    <div class="v-date" aria-hidden="true"><span class="v-date__day">19</span><span class="v-date__month">груд</span><span class="v-date__range">–20</span></div>
+                    <div class="w-ev__main">
+                      <div class="w-ev__badges"><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Реєстрація відкрита</span><span class="v-badge v-badge--outline w-ev__type">Всеукраїнський</span></div>
+                      <h3 class="w-ev__title"><a class="v-card__link" href="tournament.html">Кубок ВФСБ серед клубів</a></h3>
+                      <div class="v-card__meta">
+                        <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2026-12-19">19</time>–<time datetime="2026-12-20">20.12.2026</time></span>
+                        <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Запоріжжя, «Хортиця Боул»</span>
+                        <span><span class="v-icon w-icon--users" aria-hidden="true"></span>Команди-четвірки</span>
+                      </div>
+                    </div>
+                    <div class="w-ev__side">
+                      <span class="w-reg w-reg--open"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Заявки до 10.12.2026</span>
+                      <a class="v-btn v-btn--primary v-btn--sm" href="registration.html">Подати заявку</a>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="w-month" aria-labelledby="m-2027-01">
+            <h2 class="w-month__title" id="m-2027-01">Січень 2027 <span>1 турнір</span></h2>
+            <ol class="w-agenda" role="list">
+              <li data-type="ua" data-status="upcoming open">
+                <article class="v-card v-card--interactive">
+                  <div class="v-event v-event--upcoming w-ev">
+                    <div class="v-date" aria-hidden="true"><span class="v-date__day">24</span><span class="v-date__month">січ</span><span class="v-date__range">–25</span></div>
+                    <div class="w-ev__main">
+                      <div class="w-ev__badges"><span class="v-badge v-badge--success"><span class="v-icon v-icon--check" aria-hidden="true"></span>Реєстрація відкрита</span><span class="v-badge v-badge--outline w-ev__type">Всеукраїнський</span></div>
+                      <h3 class="w-ev__title"><a class="v-card__link" href="tournament.html">27-й Чемпіонат України · 4 етап</a></h3>
+                      <div class="v-card__meta">
+                        <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2027-01-24">24</time>–<time datetime="2027-01-25">25.01.2027</time></span>
+                        <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Дніпро, «Січ Боул»</span>
+                        <span><span class="v-icon w-icon--users" aria-hidden="true"></span>Чоловіки, жінки</span>
+                      </div>
+                    </div>
+                    <div class="w-ev__side">
+                      <span class="w-reg w-reg--open"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Заявки до 17.01.2027</span>
+                      <a class="v-btn v-btn--primary v-btn--sm" href="registration.html">Подати заявку</a>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="w-month" aria-labelledby="m-2027-02">
+            <h2 class="w-month__title" id="m-2027-02">Лютий 2027 <span>1 турнір</span></h2>
+            <ol class="w-agenda" role="list">
+              <li data-type="ua" data-status="upcoming">
+                <article class="v-card v-card--interactive">
+                  <div class="v-event v-event--upcoming w-ev">
+                    <div class="v-date" aria-hidden="true"><span class="v-date__day">21</span><span class="v-date__month">лют</span><span class="v-date__range">–22</span></div>
+                    <div class="w-ev__main">
+                      <div class="w-ev__badges"><span class="v-badge v-badge--outline"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Реєстрація з 20.12</span><span class="v-badge v-badge--outline w-ev__type">Всеукраїнський</span></div>
+                      <h3 class="w-ev__title"><a class="v-card__link" href="tournament.html">27-й Чемпіонат України · 5 етап</a></h3>
+                      <div class="v-card__meta">
+                        <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2027-02-21">21</time>–<time datetime="2027-02-22">22.02.2027</time></span>
+                        <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Харків, «Спарта Боулінг»</span>
+                        <span><span class="v-icon w-icon--users" aria-hidden="true"></span>Чоловіки, жінки</span>
+                      </div>
+                    </div>
+                    <div class="w-ev__side">
+                      <span class="w-reg"><span class="v-icon w-icon--file" aria-hidden="true"></span>Положення — до 20.12.2026</span>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="w-month" aria-labelledby="m-2027-03">
+            <h2 class="w-month__title" id="m-2027-03">Березень 2027 <span>1 турнір</span></h2>
+            <ol class="w-agenda" role="list">
+              <li data-type="ua" data-status="upcoming">
+                <article class="v-card v-card--interactive">
+                  <div class="v-event v-event--upcoming w-ev">
+                    <div class="v-date" aria-hidden="true"><span class="v-date__day">14</span><span class="v-date__month">бер</span><span class="v-date__range">–16</span></div>
+                    <div class="w-ev__main">
+                      <div class="w-ev__badges"><span class="v-badge v-badge--outline"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Реєстрація з 15.01</span><span class="v-badge v-badge--outline w-ev__type">Всеукраїнський</span></div>
+                      <h3 class="w-ev__title"><a class="v-card__link" href="tournament.html">Кубок України 2027</a></h3>
+                      <div class="v-card__meta">
+                        <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2027-03-14">14</time>–<time datetime="2027-03-16">16.03.2027</time></span>
+                        <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Київ, «Страйк Арена»</span>
+                        <span><span class="v-icon w-icon--users" aria-hidden="true"></span>Особистий і командний залік</span>
+                      </div>
+                    </div>
+                    <div class="w-ev__side">
+                      <span class="w-reg"><span class="v-icon v-icon--info" aria-hidden="true"></span>Не входить до рейтингу сезону</span>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="w-month" aria-labelledby="m-2027-04">
+            <h2 class="w-month__title" id="m-2027-04">Квітень 2027 <span>2 турніри</span></h2>
+            <ol class="w-agenda" role="list">
+              <li data-type="ua" data-status="upcoming">
+                <article class="v-card v-card--interactive">
+                  <div class="v-event v-event--upcoming w-ev">
+                    <div class="v-date" aria-hidden="true"><span class="v-date__day">11</span><span class="v-date__month">квіт</span><span class="v-date__range">–12</span></div>
+                    <div class="w-ev__main">
+                      <div class="w-ev__badges"><span class="v-badge v-badge--outline"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Реєстрація з 01.02</span><span class="v-badge v-badge--outline w-ev__type">Всеукраїнський</span></div>
+                      <h3 class="w-ev__title"><a class="v-card__link" href="tournament.html">Чемпіонат України серед юніорів</a></h3>
+                      <div class="v-card__meta">
+                        <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2027-04-11">11</time>–<time datetime="2027-04-12">12.04.2027</time></span>
+                        <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Вінниця, «Поділля Арена»</span>
+                        <span><span class="v-icon w-icon--users" aria-hidden="true"></span>Юніори</span>
+                      </div>
+                    </div>
+                    <div class="w-ev__side">
+                      <span class="w-reg"><span class="v-icon v-icon--shield" aria-hidden="true"></span>Заявку юніора подає клуб або батьки</span>
+                    </div>
+                  </div>
+                </article>
+              </li>
+              <li data-type="ua" data-status="upcoming">
+                <article class="v-card v-card--interactive">
+                  <div class="v-event v-event--upcoming w-ev">
+                    <div class="v-date" aria-hidden="true"><span class="v-date__day">25</span><span class="v-date__month">квіт</span><span class="v-date__range">–26</span></div>
+                    <div class="w-ev__main">
+                      <div class="w-ev__badges"><span class="v-badge v-badge--outline"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Реєстрація з 01.03</span><span class="v-badge v-badge--outline w-ev__type">Всеукраїнський</span></div>
+                      <h3 class="w-ev__title"><a class="v-card__link" href="tournament.html">27-й Чемпіонат України · 6 етап</a></h3>
+                      <div class="v-card__meta">
+                        <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2027-04-25">25</time>–<time datetime="2027-04-26">26.04.2027</time></span>
+                        <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Запоріжжя, «Хортиця Боул»</span>
+                        <span><span class="v-icon w-icon--users" aria-hidden="true"></span>Чоловіки, жінки</span>
+                      </div>
+                    </div>
+                    <div class="w-ev__side">
+                      <span class="w-reg"><span class="v-icon w-icon--file" aria-hidden="true"></span>Положення — до 01.03.2027</span>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="w-month" aria-labelledby="m-2027-05">
+            <h2 class="w-month__title" id="m-2027-05">Травень 2027 <span>1 турнір</span></h2>
+            <ol class="w-agenda" role="list">
+              <li data-type="ua" data-status="upcoming">
+                <article class="v-card v-card--interactive">
+                  <div class="v-event v-event--upcoming w-ev">
+                    <div class="v-date" aria-hidden="true"><span class="v-date__day">23</span><span class="v-date__month">трав</span><span class="v-date__range">–24</span></div>
+                    <div class="w-ev__main">
+                      <div class="w-ev__badges"><span class="v-badge v-badge--outline"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Реєстрація з 01.04</span><span class="v-badge v-badge--outline w-ev__type">Всеукраїнський</span></div>
+                      <h3 class="w-ev__title"><a class="v-card__link" href="tournament.html">27-й Чемпіонат України · 7 етап, фінальний</a></h3>
+                      <div class="v-card__meta">
+                        <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span><time datetime="2027-05-23">23</time>–<time datetime="2027-05-24">24.05.2027</time></span>
+                        <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Івано-Франківськ, «Карпати Боул»</span>
+                        <span><span class="v-icon w-icon--users" aria-hidden="true"></span>Чоловіки, жінки</span>
+                      </div>
+                    </div>
+                    <div class="w-ev__side">
+                      <span class="w-reg"><span class="v-icon v-icon--trophy" aria-hidden="true"></span>Після етапу — підсумковий рейтинг</span>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="w-month" aria-labelledby="m-2027-06">
+            <h2 class="w-month__title" id="m-2027-06">Червень 2027 <span>1 турнір</span></h2>
+            <ol class="w-agenda" role="list">
+              <li data-type="ebf" data-status="upcoming">
+                <article class="v-card v-card--interactive">
+                  <div class="v-event w-ev w-ev--intl">
+                    <div class="v-date" aria-hidden="true"><span class="v-date__day">—</span><span class="v-date__month">черв</span></div>
+                    <div class="w-ev__main">
+                      <div class="w-ev__badges"><span class="v-badge v-badge--primary">EBF</span><span class="v-badge v-badge--info"><span class="v-icon v-icon--info" aria-hidden="true"></span>Відбір за рейтингом</span></div>
+                      <h3 class="w-ev__title"><a class="v-card__link" href="tournament.html">Чемпіонат Європи EBF серед чоловіків</a></h3>
+                      <div class="v-card__meta">
+                        <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span>Червень 2027, дати уточнюються</span>
+                        <span><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Місто уточнюється</span>
+                        <span><span class="v-icon w-icon--users" aria-hidden="true"></span>Збірна України, чоловіки</span>
+                      </div>
+                    </div>
+                    <div class="w-ev__side">
+                      <span class="w-reg"><span class="v-icon v-icon--shield" aria-hidden="true"></span>Склад — після 5 етапу</span>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="w-month" aria-labelledby="m-2027-08">
+            <h2 class="w-month__title" id="m-2027-08">Серпень 2027 <span>1 турнір</span></h2>
+            <ol class="w-agenda" role="list">
+              <li data-type="ibf" data-status="upcoming">
+                <article class="v-card v-card--interactive">
+                  <div class="v-event w-ev w-ev--intl">
+                    <div class="v-date" aria-hidden="true"><span class="v-date__day">—</span><span class="v-date__month">серп</span></div>
+                    <div class="w-ev__main">
+                      <div class="w-ev__badges"><span class="v-badge v-badge--primary">IBF</span><span class="v-badge v-badge--info"><span class="v-icon v-icon--info" aria-hidden="true"></span>Відбір за рейтингом</span></div>
+                      <h3 class="w-ev__title"><a class="v-card__link" href="tournament.html">Чемпіонат світу IBF серед юніорів</a></h3>
+                      <div class="v-card__meta">
+                        <span><span class="v-icon v-icon--calendar" aria-hidden="true"></span>Серпень 2027, дати уточнюються</span>
+                        <span><span class="v-icon w-icon--users" aria-hidden="true"></span>Збірна України, юніори</span>
+                      </div>
+                    </div>
+                    <div class="w-ev__side">
+                      <span class="w-reg"><span class="v-icon v-icon--shield" aria-hidden="true"></span>Склад — після ЧУ серед юніорів</span>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <div class="v-empty v-mt-6" id="cal-empty" hidden>
+            <p class="v-empty__title">Турнірів за цими фільтрами немає</p>
+            <p class="v-empty__text">Спробуйте інший тип чи статус або скиньте фільтри.</p>
+            <div class="v-empty__actions"><button class="v-btn v-btn--secondary" type="button" data-cal="type:all">Скинути фільтри</button></div>
+          </div>
+        </div>
+
+        <!-- ===== Aside ===== -->
+        <aside class="w-cal-aside" aria-label="Корисне">
+          <section class="w-panel-card w-aside-card" aria-labelledby="next-title">
+            <p class="v-overline">Найближчий старт</p>
+            <h2 id="next-title" class="v-mt-2">Кубок ВФСБ серед клубів</h2>
+            <p class="v-small v-muted">19–20.12.2026 · Запоріжжя</p>
+            <p class="w-countdown"><strong class="v-num">20</strong><span>днів до старту</span></p>
+            <p class="v-small v-mt-2">Заявки до <strong>10.12.2026</strong>. Стартовий внесок — за реквізитами федерації.</p>
+            <a class="v-btn v-btn--primary v-btn--block v-mt-4" href="registration.html">Подати заявку</a>
+          </section>
+          <section class="w-panel-card w-aside-card" aria-labelledby="legend-title">
+            <h2 id="legend-title">Як читати календар</h2>
+            <ul class="w-keylist" role="list">
+              <li><span class="w-swatch" style="--_c: var(--v-color-live-fill)" aria-hidden="true"></span>Наживо: турнір триває, результати щохвилини</li>
+              <li><span class="w-swatch" style="--_c: var(--v-color-accent)" aria-hidden="true"></span>Майбутній: реєстрація відкрита або скоро</li>
+              <li><span class="w-swatch" style="--_c: var(--v-color-final-fill)" aria-hidden="true"></span>Завершений: офіційні результати</li>
+              <li><span class="w-swatch" style="--_c: var(--v-color-surface-inverse)" aria-hidden="true"></span>Міжнародний: EBF або IBF</li>
+            </ul>
+          </section>
+          <section class="w-panel-card w-aside-card" aria-labelledby="docs-title">
+            <h2 id="docs-title">Документи сезону</h2>
+            <ul class="w-keylist" role="list">
+              <li><span class="v-icon w-icon--file" aria-hidden="true"></span><a class="v-link" href="#">Положення про Чемпіонат України 2026–27</a></li>
+              <li><span class="v-icon w-icon--file" aria-hidden="true"></span><a class="v-link" href="#">Положення про рейтинг</a></li>
+              <li><span class="v-icon w-icon--file" aria-hidden="true"></span><a class="v-link" href="#">Регламент змагань ВФСБ</a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       SITE FOOTER (shared shell, identical on every public page)
+       ===================================================================== -->
+  <footer class="v-footer v-lanes w-footer">
+    <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="v-container">
+      <div class="w-footer__grid">
+        <div class="w-footer__brand">
+          <a class="w-footer__badge" href="index.html"><img src="../brand/vfsb-badge-inverse.svg" width="88" height="88" alt="ВФСБ: на головну"></a>
+          <p class="w-footer__name">Всеукраїнська федерація спортивного боулінгу</p>
+          <p class="w-footer__about v-footer__muted v-small">Чемпіонати України, офіційний рейтинг спортсменів і клуби з усієї країни. Працюємо з 2005 року.</p>
+        </div>
+        <nav aria-labelledby="ft-competitions">
+          <p class="v-footer__title" id="ft-competitions">Змагання</p>
+          <ul class="v-footer__links">
+            <li><a href="calendar.html">Календар</a></li>
+            <li><a href="tournament.html">Результати</a></li>
+            <li><a href="rating.html">Рейтинг</a></li>
+            <li><a href="clubs.html">Клуби</a></li>
+            <li><a href="registration.html">Заявка на турнір</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="ft-federation">
+          <p class="v-footer__title" id="ft-federation">Федерація</p>
+          <ul class="v-footer__links">
+            <li><a href="news.html">Новини</a></li>
+            <li><a href="gallery.html">Фото</a></li>
+            <li><a href="federation.html">Про федерацію</a></li>
+            <li><a href="federation.html#documents">Документи й положення</a></li>
+          </ul>
+        </nav>
+        <div class="w-footer__contacts">
+          <p class="v-footer__title">Контакти</p>
+          <a class="w-footer__mail" href="mailto:info@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>info@bowling.com.ua</a>
+          <p class="v-footer__muted v-small">Київ, Україна</p>
+          <ul class="w-social" aria-label="Ми в соцмережах">
+            <li><a href="#" aria-label="Facebook"><span class="v-icon w-icon--facebook" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Instagram"><span class="v-icon w-icon--instagram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Telegram"><span class="v-icon w-icon--telegram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="YouTube"><span class="v-icon w-icon--youtube" aria-hidden="true"></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="v-footer__bottom">
+        <span>© ВФСБ 2005–2026</span>
+        <a href="federation.html#privacy">Політика конфіденційності</a>
+        <span>Шрифт e-Ukraine, <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a></span>
+      </div>
+    </div>
+  </footer>
+  <!-- ======================= END SITE FOOTER ======================= -->
+</body>
+</html>

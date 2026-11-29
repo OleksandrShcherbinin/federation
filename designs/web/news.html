@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0B3D91" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101D36" media="(prefers-color-scheme: dark)">
+  <title>Новини · ВФСБ</title>
+  <meta name="description" content="Новини Всеукраїнської федерації спортивного боулінгу: підсумки етапів Чемпіонату України, збірна, рішення федерації й життя клубів.">
+  <!-- SSR. Category filters are real URLs (/news/turniry/), so each filtered list is indexable and shareable.
+       Pagination uses rel="next"/"prev" links; "?page=2" works without JavaScript. -->
+  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens/fonts.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../assets/vfsb.css">
+  <link rel="stylesheet" href="web.css">
+  <link rel="stylesheet" href="content.css">
+  <script src="../assets/mockup.js"></script>
+</head>
+<body>
+  <a class="v-skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- shell:header -->
+  <header class="v-header w-header">
+    <div class="v-container v-header__inner w-header__inner">
+      <a class="w-logo-link" href="index.html">
+        <img class="w-logo" src="../brand/vfsb-lockup-compact-inverse.svg" width="345" height="120" alt="ВФСБ, Всеукраїнська федерація спортивного боулінгу: на головну">
+      </a>
+
+      <!-- Desktop navigation (from 1280 px) -->
+      <nav class="v-nav w-nav" aria-label="Основні розділи">
+        <a class="v-nav__link" href="calendar.html">Календар</a>
+        <a class="v-nav__link" href="tournament.html">Результати</a>
+        <a class="v-nav__link" href="rating.html">Рейтинг</a>
+        <a class="v-nav__link" href="clubs.html">Клуби</a>
+        <a class="v-nav__link" href="news.html" aria-current="page">Новини</a>
+        <a class="v-nav__link" href="gallery.html">Фото</a>
+        <a class="v-nav__link" href="federation.html">Федерація</a>
+      </nav>
+
+      <div class="v-header__actions w-header__actions">
+        <!-- Live pill: shown only while a tournament is live; stays visible on phones -->
+        <a class="w-live" href="tournament.html">
+          <span class="w-live__badge"><span class="v-live-dot" aria-hidden="true"></span>Наживо<span class="w-live__sep" aria-hidden="true">·</span>3 етап</span><span class="v-sr-only">: результати 27-го Чемпіонату України</span>
+        </a>
+        <div class="v-lang w-header__lang" role="group" aria-label="Мова сайту">
+          <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+          <a href="#" lang="en" hreflang="en">ENG</a>
+        </div>
+        <a class="v-btn v-btn--accent v-btn--sm w-header__cta" href="registration.html">Заявка на турнір</a>
+
+        <!-- Burger + full-screen menu (below 1280 px). <details> works without JS. -->
+        <details class="v-menu w-menu">
+          <summary class="v-burger" aria-label="Меню">
+            <span class="v-icon v-icon--menu" aria-hidden="true"></span>
+            <span class="v-icon v-icon--x" aria-hidden="true"></span>
+          </summary>
+          <div class="v-menu__panel w-menu__panel">
+            <a class="w-menu__live" href="tournament.html">
+              <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+              <strong>27ЧУ · 3 етап · Київ</strong>
+              <span class="v-small">Кваліфікація · гра 4 з 6</span>
+              <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span>
+            </a>
+            <nav aria-label="Основні розділи (меню)">
+            <a class="v-menu__link" href="calendar.html">Календар <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="tournament.html">Результати <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="rating.html">Рейтинг <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="clubs.html">Клуби <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="news.html" aria-current="page">Новини <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="gallery.html">Фото <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="federation.html">Федерація <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            </nav>
+            <div class="w-menu__foot">
+              <a class="v-btn v-btn--accent v-btn--lg v-btn--block" href="registration.html">Заявка на турнір</a>
+              <div class="v-lang" role="group" aria-label="Мова сайту">
+                <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+                <a href="#" lang="en" hreflang="en">ENG</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /shell:header -->
+
+  <main id="main" tabindex="-1">
+    <!-- ===================== PAGE HEAD ===================== -->
+    <section class="v-pagehead w-pagehead">
+      <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="v-container">
+        <nav class="w-crumbs" aria-label="Ви тут">
+          <ol>
+            <li><a href="index.html">Головна</a></li>
+            <li><span aria-current="page">Новини</span></li>
+          </ol>
+        </nav>
+        <h1>Новини</h1>
+        <p class="w-pagehead__lead">Підсумки етапів, збірна, рішення федерації й життя клубів.</p>
+      </div>
+    </section>
+
+    <!-- ===================== LIST ===================== -->
+    <section class="v-section v-section--tight" aria-labelledby="list-title">
+      <div class="v-container">
+        <h2 id="list-title" class="v-sr-only">Усі новини</h2>
+
+        <nav aria-label="Категорії новин">
+          <div class="wc-chips">
+            <a class="v-chip is-selected" href="news.html" aria-current="page"><span class="v-icon v-icon--check" aria-hidden="true"></span>Усі <span class="v-chip__count">214</span></a>
+            <a class="v-chip" href="news.html?category=turniry">Турніри <span class="v-chip__count">98</span></a>
+            <a class="v-chip" href="news.html?category=zbirna">Збірна <span class="v-chip__count">37</span></a>
+            <a class="v-chip" href="news.html?category=federatsiia">Федерація <span class="v-chip__count">46</span></a>
+            <a class="v-chip" href="news.html?category=kluby">Клуби <span class="v-chip__count">33</span></a>
+          </div>
+        </nav>
+
+        <!-- Featured story: the newest pinned post. Fixed-dark, scrim >= 62 % under text. -->
+        <article class="wc-feature v-mt-6" style="--wc-pos: 50% 18%; --wc-pos-md: 62% 22%">
+          <div class="wc-feature__media">
+            <img src="../assets/photos/athlete-03.webp" alt="" width="1000" height="1497" fetchpriority="high">
+          </div>
+          <div class="wc-feature__body">
+            <div class="v-cluster v-cluster--sm">
+              <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+              <span class="wc-cat wc-cat--tournaments">Турніри</span>
+            </div>
+            <h2 class="wc-feature__title"><a href="article.html">3 етап 27ЧУ у Києві: 48 учасників, фінал — у неділю</a></h2>
+            <p class="wc-feature__excerpt">У «Страйк Арені» триває кваліфікація: зіграно 4 гри з 6. Завтра найкращі чоловіки й жінки зіграють фінали.</p>
+            <p class="wc-meta"><time datetime="2026-11-28T09:30">28.11.2026, 09:30</time><span>3 хв читання</span></p>
+            <div class="wc-feature__links">
+              <span class="wc-feature__more" aria-hidden="true">Читати <span class="v-icon v-icon--arrow-right"></span></span>
+              <a class="v-btn v-btn--on-dark v-btn--sm" href="tournament.html"><span class="v-live-dot" aria-hidden="true" style="color: var(--v-red-500)"></span>Таблиця наживо</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="wc-count">
+          <p>Показано <strong>1–13</strong> з <strong>214</strong> новин</p>
+          <p class="v-hide-sm">Нові — зверху</p>
+        </div>
+
+        <ul class="wc-news-grid" role="list">
+          <li>
+            <article class="v-card v-card--interactive wc-news-card">
+              <div class="v-card__media" style="--v-media-pos: 50% 28%"><img src="../assets/photos/athlete-06.webp" alt="" width="1000" height="1497" loading="lazy"></div>
+              <div class="v-card__body">
+                <p class="wc-news-card__top"><span class="wc-cat wc-cat--tournaments">Турніри</span><time datetime="2026-11-24">24.11.2026</time></p>
+                <h3 class="v-card__title"><a class="v-card__link" href="article.html">Відкрито реєстрацію на 4 етап у Дніпрі</a></h3>
+                <p class="wc-news-card__excerpt">Етап пройде 24–25 січня в «Січ Боулі». Заявки — онлайн до 17.01.2027, адміністратор підтверджує їх після оплати внеску.</p>
+                <p class="wc-news-card__foot">2 хв читання</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-news-card">
+              <div class="v-card__media" style="--v-media-pos: 50% 26%"><img src="../assets/photos/athlete-08.webp" alt="" width="1000" height="1497" loading="lazy"></div>
+              <div class="v-card__body">
+                <p class="wc-news-card__top"><span class="wc-cat wc-cat--team">Збірна</span><time datetime="2026-11-18">18.11.2026</time></p>
+                <h3 class="v-card__title"><a class="v-card__link" href="article.html">Збірна України почала підготовку до Чемпіонату Європи EBF</a></h3>
+                <p class="wc-news-card__excerpt">Склад визначить рейтинг після 5 етапу. Перший збір — у січні в Києві. Систему відбору опубліковано в розділі «Документи».</p>
+                <p class="wc-news-card__foot">4 хв читання</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-news-card">
+              <div class="v-card__media" style="--v-media-pos: 50% 24%"><img src="../assets/photos/athlete-12.webp" alt="" width="1000" height="1497" loading="lazy"></div>
+              <div class="v-card__body">
+                <p class="wc-news-card__top"><span class="wc-cat wc-cat--clubs">Клуби</span><time datetime="2026-11-12">12.11.2026</time></p>
+                <h3 class="v-card__title"><a class="v-card__link" href="article.html">Кубок ВФСБ серед клубів: 19–20 грудня в Запоріжжі</a></h3>
+                <p class="wc-news-card__excerpt">Командний турнір для всіх клубів федерації. Заявки від клубів — до 10.12.2026, склад команди можна змінити до жеребкування.</p>
+                <p class="wc-news-card__foot">2 хв читання</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-news-card">
+              <div class="v-card__media" style="--v-media-pos: 50% 30%"><img src="../assets/photos/athlete-10.webp" alt="" width="1000" height="1497" loading="lazy"></div>
+              <div class="v-card__body">
+                <p class="wc-news-card__top"><span class="wc-cat wc-cat--clubs">Клуби</span><time datetime="2026-11-06">06.11.2026</time></p>
+                <h3 class="v-card__title"><a class="v-card__link" href="article.html">«Поділля» відкрило юніорську секцію у Вінниці</a></h3>
+                <p class="wc-news-card__excerpt">Тренування двічі на тиждень, перше заняття безкоштовне. Клуб готує команду до Чемпіонату України серед юніорів у квітні.</p>
+                <p class="wc-news-card__foot">2 хв читання</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <!-- Text card: a post without a photo. No grey placeholder; the file tag carries the meaning. -->
+            <article class="v-card v-card--interactive wc-news-card wc-news-card--text">
+              <div class="wc-news-card__doc" aria-hidden="true">
+                <span class="v-icon w-icon--file"></span>
+                <span class="wc-filetag">PDF</span>
+                <div class="v-speed"><i></i><i></i><i></i></div>
+              </div>
+              <div class="v-card__body">
+                <p class="wc-news-card__top"><span class="wc-cat wc-cat--federation">Федерація</span><time datetime="2026-10-30">30.10.2026</time></p>
+                <h3 class="v-card__title"><a class="v-card__link" href="federation.html#documents">Оновлено Регламент вибору натирок на сезон 2026–27</a></h3>
+                <p class="wc-news-card__excerpt">Схеми натирок для кожного етапу публікуються за 14 днів до старту. Змінено порядок погодження з боулінг-центрами.</p>
+                <p class="wc-news-card__foot"><span class="v-icon v-icon--download v-icon--sm" aria-hidden="true"></span>PDF · 318 КБ</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-news-card">
+              <div class="v-card__media" style="--v-media-pos: 50% 18%"><img src="../assets/photos/athlete-02.webp" alt="" width="1000" height="1497" loading="lazy"></div>
+              <div class="v-card__body">
+                <p class="wc-news-card__top"><span class="wc-cat wc-cat--tournaments">Турніри</span><time datetime="2026-10-27">27.10.2026</time></p>
+                <h3 class="v-card__title"><a class="v-card__link" href="article.html">Підсумки 2 етапу 27ЧУ в Одесі</a></h3>
+                <p class="wc-news-card__excerpt">Дмитро Шевчук і Ірина Савчук виграли етап і очолили рейтинг. Протокол затверджено, рейтинг оновлено того ж вечора.</p>
+                <p class="wc-news-card__foot">4 хв читання</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <!-- Number card: the story is a number. "300" is the brand's perfect-game graphic, used here as the card's media. -->
+            <article class="v-card v-card--interactive wc-news-card wc-news-card--number">
+              <div class="wc-news-card__number" aria-hidden="true"><span>300</span><div class="v-speed"><i></i><i></i><i></i></div></div>
+              <div class="v-card__body">
+                <p class="wc-news-card__top"><span class="wc-cat wc-cat--tournaments">Турніри</span><time datetime="2026-10-27">27.10.2026</time></p>
+                <h3 class="v-card__title"><a class="v-card__link" href="article.html">Ідеальна гра в Одесі: Андрій Мельник вибив 300</a></h3>
+                <p class="wc-news-card__excerpt">Дванадцять страйків поспіль у пʼятій грі кваліфікації — перша ідеальна гра 27-го чемпіонату.</p>
+                <p class="wc-news-card__foot">1 хв читання</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-news-card">
+              <div class="v-card__media" style="--v-media-pos: 50% 26%"><img src="../assets/photos/athlete-05.webp" alt="" width="1000" height="1497" loading="lazy"></div>
+              <div class="v-card__body">
+                <p class="wc-news-card__top"><span class="wc-cat wc-cat--team">Збірна</span><time datetime="2026-10-19">19.10.2026</time></p>
+                <h3 class="v-card__title"><a class="v-card__link" href="article.html">Тренувальний збір збірної у Львові: 12 гравців, 3 дні, 54 гри</a></h3>
+                <p class="wc-news-card__excerpt">Робота над спейрами на довгій натирці й командні ігри у форматі Чемпіонату Європи.</p>
+                <p class="wc-news-card__foot">3 хв читання</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-news-card">
+              <div class="v-card__media" style="--v-media-pos: 50% 26%"><img src="../assets/photos/athlete-07.webp" alt="" width="1000" height="1497" loading="lazy"></div>
+              <div class="v-card__body">
+                <p class="wc-news-card__top"><span class="wc-cat wc-cat--tournaments">Турніри</span><time datetime="2026-10-15">15.10.2026</time></p>
+                <h3 class="v-card__title"><a class="v-card__link" href="article.html">Чемпіонат України серед юніорів 2027 пройде у Вінниці</a></h3>
+                <p class="wc-news-card__excerpt">11–12 квітня, приймає «Поділля». Заявки юніорів — лише зі згодою батьків, реєстрація відкриється в лютому.</p>
+                <p class="wc-news-card__foot">2 хв читання</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-news-card">
+              <div class="v-card__media" style="--v-media-pos: 50% 22%"><img src="../assets/photos/athlete-01.webp" alt="" width="1000" height="1497" loading="lazy"></div>
+              <div class="v-card__body">
+                <p class="wc-news-card__top"><span class="wc-cat wc-cat--federation">Федерація</span><time datetime="2026-10-08">08.10.2026</time></p>
+                <h3 class="v-card__title"><a class="v-card__link" href="article.html">Семінар суддівської колегії: як виправляти результати в новій системі</a></h3>
+                <p class="wc-news-card__excerpt">Кожне виправлення тепер записується: хто, коли, чому, старе й нове значення. Судді пройшли навчання на тестовому турнірі.</p>
+                <p class="wc-news-card__foot">3 хв читання</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-news-card">
+              <div class="v-card__media" style="--v-media-pos: 50% 24%"><img src="../assets/photos/athlete-09.webp" alt="" width="1000" height="1497" loading="lazy"></div>
+              <div class="v-card__body">
+                <p class="wc-news-card__top"><span class="wc-cat wc-cat--federation">Федерація</span><time datetime="2026-10-01">01.10.2026</time></p>
+                <h3 class="v-card__title"><a class="v-card__link" href="article.html">Як рахується рейтинг у сезоні 2026–27: пояснюємо на прикладах</a></h3>
+                <p class="wc-news-card__excerpt">Очки за місце, сума всіх етапів мінус два найгірші результати, і чому пропущений етап — це нуль.</p>
+                <p class="wc-news-card__foot">5 хв читання</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-news-card">
+              <div class="v-card__media" style="--v-media-pos: 50% 30%"><img src="../assets/photos/athlete-11.webp" alt="" width="1000" height="1497" loading="lazy"></div>
+              <div class="v-card__body">
+                <p class="wc-news-card__top"><span class="wc-cat wc-cat--tournaments">Турніри</span><time datetime="2026-09-22">22.09.2026</time></p>
+                <h3 class="v-card__title"><a class="v-card__link" href="article.html">Підсумки 1 етапу 27ЧУ у Львові: Коваленко і Гнатюк — переможці</a></h3>
+                <p class="wc-news-card__excerpt">Сезон стартував у «Леополь Боулі» з 44 учасниками. Обидва переможці представляють київський «Страйк».</p>
+                <p class="wc-news-card__foot">4 хв читання</p>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <!-- Pagination: archive navigation. Real links, work without JS. -->
+        <div class="wc-more">
+          <nav class="v-pagination" aria-label="Сторінки новин">
+            <a class="v-pagination__step" href="news.html" aria-disabled="true"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span><span class="v-sr-only">Попередня сторінка</span></a>
+            <a class="v-pagination__item" href="news.html" aria-current="page">1</a>
+            <a class="v-pagination__item" href="news.html?page=2">2</a>
+            <a class="v-pagination__item" href="news.html?page=3">3</a>
+            <span class="v-pagination__gap" aria-hidden="true">…</span>
+            <a class="v-pagination__item" href="news.html?page=17">17</a>
+            <span class="v-pagination__status">1 з 17</span>
+            <a class="v-pagination__step" href="news.html?page=2"><span class="v-hide-sm">Наступна</span><span class="v-sr-only v-only-sm">Наступна сторінка</span><span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+          </nav>
+        </div>
+
+        <!-- Telegram band -->
+        <aside class="wc-band v-mt-12" aria-labelledby="tg-title">
+          <span class="wc-band__icon" aria-hidden="true"><span class="v-icon w-icon--telegram"></span></span>
+          <div>
+            <p id="tg-title" class="wc-band__title">Результати й новини — першими в Telegram</p>
+            <p class="wc-band__text">Підсумки кожного дня етапу, рейтинг після закриття турніру і відкриття реєстрації.</p>
+          </div>
+          <div class="wc-band__actions">
+            <a class="v-btn v-btn--primary" href="#"><span class="v-icon w-icon--telegram" aria-hidden="true"></span>Telegram-канал</a>
+            <a class="v-btn v-btn--secondary" href="#"><span class="v-icon w-icon--facebook" aria-hidden="true"></span>Facebook</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== STATES (spec) ===================== -->
+    <section class="v-section wc-spec" aria-labelledby="states-title">
+      <div class="v-container">
+        <div class="wc-spec__head">
+          <p class="v-overline">Макет · стани сторінки</p>
+          <h2 id="states-title" class="v-h3">Завантаження, порожньо, помилка</h2>
+          <p>Ці блоки замінюють список новин. Фільтр і заголовок сторінки лишаються на місці.</p>
+        </div>
+        <div class="wc-spec__grid">
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Перше завантаження</p>
+            <div class="v-stack v-stack--sm" aria-busy="true">
+              <span class="v-sr-only">Завантаження новин…</span>
+              <div class="v-card wc-news-card" aria-hidden="true">
+                <span class="v-skeleton wc-news-card__skel"></span>
+                <div class="v-card__body"><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 40%"></span><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 70%"></span></div>
+              </div>
+              <div class="v-card wc-news-card" aria-hidden="true">
+                <span class="v-skeleton wc-news-card__skel"></span>
+                <div class="v-card__body"><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 35%"></span><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 55%"></span></div>
+              </div>
+              <div class="v-card wc-news-card" aria-hidden="true">
+                <span class="v-skeleton wc-news-card__skel"></span>
+                <div class="v-card__body"><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 45%"></span><span class="v-skeleton v-skeleton--text"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 62%"></span></div>
+              </div>
+            </div>
+            <p class="wc-spec__note">Тільки під час першого завантаження й не довше кількох секунд. Сторінка рендериться на сервері, тож зазвичай цього стану не видно.</p>
+          </div>
+
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Порожня категорія</p>
+            <div class="v-empty">
+              <svg class="v-empty__art" viewBox="0 0 120 90" aria-hidden="true">
+                <path d="M8 0V90M112 0V90" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+                <path d="M60 14 65 28H55Z" style="fill: var(--v-color-accent)"/>
+                <g fill="currentColor">
+                  <path d="M45 22 50 36H40Z"/><path d="M75 22 80 36H70Z"/>
+                  <path d="M30 30 35 44H25Z"/><path d="M90 30 95 44H85Z"/>
+                  <path d="M15 38 20 52H10Z"/><path d="M105 38 110 52H100Z"/>
+                  <circle cx="60" cy="74" r="10"/>
+                </g>
+              </svg>
+              <p class="v-empty__title">У категорії «Клуби» поки порожньо</p>
+              <p class="v-empty__text">Тут зʼявляться новини клубів. Є що розповісти про свій клуб? Напишіть прес-службі.</p>
+              <div class="v-empty__actions">
+                <a class="v-btn v-btn--secondary" href="news.html">Усі новини</a>
+                <a class="v-btn v-btn--ghost" href="federation.html#contacts">Написати</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Не вдалося завантажити наступну сторінку</p>
+            <div class="v-alert v-alert--warning" role="status">
+              <span class="v-icon v-icon--alert-triangle v-alert__icon" aria-hidden="true"></span>
+              <div class="v-alert__content">
+                <p class="v-alert__title">Новини не завантажилися</p>
+                <p class="v-alert__text">Схоже, звʼязок перервався. Уже відкриті новини лишаються на сторінці.</p>
+              </div>
+              <div class="v-alert__actions"><button class="v-btn v-btn--sm v-btn--secondary" type="button"><span class="v-icon v-icon--sync" aria-hidden="true"></span>Спробувати ще раз</button></div>
+            </div>
+            <div class="v-card wc-news-card">
+              <div class="v-card__media" style="--v-media-pos: 50% 30%"><img src="../assets/photos/athlete-11.webp" alt="" width="1000" height="1497" loading="lazy"></div>
+              <div class="v-card__body">
+                <p class="wc-news-card__top"><span class="wc-cat wc-cat--tournaments">Турніри</span><time datetime="2026-09-22">22.09.2026</time></p>
+                <h3 class="v-card__title">Підсумки 1 етапу 27ЧУ у Львові</h3>
+              </div>
+            </div>
+            <p class="wc-spec__note">Помилка — у блоці над списком, а не замість нього. Кнопка повторює запит, нічого не скидаючи.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- shell:footer -->
+  <footer class="v-footer v-lanes w-footer">
+    <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="v-container">
+      <div class="w-footer__grid">
+        <div class="w-footer__brand">
+          <a class="w-footer__badge" href="index.html"><img src="../brand/vfsb-badge-inverse.svg" width="88" height="88" alt="ВФСБ: на головну"></a>
+          <p class="w-footer__name">Всеукраїнська федерація спортивного боулінгу</p>
+          <p class="w-footer__about v-footer__muted v-small">Чемпіонати України, офіційний рейтинг спортсменів і клуби з усієї країни. Працюємо з 2005 року.</p>
+        </div>
+        <nav aria-labelledby="ft-competitions">
+          <p class="v-footer__title" id="ft-competitions">Змагання</p>
+          <ul class="v-footer__links">
+            <li><a href="calendar.html">Календар</a></li>
+            <li><a href="tournament.html">Результати</a></li>
+            <li><a href="rating.html">Рейтинг</a></li>
+            <li><a href="clubs.html">Клуби</a></li>
+            <li><a href="registration.html">Заявка на турнір</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="ft-federation">
+          <p class="v-footer__title" id="ft-federation">Федерація</p>
+          <ul class="v-footer__links">
+            <li><a href="news.html">Новини</a></li>
+            <li><a href="gallery.html">Фото</a></li>
+            <li><a href="federation.html">Про федерацію</a></li>
+            <li><a href="federation.html#documents">Документи й положення</a></li>
+          </ul>
+        </nav>
+        <div class="w-footer__contacts">
+          <p class="v-footer__title">Контакти</p>
+          <a class="w-footer__mail" href="mailto:info@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>info@bowling.com.ua</a>
+          <p class="v-footer__muted v-small">Київ, Україна</p>
+          <ul class="w-social" aria-label="Ми в соцмережах">
+            <li><a href="#" aria-label="Facebook"><span class="v-icon w-icon--facebook" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Instagram"><span class="v-icon w-icon--instagram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Telegram"><span class="v-icon w-icon--telegram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="YouTube"><span class="v-icon w-icon--youtube" aria-hidden="true"></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="v-footer__bottom">
+        <span>© ВФСБ 2005–2026</span>
+        <a href="federation.html#privacy">Політика конфіденційності</a>
+        <span>Шрифт e-Ukraine, <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a></span>
+      </div>
+    </div>
+  </footer>
+  <!-- /shell:footer -->
+</body>
+</html>

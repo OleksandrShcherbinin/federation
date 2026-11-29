@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Спортсмен · застосунок ВФСБ</title>
+<link rel="stylesheet" href="../../tokens/fonts.css">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../assets/vfsb.css">
+<link rel="stylesheet" href="../app.css">
+<script src="../../assets/mockup.js"></script>
+<script src="../app.js"></script>
+</head>
+<body class="m-app">
+<a class="m-back-to-index" href="../index.html"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span>Усі екрани</a>
+
+<div class="m-screen">
+  <div class="m-statusbar m-statusbar--light m-statusbar--overlay m-statusbar--brand" aria-hidden="true"><span>14:30</span><span class="m-statusbar__icons"><i class="m-sb-signal"></i><i class="m-sb-wifi"></i><i class="m-sb-battery"></i></span></div>
+
+  <main class="m-scroll" aria-labelledby="a-name">
+    <header class="m-hero">
+      <div class="m-hero__lanes v-lanes" aria-hidden="true"></div>
+      <div style="height: var(--m-safe-top)"></div>
+      <nav class="m-nav" aria-label="Навігація екрана" style="position:relative">
+        <div class="m-nav__start"><a class="m-back" href="rating.html"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span>Рейтинг</a></div>
+        <div class="m-nav__title" aria-hidden="true"></div>
+        <div class="m-nav__end">
+          <button class="v-icon-btn" type="button" aria-label="Поділитися сторінкою спортсмена"><span class="v-icon m-icon--share" aria-hidden="true"></span></button>
+        </div>
+      </nav>
+      <div class="m-hero__id">
+        <span class="v-avatar v-avatar--xl" aria-hidden="true">ОК</span>
+        <div>
+          <h1 class="m-hero__name" id="a-name">Олександр Коваленко</h1>
+          <p class="m-hero__club">«Страйк», Київ · чоловіки</p>
+        </div>
+      </div>
+      <div class="m-hero__actions">
+        <button class="m-follow" type="button" aria-pressed="true" data-toggle>
+          <span class="m-follow__off"><span class="v-icon m-icon--star" aria-hidden="true"></span>Стежити</span>
+          <span class="m-follow__on"><span class="v-icon m-icon--star-fill" aria-hidden="true"></span>Ви стежите</span>
+        </button>
+        <button class="m-hero-iconbtn" type="button" aria-pressed="true" data-toggle aria-label="Сповіщення про результати цього спортсмена"><span class="v-icon m-icon--bell-fill" aria-hidden="true"></span></button>
+      </div>
+    </header>
+
+    <div class="m-stats" style="grid-template-columns: 0.8fr 0.9fr 1.3fr">
+      <div class="v-stat v-stat--accent">
+        <span class="v-stat__label">Рейтинг</span>
+        <span class="v-stat__value">1<span class="v-sr-only"> місце</span></span>
+        <span class="v-stat__meta"><span class="v-delta v-delta--up" style="color:inherit"><span class="v-sr-only">Піднявся на</span>1</span></span>
+      </div>
+      <div class="v-stat">
+        <span class="v-stat__label">Очки</span>
+        <span class="v-stat__value">68</span>
+        <span class="v-stat__meta">2 етапи з 7</span>
+      </div>
+      <div class="v-stat">
+        <span class="v-stat__label">Середній</span>
+        <span class="v-stat__value">223,19</span>
+        <span class="v-stat__meta">16 ігор сезону</span>
+      </div>
+    </div>
+
+    <!-- Current tournament -->
+    <section class="m-section" aria-labelledby="now-title">
+      <div class="m-section__head">
+        <h2 class="m-section__title" id="now-title">Зараз грає</h2>
+        <a class="m-section__more" href="live.html">Таблиця<span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+      </div>
+      <div class="m-card m-nowcard" style="margin-inline: var(--m-gutter)">
+        <div class="m-nowcard__top">
+          <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+          <span class="m-meta">27ЧУ · 3 етап · Київ</span>
+        </div>
+        <div class="m-nowcard__sum">
+          <div><span class="m-kicker">Місце</span><b>2</b></div>
+          <div><span class="m-kicker">Сума</span><b>912</b></div>
+          <div><span class="m-kicker">Середній</span><b>228,00</b></div>
+        </div>
+        <dl class="m-gamecells" aria-label="Ігри кваліфікації">
+          <div class="m-gamecell"><dt>Г1</dt><dd>238</dd></div>
+          <div class="m-gamecell"><dt>Г2</dt><dd>201</dd></div>
+          <div class="m-gamecell"><dt>Г3</dt><dd>229</dd></div>
+          <div class="m-gamecell is-best"><dt>Г4</dt><dd>244<span class="v-sr-only">, найкраща гра</span></dd></div>
+          <div class="m-gamecell is-todo"><dt>Г5</dt><dd>—<span class="v-sr-only">ще не зіграна</span></dd></div>
+          <div class="m-gamecell is-todo"><dt>Г6</dt><dd>—<span class="v-sr-only">ще не зіграна</span></dd></div>
+        </dl>
+        <p class="m-statusline" style="margin-top:12px"><span class="v-icon v-icon--clock" style="--v-icon-size:16px" aria-hidden="true"></span><span>Оновлено о <time datetime="2026-11-29T14:30:05">14:30:05</time> · зіграно 4 з 6</span></p>
+      </div>
+    </section>
+
+    <!-- Season -->
+    <section class="m-section" aria-labelledby="season-title">
+      <div class="m-section__head">
+        <h2 class="m-section__title" id="season-title">Сезон 2026–27</h2>
+        <span class="m-meta">очки за етапи</span>
+      </div>
+      <div class="m-card" style="margin-inline: var(--m-gutter); padding-top: 16px">
+        <div class="m-strip" role="img" aria-label="Очки за етапи: 1 етап — 34, 2 етап — 34, 3 етап триває, етапи 4–7 ще попереду">
+          <div class="m-strip__col"><span class="m-strip__val">34</span><span class="m-strip__bar" style="--h: 82px"></span></div>
+          <div class="m-strip__col"><span class="m-strip__val">34</span><span class="m-strip__bar" style="--h: 82px"></span></div>
+          <div class="m-strip__col"><span class="m-strip__val" style="color: var(--v-color-live)">…</span><span class="m-strip__bar is-live" style="--h: 82px"></span></div>
+          <div class="m-strip__col"><span class="m-strip__bar is-todo"></span></div>
+          <div class="m-strip__col"><span class="m-strip__bar is-todo"></span></div>
+          <div class="m-strip__col"><span class="m-strip__bar is-todo"></span></div>
+          <div class="m-strip__col"><span class="m-strip__bar is-todo"></span></div>
+        </div>
+        <div class="m-strip__axis" aria-hidden="true"><span>1</span><span>2</span><span class="is-live">3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+        <p class="m-group-note" style="margin: 10px 16px 14px; padding: 0"><span class="m-strip__key" aria-hidden="true"></span>3 етап триває: очки зʼявляться після фіналу. Рейтинг — сума очок без 2 найгірших результатів; незіграний етап — 0.</p>
+
+        <a class="m-stage" href="#">
+          <span class="m-stage__no" aria-hidden="true">1</span>
+          <span><span class="m-stage__title" style="display:block">1 етап · Львів</span><span class="m-stage__sub">20–21.09 · сер. 219,00</span></span>
+          <span class="m-stage__res"><b><span class="v-medal v-medal--silver" style="width:22px;height:22px;font-size:12px;margin-right:4px;vertical-align:-4px" aria-hidden="true">2</span>2 місце</b><span>34 очки</span></span>
+        </a>
+        <a class="m-stage" href="#">
+          <span class="m-stage__no" aria-hidden="true">2</span>
+          <span><span class="m-stage__title" style="display:block">2 етап · Одеса</span><span class="m-stage__sub">25–26.10 · сер. 224,17</span></span>
+          <span class="m-stage__res"><b><span class="v-medal v-medal--silver" style="width:22px;height:22px;font-size:12px;margin-right:4px;vertical-align:-4px" aria-hidden="true">2</span>2 місце</b><span>34 очки</span></span>
+        </a>
+        <a class="m-stage" href="live.html">
+          <span class="m-stage__no" aria-hidden="true" style="background: var(--v-color-live-subtle); color: var(--v-color-live)">3</span>
+          <span><span class="m-stage__title" style="display:block">3 етап · Київ</span><span class="m-stage__sub">28–30.11 · сер. 228,00</span></span>
+          <span class="m-stage__res"><b style="color: var(--v-color-live)">наживо</b><span>2 після 4 ігор</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="m-section" aria-labelledby="prev-title">
+      <div class="m-section__head"><h2 class="m-section__title" id="prev-title">Попередні сезони</h2></div>
+      <ul class="m-list" role="list" style="margin-inline: var(--m-gutter)">
+        <li><a class="m-li m-li--noicon" href="#"><span><span class="m-li__label" style="font-weight:700">26ЧУ · 2025–26</span><span class="m-li__sub">7 етапів · сер. 216,40</span></span><span class="m-li__value">3 місце · 163<span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></span></a></li>
+        <li><a class="m-li m-li--noicon" href="#"><span><span class="m-li__label" style="font-weight:700">25ЧУ · 2024–25</span><span class="m-li__sub">6 етапів · сер. 211,85</span></span><span class="m-li__value">5 місце · 148<span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <nav class="v-bottom-nav v-bottom-nav--static m-tabbar" aria-label="Розділи застосунку">
+    <a class="v-bottom-nav__item" href="home.html"><span class="v-icon v-icon--home m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--home-fill m-tab-icon--fill" aria-hidden="true"></span>Головна</a>
+    <a class="v-bottom-nav__item" href="calendar.html"><span class="v-icon v-icon--calendar m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--calendar-fill m-tab-icon--fill" aria-hidden="true"></span>Турніри<span class="m-tab-live" aria-hidden="true"></span><span class="v-sr-only">, триває турнір</span></a>
+    <a class="v-bottom-nav__item" href="rating.html" aria-current="page"><span class="v-icon m-icon--podium m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--podium-fill m-tab-icon--fill" aria-hidden="true"></span>Рейтинг</a>
+    <a class="v-bottom-nav__item" href="#"><span class="v-icon m-icon--star m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--star-fill m-tab-icon--fill" aria-hidden="true"></span>Обране</a>
+    <a class="v-bottom-nav__item" href="profile.html"><span class="v-icon v-icon--user m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--user-fill m-tab-icon--fill" aria-hidden="true"></span>Профіль</a>
+  </nav>
+  <div class="m-home-indicator" aria-hidden="true"></div>
+</div>
+</body>
+</html>

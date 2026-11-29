@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0B3D91" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101D36" media="(prefers-color-scheme: dark)">
+  <title>Про федерацію · ВФСБ</title>
+  <meta name="description" content="Всеукраїнська федерація спортивного боулінгу: місія, історія з 2005 року, керівництво, документи й положення, партнери, контакти.">
+  <!-- SSR. og:title "Всеукраїнська федерація спортивного боулінгу"; og:image = hero photo crop 1200x630.
+       Documents are real files with stable URLs (/docs/polozhennia-27chu.pdf); old bowling.com.ua document URLs 301 here. -->
+  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens/fonts.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../assets/vfsb.css">
+  <link rel="stylesheet" href="web.css">
+  <link rel="stylesheet" href="content.css">
+  <script src="../assets/mockup.js"></script>
+</head>
+<body>
+  <a class="v-skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- shell:header -->
+  <header class="v-header w-header">
+    <div class="v-container v-header__inner w-header__inner">
+      <a class="w-logo-link" href="index.html">
+        <img class="w-logo" src="../brand/vfsb-lockup-compact-inverse.svg" width="345" height="120" alt="ВФСБ, Всеукраїнська федерація спортивного боулінгу: на головну">
+      </a>
+
+      <!-- Desktop navigation (from 1280 px) -->
+      <nav class="v-nav w-nav" aria-label="Основні розділи">
+        <a class="v-nav__link" href="calendar.html">Календар</a>
+        <a class="v-nav__link" href="tournament.html">Результати</a>
+        <a class="v-nav__link" href="rating.html">Рейтинг</a>
+        <a class="v-nav__link" href="clubs.html">Клуби</a>
+        <a class="v-nav__link" href="news.html">Новини</a>
+        <a class="v-nav__link" href="gallery.html">Фото</a>
+        <a class="v-nav__link" href="federation.html" aria-current="page">Федерація</a>
+      </nav>
+
+      <div class="v-header__actions w-header__actions">
+        <!-- Live pill: shown only while a tournament is live; stays visible on phones -->
+        <a class="w-live" href="tournament.html">
+          <span class="w-live__badge"><span class="v-live-dot" aria-hidden="true"></span>Наживо<span class="w-live__sep" aria-hidden="true">·</span>3 етап</span><span class="v-sr-only">: результати 27-го Чемпіонату України</span>
+        </a>
+        <div class="v-lang w-header__lang" role="group" aria-label="Мова сайту">
+          <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+          <a href="#" lang="en" hreflang="en">ENG</a>
+        </div>
+        <a class="v-btn v-btn--accent v-btn--sm w-header__cta" href="registration.html">Заявка на турнір</a>
+
+        <!-- Burger + full-screen menu (below 1280 px). <details> works without JS. -->
+        <details class="v-menu w-menu">
+          <summary class="v-burger" aria-label="Меню">
+            <span class="v-icon v-icon--menu" aria-hidden="true"></span>
+            <span class="v-icon v-icon--x" aria-hidden="true"></span>
+          </summary>
+          <div class="v-menu__panel w-menu__panel">
+            <a class="w-menu__live" href="tournament.html">
+              <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+              <strong>27ЧУ · 3 етап · Київ</strong>
+              <span class="v-small">Кваліфікація · гра 4 з 6</span>
+              <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span>
+            </a>
+            <nav aria-label="Основні розділи (меню)">
+            <a class="v-menu__link" href="calendar.html">Календар <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="tournament.html">Результати <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="rating.html">Рейтинг <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="clubs.html">Клуби <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="news.html">Новини <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="gallery.html">Фото <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="federation.html" aria-current="page">Федерація <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            </nav>
+            <div class="w-menu__foot">
+              <a class="v-btn v-btn--accent v-btn--lg v-btn--block" href="registration.html">Заявка на турнір</a>
+              <div class="v-lang" role="group" aria-label="Мова сайту">
+                <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+                <a href="#" lang="en" hreflang="en">ENG</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /shell:header -->
+
+  <main id="main" tabindex="-1">
+    <!-- ===================== HERO ===================== -->
+    <section class="v-hero v-hero--cut v-lanes wc-hero--compact" style="--v-hero-pos: 50% 18%; --v-hero-pos-md: 50% 30%" aria-labelledby="fed-title">
+      <div class="v-hero__media"><img src="../assets/photos/athlete-08.webp" alt="" width="1000" height="1497" fetchpriority="high"></div>
+      <div class="v-container">
+        <div class="v-hero__content">
+          <nav class="w-crumbs wc-hero__crumbs" aria-label="Ви тут">
+            <ol>
+              <li><a href="index.html">Головна</a></li>
+              <li><span aria-current="page">Федерація</span></li>
+            </ol>
+          </nav>
+          <p class="v-cluster v-cluster--sm"><span class="v-badge v-badge--accent v-badge--slant">З 2005 року</span></p>
+          <h1 id="fed-title" class="v-hero__title">Всеукраїнська федерація <em>спортивного боулінгу</em></h1>
+          <p class="v-hero__lead">Проводимо Чемпіонат і Кубок України, ведемо офіційний рейтинг спортсменів, обʼєднуємо клуби й готуємо збірну до міжнародних стартів.</p>
+          <div class="v-hero__actions">
+            <a class="v-btn v-btn--accent v-btn--lg" href="#documents">Документи й положення</a>
+            <a class="v-btn v-btn--on-dark v-btn--lg" href="#contacts">Контакти</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- In-page navigation: sticks under the site header -->
+    <nav class="wc-subnav" aria-label="Розділи сторінки">
+      <div class="v-container">
+        <div class="v-tabs">
+          <a class="v-tab" href="#mission" aria-current="location">Місія</a>
+          <a class="v-tab" href="#history">Історія</a>
+          <a class="v-tab" href="#leadership">Керівництво</a>
+          <a class="v-tab" href="#documents">Документи</a>
+          <a class="v-tab" href="#partners">Партнери</a>
+          <a class="v-tab" href="#contacts">Контакти</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===================== MISSION ===================== -->
+    <section id="mission" class="v-section" aria-labelledby="mission-title">
+      <div class="v-container v-stack v-stack--lg">
+        <div class="w-shead">
+          <div>
+            <h2 id="mission-title" class="v-tick wc-h2">Місія</h2>
+            <p class="wc-section-lead v-lead">Зробити спортивний боулінг в Україні чесним, відкритим і досяжним: від першого тренування в клубі до виступу за збірну.</p>
+          </div>
+        </div>
+        <div class="wc-stats">
+          <div class="v-stat"><p class="v-stat__label">Рік заснування</p><p class="v-stat__value">2005</p><p class="v-stat__meta">21 рік федерації</p></div>
+          <div class="v-stat v-stat--accent"><p class="v-stat__label">Чемпіонат України</p><p class="v-stat__value">27<span class="v-stat__unit">-й</span></p><p class="v-stat__meta">сезон 2026–27, 7 етапів</p></div>
+          <div class="v-stat"><p class="v-stat__label">Клуби</p><p class="v-stat__value">8</p><p class="v-stat__meta">у 8 містах</p></div>
+          <div class="v-stat"><p class="v-stat__label">У рейтингу</p><p class="v-stat__value">140+</p><p class="v-stat__meta">спортсменів сезону 2026–27</p></div>
+        </div>
+        <ul class="wc-pillars" role="list">
+          <li class="wc-pillar">
+            <span class="wc-pillar__icon" aria-hidden="true"><span class="v-icon v-icon--trophy"></span></span>
+            <h3 class="wc-pillar__title">Змагання</h3>
+            <p>Чемпіонат України з 7 етапів, Кубок України й чемпіонат серед юніорів. Онлайн-заявки, жеребкування і результати наживо.</p>
+            <a class="v-link-more" href="calendar.html">Календар сезону <span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a>
+          </li>
+          <li class="wc-pillar">
+            <span class="wc-pillar__icon" aria-hidden="true"><span class="v-icon v-icon--chart"></span></span>
+            <h3 class="wc-pillar__title">Чесний рейтинг</h3>
+            <p>Офіційний рейтинг оновлюється в день закриття турніру. Кожне виправлення результату записується: хто, коли, чому.</p>
+            <a class="v-link-more" href="rating.html">Рейтинг <span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a>
+          </li>
+          <li class="wc-pillar">
+            <span class="wc-pillar__icon" aria-hidden="true"><span class="v-icon w-icon--users"></span></span>
+            <h3 class="wc-pillar__title">Клуби й розвиток</h3>
+            <p>Підтримуємо клуби, юніорські секції й тренерів. Відбираємо й готуємо збірну до чемпіонатів EBF та IBF.</p>
+            <a class="v-link-more" href="clubs.html">Клуби <span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== HISTORY ===================== -->
+    <section id="history" class="v-section v-section--surface" aria-labelledby="history-title">
+      <div class="v-container v-stack v-stack--lg">
+        <div class="w-shead">
+          <h2 id="history-title" class="v-tick wc-h2">Історія</h2>
+        </div>
+        <ol class="wc-timeline">
+          <li><span class="wc-timeline__year">2005</span><span class="wc-timeline__title">Заснування</span><p>Клуби з пʼяти міст обʼєднуються у Всеукраїнську федерацію спортивного боулінгу.</p></li>
+          <li><span class="wc-timeline__year">2008</span><span class="wc-timeline__title">Офіційний рейтинг</span><p>Перший рейтинг спортсменів за підсумками етапів чемпіонату.</p></li>
+          <li><span class="wc-timeline__year">2013</span><span class="wc-timeline__title">Юніори</span><p>Чемпіонат України серед юніорів стає щорічним.</p></li>
+          <li><span class="wc-timeline__year">2019</span><span class="wc-timeline__title">Збірна в Європі</span><p>Збірна України виступає на Чемпіонаті Європи EBF.</p></li>
+          <li><span class="wc-timeline__year">2022</span><span class="wc-timeline__title">Сезон попри війну</span><p>Етапи тривають: укриття, резервні дати й паперовий протокол як запасний план.</p></li>
+          <li class="is-now"><span class="wc-timeline__year">2026</span><span class="wc-timeline__title">Цифрова платформа</span><p>Онлайн-заявки, результати наживо й рейтинг у день турніру.</p></li>
+        </ol>
+        <div class="w-annot">
+          <p class="w-annot__tag"><span class="v-icon v-icon--info" aria-hidden="true"></span>Макет</p>
+          <p>Роки й події — чернетка для макета. Факти перевіряє й заповнює контент-менеджер разом із виконавчою дирекцією.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LEADERSHIP ===================== -->
+    <section id="leadership" class="v-section" aria-labelledby="lead-title">
+      <div class="v-container v-stack v-stack--lg">
+        <div class="w-shead">
+          <div>
+            <h2 id="lead-title" class="v-tick wc-h2">Керівництво</h2>
+            <p class="wc-section-lead">Пишіть одразу тому, хто відповідає за ваше питання. Адреси рольові: вони не змінюються, коли змінюються люди.</p>
+          </div>
+        </div>
+        <ul class="wc-roles" role="list">
+          <li class="wc-role">
+            <span class="wc-role__icon" aria-hidden="true"><span class="v-icon wc-icon--flag"></span></span>
+            <h3 class="wc-role__title">Президент федерації</h3>
+            <p class="wc-role__text">Представляє федерацію в Україні й у міжнародних організаціях, очолює виконавчий комітет.</p>
+            <a class="wc-role__link" href="mailto:president@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>president@bowling.com.ua</a>
+          </li>
+          <li class="wc-role">
+            <span class="wc-role__icon" aria-hidden="true"><span class="v-icon wc-icon--building"></span></span>
+            <h3 class="wc-role__title">Виконавчий директор</h3>
+            <p class="wc-role__text">Керує дирекцією, партнерствами й сайтом. Призначає ролі в системі змагань.</p>
+            <a class="wc-role__link" href="mailto:director@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>director@bowling.com.ua</a>
+          </li>
+          <li class="wc-role">
+            <span class="wc-role__icon" aria-hidden="true"><span class="v-icon v-icon--calendar"></span></span>
+            <h3 class="wc-role__title">Головний секретар змагань</h3>
+            <p class="wc-role__text">Календар, формати турнірів, жеребкування, протоколи й розрахунок рейтингу.</p>
+            <a class="wc-role__link" href="mailto:secretary@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>secretary@bowling.com.ua</a>
+          </li>
+          <li class="wc-role">
+            <span class="wc-role__icon" aria-hidden="true"><span class="v-icon wc-icon--whistle"></span></span>
+            <h3 class="wc-role__title">Голова суддівської колегії</h3>
+            <p class="wc-role__text">Судді на етапах, розгляд спірних результатів і повторне відкриття закритих турнірів.</p>
+            <a class="wc-role__link" href="mailto:judges@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>judges@bowling.com.ua</a>
+          </li>
+          <li class="wc-role">
+            <span class="wc-role__icon" aria-hidden="true"><span class="v-icon w-icon--target"></span></span>
+            <h3 class="wc-role__title">Головний тренер збірної</h3>
+            <p class="wc-role__text">Відбір і підготовка збірної до чемпіонатів Європи й світу.</p>
+            <a class="wc-role__link" href="mailto:team@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>team@bowling.com.ua</a>
+          </li>
+          <li class="wc-role">
+            <span class="wc-role__icon" aria-hidden="true"><span class="v-icon v-icon--news"></span></span>
+            <h3 class="wc-role__title">Прес-служба</h3>
+            <p class="wc-role__text">Новини, фотоальбоми, акредитація медіа на етапи.</p>
+            <a class="wc-role__link" href="mailto:press@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>press@bowling.com.ua</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== DOCUMENTS ===================== -->
+    <section id="documents" class="v-section v-section--surface" aria-labelledby="docs-title">
+      <div class="v-container v-stack v-stack--lg">
+        <div class="w-shead">
+          <div>
+            <h2 id="docs-title" class="v-tick wc-h2">Документи й положення</h2>
+            <p class="wc-section-lead">Чинні редакції. Попередні версії зберігаємо в архіві, щоб можна було перевірити, за якими правилами пройшов турнір.</p>
+          </div>
+        </div>
+
+        <div class="v-stack v-stack--sm">
+          <h3 class="v-h4">Змагання</h3>
+          <ul class="wc-docs" role="list">
+            <li>
+              <a class="wc-doc" href="#" download>
+                <span class="wc-doc__file" aria-hidden="true"><span class="v-icon w-icon--file"></span><span class="wc-filetag">PDF</span></span>
+                <span class="wc-doc__main">
+                  <span class="wc-doc__title">Положення 27-го Чемпіонату України, сезон 2026–27</span>
+                  <span class="wc-doc__meta"><span>PDF · 1,4 МБ</span><span>Редакція від 01.09.2026</span></span>
+                </span>
+                <span class="wc-doc__dl"><span class="v-icon v-icon--download" aria-hidden="true"></span><span>Завантажити</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="wc-doc" href="#" download>
+                <span class="wc-doc__file" aria-hidden="true"><span class="v-icon w-icon--file"></span><span class="wc-filetag">PDF</span></span>
+                <span class="wc-doc__main">
+                  <span class="wc-doc__title">Положення про рейтинг ВФСБ</span>
+                  <span class="wc-doc__meta"><span>PDF · 612 КБ</span><span>Редакція від 01.09.2026</span></span>
+                </span>
+                <span class="wc-doc__dl"><span class="v-icon v-icon--download" aria-hidden="true"></span><span>Завантажити</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="wc-doc" href="#" download>
+                <span class="wc-doc__file" aria-hidden="true"><span class="v-icon w-icon--file"></span><span class="wc-filetag">PDF</span></span>
+                <span class="wc-doc__main">
+                  <span class="wc-doc__title">Правила гри</span>
+                  <span class="wc-doc__meta"><span>PDF · 2,1 МБ</span><span>Редакція від 12.03.2025</span></span>
+                </span>
+                <span class="wc-doc__dl"><span class="v-icon v-icon--download" aria-hidden="true"></span><span>Завантажити</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="wc-doc" href="#" download>
+                <span class="wc-doc__file" aria-hidden="true"><span class="v-icon w-icon--file"></span><span class="wc-filetag">PDF</span></span>
+                <span class="wc-doc__main">
+                  <span class="wc-doc__title">Система відбору до збірної України 2027</span>
+                  <span class="wc-doc__meta"><span class="v-badge v-badge--accent">Нове</span><span>PDF · 486 КБ</span><span>Від 14.11.2026</span></span>
+                </span>
+                <span class="wc-doc__dl"><span class="v-icon v-icon--download" aria-hidden="true"></span><span>Завантажити</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="wc-doc" href="#" download>
+                <span class="wc-doc__file" aria-hidden="true"><span class="v-icon w-icon--file"></span><span class="wc-filetag">PDF</span></span>
+                <span class="wc-doc__main">
+                  <span class="wc-doc__title">Регламент вибору натирок</span>
+                  <span class="wc-doc__meta"><span class="v-badge v-badge--info">Оновлено</span><span>PDF · 318 КБ</span><span>Редакція від 30.10.2026</span></span>
+                </span>
+                <span class="wc-doc__dl"><span class="v-icon v-icon--download" aria-hidden="true"></span><span>Завантажити</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="v-stack v-stack--sm">
+          <h3 class="v-h4">Федерація</h3>
+          <ul class="wc-docs" role="list">
+            <li>
+              <a class="wc-doc" href="#" download>
+                <span class="wc-doc__file" aria-hidden="true"><span class="v-icon w-icon--file"></span><span class="wc-filetag">PDF</span></span>
+                <span class="wc-doc__main">
+                  <span class="wc-doc__title">Статут ВФСБ</span>
+                  <span class="wc-doc__meta"><span>PDF · 3,8 МБ</span><span>Редакція від 18.05.2021</span></span>
+                </span>
+                <span class="wc-doc__dl"><span class="v-icon v-icon--download" aria-hidden="true"></span><span>Завантажити</span></span>
+              </a>
+            </li>
+            <li id="privacy">
+              <a class="wc-doc" href="#privacy">
+                <span class="wc-doc__file" aria-hidden="true"><span class="v-icon v-icon--shield"></span></span>
+                <span class="wc-doc__main">
+                  <span class="wc-doc__title">Політика конфіденційності</span>
+                  <span class="wc-doc__meta"><span>Сторінка сайту</span><span>Які дані збираємо, хто їх бачить, як попросити видалити</span></span>
+                </span>
+                <span class="wc-doc__dl"><span class="v-icon v-icon--arrow-right" aria-hidden="true"></span><span>Читати</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <p class="v-small v-muted">Шукаєте документ зі старого сайту? Посилання на bowling.com.ua автоматично ведуть сюди. Якщо чогось бракує — напишіть на <a class="v-link" href="mailto:info@bowling.com.ua">info@bowling.com.ua</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===================== PARTNERS ===================== -->
+    <section id="partners" class="v-section" aria-labelledby="partners-title">
+      <div class="v-container v-stack v-stack--lg">
+        <div class="w-shead">
+          <div>
+            <h2 id="partners-title" class="v-tick wc-h2">Партнери</h2>
+            <p class="wc-section-lead">Боулінг-центри, що приймають етапи, і компанії, які підтримують спорт.</p>
+          </div>
+          <a class="v-link-more" href="#contacts">Стати партнером <span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a>
+        </div>
+        <ul class="wc-partners" role="list">
+          <li class="wc-partner"><span class="wc-partner__logo"><span class="v-icon wc-icon--ball" aria-hidden="true"></span>Страйк Арена</span><span class="wc-partner__kind">Боулінг-центр · Київ</span></li>
+          <li class="wc-partner"><span class="wc-partner__logo"><span class="v-icon wc-icon--ball" aria-hidden="true"></span>Маяк Боулінг</span><span class="wc-partner__kind">Боулінг-центр · Одеса</span></li>
+          <li class="wc-partner"><span class="wc-partner__logo"><span class="v-icon wc-icon--ball" aria-hidden="true"></span>Січ Боул</span><span class="wc-partner__kind">Боулінг-центр · Дніпро</span></li>
+          <li class="wc-partner"><span class="wc-partner__logo"><span class="v-icon wc-icon--ball" aria-hidden="true"></span>Леополь Боул</span><span class="wc-partner__kind">Боулінг-центр · Львів</span></li>
+          <li class="wc-partner wc-partner--empty"><span class="wc-partner__logo"><span class="v-icon v-icon--image" aria-hidden="true"></span>Логотип</span><span class="wc-partner__kind">Партнер з екіпірування</span></li>
+          <li class="wc-partner wc-partner--empty"><span class="wc-partner__logo"><span class="v-icon v-icon--image" aria-hidden="true"></span>Логотип</span><span class="wc-partner__kind">Медіапартнер</span></li>
+        </ul>
+        <p class="v-small v-muted">Логотипи партнерів — монохромні, в одній висоті, ведуть на сайт партнера. У макеті — назви-заглушки.</p>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTS ===================== -->
+    <section id="contacts" class="v-section v-section--surface" aria-labelledby="contacts-title">
+      <div class="v-container v-stack v-stack--lg">
+        <div class="w-shead">
+          <h2 id="contacts-title" class="v-tick wc-h2">Контакти</h2>
+        </div>
+        <ul class="wc-contacts" role="list">
+          <li>
+            <section class="wc-aside-card" aria-labelledby="c1">
+              <h3 id="c1" class="wc-aside-card__title">Виконавча дирекція</h3>
+              <dl class="wc-dl">
+                <div><span class="v-icon w-icon--mail" aria-hidden="true"></span><dt>Email</dt><dd><a href="mailto:info@bowling.com.ua">info@bowling.com.ua</a></dd></div>
+                <div><span class="v-icon wc-icon--phone" aria-hidden="true"></span><dt>Телефон</dt><dd><a href="tel:+380440000000">+380 44 000 00 00</a> · пн–пт 10:00–18:00</dd></div>
+                <div><span class="v-icon v-icon--map-pin" aria-hidden="true"></span><dt>Адреса</dt><dd>Київ, Україна · зустрічі за домовленістю</dd></div>
+              </dl>
+            </section>
+          </li>
+          <li>
+            <section class="wc-aside-card" aria-labelledby="c2">
+              <h3 id="c2" class="wc-aside-card__title">Змагання й заявки</h3>
+              <dl class="wc-dl">
+                <div><span class="v-icon v-icon--calendar" aria-hidden="true"></span><dt>Календар, протоколи, рейтинг</dt><dd><a href="mailto:secretary@bowling.com.ua">secretary@bowling.com.ua</a></dd></div>
+                <div><span class="v-icon v-icon--check-circle" aria-hidden="true"></span><dt>Підтвердження заявок і оплат</dt><dd><a href="mailto:zayavky@bowling.com.ua">zayavky@bowling.com.ua</a></dd></div>
+              </dl>
+              <a class="v-btn v-btn--secondary" href="registration.html">Подати заявку на турнір</a>
+            </section>
+          </li>
+          <li>
+            <section class="wc-aside-card" aria-labelledby="c3">
+              <h3 id="c3" class="wc-aside-card__title">Медіа й соцмережі</h3>
+              <dl class="wc-dl">
+                <div><span class="v-icon v-icon--news" aria-hidden="true"></span><dt>Прес-служба, акредитація</dt><dd><a href="mailto:press@bowling.com.ua">press@bowling.com.ua</a></dd></div>
+              </dl>
+              <div class="wc-social">
+                <a class="v-btn v-btn--secondary v-btn--icon" href="#" aria-label="Telegram"><span class="v-icon w-icon--telegram" aria-hidden="true"></span></a>
+                <a class="v-btn v-btn--secondary v-btn--icon" href="#" aria-label="Facebook"><span class="v-icon w-icon--facebook" aria-hidden="true"></span></a>
+                <a class="v-btn v-btn--secondary v-btn--icon" href="#" aria-label="Instagram"><span class="v-icon w-icon--instagram" aria-hidden="true"></span></a>
+                <a class="v-btn v-btn--secondary v-btn--icon" href="#" aria-label="YouTube"><span class="v-icon w-icon--youtube" aria-hidden="true"></span></a>
+              </div>
+            </section>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- shell:footer -->
+  <footer class="v-footer v-lanes w-footer">
+    <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="v-container">
+      <div class="w-footer__grid">
+        <div class="w-footer__brand">
+          <a class="w-footer__badge" href="index.html"><img src="../brand/vfsb-badge-inverse.svg" width="88" height="88" alt="ВФСБ: на головну"></a>
+          <p class="w-footer__name">Всеукраїнська федерація спортивного боулінгу</p>
+          <p class="w-footer__about v-footer__muted v-small">Чемпіонати України, офіційний рейтинг спортсменів і клуби з усієї країни. Працюємо з 2005 року.</p>
+        </div>
+        <nav aria-labelledby="ft-competitions">
+          <p class="v-footer__title" id="ft-competitions">Змагання</p>
+          <ul class="v-footer__links">
+            <li><a href="calendar.html">Календар</a></li>
+            <li><a href="tournament.html">Результати</a></li>
+            <li><a href="rating.html">Рейтинг</a></li>
+            <li><a href="clubs.html">Клуби</a></li>
+            <li><a href="registration.html">Заявка на турнір</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="ft-federation">
+          <p class="v-footer__title" id="ft-federation">Федерація</p>
+          <ul class="v-footer__links">
+            <li><a href="news.html">Новини</a></li>
+            <li><a href="gallery.html">Фото</a></li>
+            <li><a href="federation.html">Про федерацію</a></li>
+            <li><a href="federation.html#documents">Документи й положення</a></li>
+          </ul>
+        </nav>
+        <div class="w-footer__contacts">
+          <p class="v-footer__title">Контакти</p>
+          <a class="w-footer__mail" href="mailto:info@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>info@bowling.com.ua</a>
+          <p class="v-footer__muted v-small">Київ, Україна</p>
+          <ul class="w-social" aria-label="Ми в соцмережах">
+            <li><a href="#" aria-label="Facebook"><span class="v-icon w-icon--facebook" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Instagram"><span class="v-icon w-icon--instagram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Telegram"><span class="v-icon w-icon--telegram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="YouTube"><span class="v-icon w-icon--youtube" aria-hidden="true"></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="v-footer__bottom">
+        <span>© ВФСБ 2005–2026</span>
+        <a href="federation.html#privacy">Політика конфіденційності</a>
+        <span>Шрифт e-Ukraine, <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a></span>
+      </div>
+    </div>
+  </footer>
+  <!-- /shell:footer -->
+
+  <script>
+    /* Sub-navigation: mark the section in view (aria-current="location"). */
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      var links = Array.prototype.slice.call(document.querySelectorAll('.wc-subnav .v-tab'));
+      var map = {};
+      links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      var visible = {};
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+        var first = links.filter(function (a) { return visible[a.getAttribute('href').slice(1)]; })[0];
+        if (!first) return;
+        links.forEach(function (a) { a.removeAttribute('aria-current'); });
+        first.setAttribute('aria-current', 'location');
+        var bar = first.parentNode, l = first.offsetLeft - bar.offsetLeft;
+        if (l < bar.scrollLeft || l + first.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = l - 16;
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+    })();
+  </script>
+</body>
+</html>

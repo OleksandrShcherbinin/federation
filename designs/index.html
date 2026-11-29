@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ВФСБ · Дизайн платформи</title>
+  <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens/fonts.css">
+  <link rel="stylesheet" href="tokens/tokens.css">
+  <link rel="stylesheet" href="assets/vfsb.css">
+  <script src="assets/mockup.js"></script>
+  <style>
+    /* Hub page only: an index of every design artifact in this folder. */
+    .h-top { background: var(--v-blue-700); color: #fff; position: relative; overflow: hidden; }
+    .h-top::after { content: ""; position: absolute; right: -6%; top: 0; bottom: 0; width: 38%;
+      background: var(--v-yellow-400); transform: skewX(-20.6deg); transform-origin: bottom; opacity: .95; }
+    .h-top__inner { position: relative; z-index: 1; display: grid; gap: 24px; padding-block: 48px 56px; }
+    .h-top__brand { display: flex; align-items: center; gap: 16px; }
+    .h-top__brand img { height: 56px; width: auto; }
+    .h-top h1 { font-family: var(--v-font-display); font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.05; margin: 0; max-width: 14ch; }
+    .h-top p { max-width: 46rem; font-size: 1.125rem; line-height: 1.6; color: rgba(255,255,255,.88); margin: 0; }
+    .h-top .h-badge { position: absolute; right: 4%; top: 50%; translate: 0 -50%; width: min(30vw, 320px); z-index: 1; }
+    @media (max-width: 900px) { .h-top::after, .h-top .h-badge { display: none; } }
+    .h-facts { max-width: 40rem; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .9375rem; color: rgba(255,255,255,.88); }
+    .h-facts strong { color: #fff; }
+
+    .h-sec { padding-block: 48px 8px; }
+    .h-sec__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
+    .h-sec__head h2 { font-family: var(--v-font-display); font-size: clamp(1.5rem, 3vw, 2rem); margin: 0; display: flex; align-items: center; gap: 12px; }
+    .h-sec__head h2::before { content: ""; width: 10px; height: 26px; background: var(--v-color-accent); clip-path: polygon(40% 0, 100% 0, 60% 100%, 0 100%); }
+    .h-sec__head p { margin: 0; color: var(--v-color-text-muted); max-width: 44rem; }
+    .h-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+    .h-grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+    .h-card { display: flex; flex-direction: column; border: 1px solid var(--v-color-border); border-radius: 12px; overflow: hidden;
+      background: var(--v-color-surface); color: inherit; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+    .h-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(10, 20, 40, .14); }
+    .h-card:focus-visible { outline: 3px solid var(--v-color-focus); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .h-card, .h-card:hover { transition: none; transform: none; } }
+    .h-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--v-color-border); background: var(--v-color-bg); }
+    .h-card__body { padding: 14px 16px 16px; display: grid; gap: 4px; }
+    .h-card__title { font-weight: 700; font-size: 1.0625rem; }
+    .h-card__desc { color: var(--v-color-text-muted); font-size: .9375rem; line-height: 1.45; }
+    .h-card__path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8125rem; color: var(--v-color-text-muted); }
+    .h-docs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+    .h-doc { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--v-color-border); border-radius: 10px; background: var(--v-color-surface); color: inherit; text-decoration: none; }
+    .h-doc:hover { border-color: var(--v-color-primary); }
+    .h-doc strong { font-size: 1rem; }
+    .h-doc span { color: var(--v-color-text-muted); font-size: .9375rem; }
+    .h-logos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+    .h-logo { display: grid; place-items: center; gap: 10px; padding: 20px; border: 1px solid var(--v-color-border); border-radius: 12px; background: #fff; color: #151D2B; text-decoration: none; font-size: .875rem; }
+    .h-logo--dark { background: #0A1428; color: #fff; border-color: #0A1428; }
+    .h-logo--blue { background: #0B3D91; color: #fff; border-color: #0B3D91; }
+    .h-logo img { height: 120px; width: auto; max-width: 100%; }
+    .h-logo--wide img { height: 56px; }
+    .h-note { margin-top: 48px; padding: 20px 24px; border-left: 6px solid var(--v-color-accent); background: var(--v-color-surface); border-radius: 0 12px 12px 0; }
+    .h-note h3 { margin: 0 0 8px; font-size: 1.125rem; }
+    .h-note ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--v-color-text-muted); }
+    .h-foot { padding-block: 40px 64px; color: var(--v-color-text-muted); font-size: .875rem; }
+  </style>
+</head>
+<body>
+  <header class="h-top">
+    <div class="v-container h-top__inner">
+      <div class="h-top__brand"><img src="brand/vfsb-lockup-compact-inverse.svg" width="345" height="120" alt="ВФСБ"></div>
+      <h1>Дизайн платформи федерації</h1>
+      <p>Новий вигляд bowling.com.ua: бренд, публічний сайт, мобільний застосунок і система змагань. Синьо-жовта палітра, шрифт e-Ukraine, енергійний спортивний характер, дані на першому місці.</p>
+      <div class="h-facts">
+        <span><strong>Тимчасова тема</strong> — чекає затвердження керівництвом федерації</span>
+        <span><strong>Світла й темна</strong> тема — перемикач унизу праворуч</span>
+        <span>Версія 0.1 · 29.11.2026</span>
+      </div>
+    </div>
+    <img class="h-badge" src="brand/vfsb-badge.svg" width="512" height="512" alt="">
+  </header>
+
+  <main>
+    <section class="v-container h-sec" aria-labelledby="s-brand">
+      <div class="h-sec__head">
+        <h2 id="s-brand">Бренд</h2>
+        <p>Оновлена емблема 2005 року з силуетом, обведеним зі світлини спортсмена федерації. Кольори, шрифти й компоненти — в одному бренд-гіді.</p>
+      </div>
+      <div class="h-grid h-grid--wide">
+        <a class="h-card" href="brand/brand.html">
+          <img src="assets/previews/brand-guide.webp" width="720" height="450" alt="" loading="lazy">
+          <div class="h-card__body"><span class="h-card__title">Бренд-гід</span><span class="h-card__desc">Логотип на різних тлах, кольори з контрастом WCAG, типографіка, компоненти, фото й графічна мова.</span><span class="h-card__path">brand/brand.html</span></div>
+        </a>
+      </div>
+      <div class="h-logos v-mt-6" style="margin-top:20px">
+        <a class="h-logo" href="brand/vfsb-badge.svg"><img src="brand/vfsb-badge.svg" width="512" height="512" alt="Емблема, повнокольорова">Емблема</a>
+        <a class="h-logo h-logo--dark" href="brand/vfsb-badge-inverse.svg"><img src="brand/vfsb-badge-inverse.svg" width="512" height="512" alt="Емблема, інверсна">Інверсна</a>
+        <a class="h-logo" href="brand/vfsb-badge-mono.svg"><img src="brand/vfsb-badge-mono.svg" width="512" height="512" alt="Емблема, одноколірна">Одноколірна</a>
+        <a class="h-logo" href="brand/vfsb-mark.svg"><img src="brand/vfsb-mark.svg" width="512" height="512" alt="Знак без тексту">Знак до 48 px</a>
+        <a class="h-logo" href="brand/app-icon.svg"><img src="brand/app-icon.svg" width="1024" height="1024" alt="Іконка застосунку">Іконка застосунку</a>
+        <a class="h-logo h-logo--wide" href="brand/vfsb-lockup-horizontal.svg"><img src="brand/vfsb-lockup-horizontal.svg" width="702" height="120" alt="Горизонтальний логотип">Горизонтальний</a>
+        <a class="h-logo h-logo--wide h-logo--blue" href="brand/vfsb-lockup-compact-inverse.svg"><img src="brand/vfsb-lockup-compact-inverse.svg" width="345" height="120" alt="Компактний логотип">Компактний, для шапки</a>
+      </div>
+    </section>
+
+    <section class="v-container h-sec" aria-labelledby="s-web">
+      <div class="h-sec__head">
+        <h2 id="s-web">Публічний сайт</h2>
+        <p>Адаптивні сторінки від 360 до 1440 px. Відкрийте будь-яку й звузьте вікно, щоб побачити мобільну версію. Унизу кожної сторінки — інші стани (завантаження, порожньо, помилка).</p>
+      </div>
+      <div class="h-grid">
+        <a class="h-card" href="web/index.html"><img src="assets/previews/web-home.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Головна</span><span class="h-card__desc">Етап наживо, найближчі турніри, лідери рейтингу, новини.</span></div></a>
+        <a class="h-card" href="web/tournament.html"><img src="assets/previews/web-tournament.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Турнір і результати наживо</span><span class="h-card__desc">Кваліфікація, фінал, жеребкування, учасники, документи.</span></div></a>
+        <a class="h-card" href="web/rating.html"><img src="assets/previews/web-rating.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Рейтинг</span><span class="h-card__desc">Сума етапів мінус 2 найгірші, архів знімків.</span></div></a>
+        <a class="h-card" href="web/calendar.html"><img src="assets/previews/web-calendar.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Календар</span><span class="h-card__desc">Сезон за місяцями, фільтри, статуси реєстрації.</span></div></a>
+        <a class="h-card" href="web/athlete.html"><img src="assets/previews/web-athlete.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Спортсмен</span><span class="h-card__desc">Лише ПІБ, клуб і результати. Графік середнього.</span></div></a>
+        <a class="h-card" href="web/registration.html"><img src="assets/previews/web-registration.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Заявка на турнір</span><span class="h-card__desc">Онлайн-реєстрація, згода батьків для юніорів.</span></div></a>
+        <a class="h-card" href="web/news.html"><img src="assets/previews/web-news.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Новини</span><span class="h-card__desc">Головна історія, категорії, сітка карток.</span></div></a>
+        <a class="h-card" href="web/article.html"><img src="assets/previews/web-article.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Стаття</span><span class="h-card__desc">Підсумки етапу, таблиця топ-8, поширення.</span></div></a>
+        <a class="h-card" href="web/gallery.html"><img src="assets/previews/web-gallery.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Фото</span><span class="h-card__desc">Альбоми етапів і переглядач.</span></div></a>
+        <a class="h-card" href="web/clubs.html"><img src="assets/previews/web-clubs.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Клуби</span><span class="h-card__desc">Каталог клубів із пошуком і фільтром за містом.</span></div></a>
+        <a class="h-card" href="web/club.html"><img src="assets/previews/web-club.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Сторінка клубу</span><span class="h-card__desc">Спортсмени клубу, місця в рейтингу, результати.</span></div></a>
+        <a class="h-card" href="web/federation.html"><img src="assets/previews/web-federation.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Федерація</span><span class="h-card__desc">Історія, керівництво за посадами, документи.</span></div></a>
+        <a class="h-card" href="web/404.html"><img src="assets/previews/web-404.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">404</span><span class="h-card__desc">Сторінку не знайдено — у жолоб.</span></div></a>
+      </div>
+    </section>
+
+    <section class="v-container h-sec" aria-labelledby="s-apps">
+      <div class="h-sec__head">
+        <h2 id="s-apps">Застосунок і робота біля доріжок</h2>
+        <p>Екрани в рамках телефонів, з нумерованими поясненнями. Кожен екран відкривається й окремо, як специфікація.</p>
+      </div>
+      <div class="h-grid h-grid--wide">
+        <a class="h-card" href="mobile/index.html"><img src="assets/previews/mobile.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Мобільний застосунок</span><span class="h-card__desc">9 екранів (React Native, наступна фаза): наживо, рейтинг, спортсмен, сповіщення, іконка застосунку.</span><span class="h-card__path">mobile/index.html · mobile/README.md</span></div></a>
+        <a class="h-card" href="admin/lane/index.html"><img src="assets/previews/lane.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Введення результатів біля доріжок</span><span class="h-card__desc">Телефон судді: робоча цифрова клавіатура, офлайн-черга, синхронізація й конфлікти, виправлення з причиною.</span><span class="h-card__path">admin/lane/index.html</span></div></a>
+      </div>
+    </section>
+
+    <section class="v-container h-sec" aria-labelledby="s-admin">
+      <div class="h-sec__head">
+        <h2 id="s-admin">Система змагань (адмінка)</h2>
+        <p>Лише українською, без SSR. Розрахована на 1440 px і планшет. Перемикач «Нотатки макета» показує відкриті питання з docs/open-questions.md.</p>
+      </div>
+      <div class="h-grid">
+        <a class="h-card" href="admin/index.html"><img src="assets/previews/admin-dashboard.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Огляд</span><span class="h-card__desc">Етап наживо, пристрої біля доріжок, завдання.</span></div></a>
+        <a class="h-card" href="admin/results.html"><img src="assets/previews/admin-results.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Результати</span><span class="h-card__desc">Контроль, конфлікти, журнал змін, закриття турніру.</span></div></a>
+        <a class="h-card" href="admin/tournaments.html"><img src="assets/previews/admin-tournaments.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Турніри</span><span class="h-card__desc">Список і життєвий цикл турніру.</span></div></a>
+        <a class="h-card" href="admin/tournament-edit.html"><img src="assets/previews/admin-tournament-edit.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Налаштування турніру</span><span class="h-card__desc">Розділи форми, автозбереження чернетки.</span></div></a>
+        <a class="h-card" href="admin/registrations.html"><img src="assets/previews/admin-registrations.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Заявки</span><span class="h-card__desc">Підтвердження, оплата, приватні дані.</span></div></a>
+        <a class="h-card" href="admin/lane-draw.html"><img src="assets/previews/admin-lane-draw.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Жеребкування</span><span class="h-card__desc">Генерація, ручна заміна, публікація.</span></div></a>
+        <a class="h-card" href="admin/rating.html"><img src="assets/previews/admin-rating.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Рейтинг</span><span class="h-card__desc">Перерахунок, знімки, порівняння, відкат.</span></div></a>
+        <a class="h-card" href="admin/news-edit.html"><img src="assets/previews/admin-news-edit.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Новини</span><span class="h-card__desc">Редактор, обкладинка, превʼю для Telegram і Facebook.</span></div></a>
+        <a class="h-card" href="admin/users.html"><img src="assets/previews/admin-users.webp" width="720" height="450" alt="" loading="lazy"><div class="h-card__body"><span class="h-card__title">Користувачі та ролі</span><span class="h-card__desc">Запрошення, матриця дозволів.</span></div></a>
+      </div>
+    </section>
+
+    <section class="v-container h-sec" aria-labelledby="s-docs">
+      <div class="h-sec__head">
+        <h2 id="s-docs">Документація для розробки</h2>
+        <p>Англійською, як і решта репозиторію. Токени — єдине джерело кольорів, шрифтів і відступів для React і React Native.</p>
+      </div>
+      <div class="h-docs">
+        <a class="h-doc" href="README.md"><strong>README.md</strong><span>Структура папки, як переглядати, рішення</span></a>
+        <a class="h-doc" href="brand/logo.md"><strong>brand/logo.md</strong><span>Логотип: побудова, силует, збирання файлів</span></a>
+        <a class="h-doc" href="tokens/colour.md"><strong>tokens/colour.md</strong><span>Палітра, ролі, контраст, стани</span></a>
+        <a class="h-doc" href="tokens/typography.md"><strong>tokens/typography.md</strong><span>e-Ukraine, шкала, цифри, правила</span></a>
+        <a class="h-doc" href="components.md"><strong>components.md</strong><span>Компоненти, розміри, стани</span></a>
+        <a class="h-doc" href="tokens/tokens.css"><strong>tokens/tokens.css · tokens.json</strong><span>Токени для вебу і React Native</span></a>
+        <a class="h-doc" href="mobile/README.md"><strong>mobile/README.md</strong><span>Навігація, платформи, доступність</span></a>
+        <a class="h-doc" href="admin/README.md"><strong>admin/README.md</strong><span>Оболонка, патерни, вимоги</span></a>
+      </div>
+
+      <div class="h-note">
+        <h3>Що це і чого це не є</h3>
+        <ul>
+          <li>Це пропозиція дизайну, «тимчасова тема». Бренд затверджує керівництво федерації; усе змінюється через токени.</li>
+          <li>Імена спортсменів, клубів, суддів і всі цифри вигадані. Фото — справжні спортсмени федерації; для публікації потрібна їхня згода.</li>
+          <li>Відкриті правила (формат фіналу, жеребкування, рівні суми в рейтингу, хто вводить результати) показані як налаштування з позначкою, а не вгадані.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="v-container h-foot">© ВФСБ 2005–2026 · Шрифт e-Ukraine, CC BY 4.0 · Дизайн-макет, не для публікації</footer>
+</body>
+</html>

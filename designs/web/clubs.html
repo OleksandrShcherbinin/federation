@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0B3D91" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101D36" media="(prefers-color-scheme: dark)">
+  <title>Клуби · ВФСБ</title>
+  <meta name="description" content="Клуби Всеукраїнської федерації спортивного боулінгу: 8 клубів у 8 містах, спортсмени, місця в рейтингу й результати.">
+  <!-- SSR. Search and city filter are GET parameters (?q=&city=), so the filtered list is a real, shareable URL.
+       With JS the list filters as you type (debounced 250 ms) and the URL updates with replaceState. -->
+  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens/fonts.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../assets/vfsb.css">
+  <link rel="stylesheet" href="web.css">
+  <link rel="stylesheet" href="content.css">
+  <script src="../assets/mockup.js"></script>
+</head>
+<body>
+  <a class="v-skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- shell:header -->
+  <header class="v-header w-header">
+    <div class="v-container v-header__inner w-header__inner">
+      <a class="w-logo-link" href="index.html">
+        <img class="w-logo" src="../brand/vfsb-lockup-compact-inverse.svg" width="345" height="120" alt="ВФСБ, Всеукраїнська федерація спортивного боулінгу: на головну">
+      </a>
+
+      <!-- Desktop navigation (from 1280 px) -->
+      <nav class="v-nav w-nav" aria-label="Основні розділи">
+        <a class="v-nav__link" href="calendar.html">Календар</a>
+        <a class="v-nav__link" href="tournament.html">Результати</a>
+        <a class="v-nav__link" href="rating.html">Рейтинг</a>
+        <a class="v-nav__link" href="clubs.html" aria-current="page">Клуби</a>
+        <a class="v-nav__link" href="news.html">Новини</a>
+        <a class="v-nav__link" href="gallery.html">Фото</a>
+        <a class="v-nav__link" href="federation.html">Федерація</a>
+      </nav>
+
+      <div class="v-header__actions w-header__actions">
+        <!-- Live pill: shown only while a tournament is live; stays visible on phones -->
+        <a class="w-live" href="tournament.html">
+          <span class="w-live__badge"><span class="v-live-dot" aria-hidden="true"></span>Наживо<span class="w-live__sep" aria-hidden="true">·</span>3 етап</span><span class="v-sr-only">: результати 27-го Чемпіонату України</span>
+        </a>
+        <div class="v-lang w-header__lang" role="group" aria-label="Мова сайту">
+          <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+          <a href="#" lang="en" hreflang="en">ENG</a>
+        </div>
+        <a class="v-btn v-btn--accent v-btn--sm w-header__cta" href="registration.html">Заявка на турнір</a>
+
+        <!-- Burger + full-screen menu (below 1280 px). <details> works without JS. -->
+        <details class="v-menu w-menu">
+          <summary class="v-burger" aria-label="Меню">
+            <span class="v-icon v-icon--menu" aria-hidden="true"></span>
+            <span class="v-icon v-icon--x" aria-hidden="true"></span>
+          </summary>
+          <div class="v-menu__panel w-menu__panel">
+            <a class="w-menu__live" href="tournament.html">
+              <span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span>
+              <strong>27ЧУ · 3 етап · Київ</strong>
+              <span class="v-small">Кваліфікація · гра 4 з 6</span>
+              <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span>
+            </a>
+            <nav aria-label="Основні розділи (меню)">
+            <a class="v-menu__link" href="calendar.html">Календар <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="tournament.html">Результати <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="rating.html">Рейтинг <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="clubs.html" aria-current="page">Клуби <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="news.html">Новини <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="gallery.html">Фото <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            <a class="v-menu__link" href="federation.html">Федерація <span class="v-icon v-icon--chevron-right" aria-hidden="true"></span></a>
+            </nav>
+            <div class="w-menu__foot">
+              <a class="v-btn v-btn--accent v-btn--lg v-btn--block" href="registration.html">Заявка на турнір</a>
+              <div class="v-lang" role="group" aria-label="Мова сайту">
+                <a href="index.html" lang="uk" hreflang="uk" aria-current="true">УКР</a>
+                <a href="#" lang="en" hreflang="en">ENG</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /shell:header -->
+
+  <main id="main" tabindex="-1">
+    <!-- ===================== PAGE HEAD ===================== -->
+    <section class="v-pagehead w-pagehead">
+      <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="v-container">
+        <nav class="w-crumbs" aria-label="Ви тут">
+          <ol>
+            <li><a href="index.html">Головна</a></li>
+            <li><span aria-current="page">Клуби</span></li>
+          </ol>
+        </nav>
+        <h1>Клуби</h1>
+        <p class="w-pagehead__lead">8 клубів у 8 містах. Спортсмени, місця в рейтингу, результати на етапах і контакти.</p>
+      </div>
+    </section>
+
+    <!-- ===================== DIRECTORY ===================== -->
+    <section class="v-section v-section--tight" aria-labelledby="dir-title">
+      <div class="v-container">
+        <h2 id="dir-title" class="v-sr-only">Довідник клубів</h2>
+
+        <form class="wc-toolbar" role="search" aria-label="Пошук клубів" action="clubs.html">
+          <div class="v-field wc-toolbar__search">
+            <label class="v-label" for="club-q">Пошук</label>
+            <div class="v-input-icon">
+              <span class="v-icon v-icon--search" aria-hidden="true"></span>
+              <input class="v-input" id="club-q" name="q" type="search" placeholder="Назва клубу або місто" autocomplete="off">
+            </div>
+          </div>
+          <div class="v-field">
+            <label class="v-label" for="club-city">Місто</label>
+            <div class="v-select-wrap">
+              <select class="v-select" id="club-city" name="city">
+                <option value="">Усі міста</option>
+                <option>Вінниця</option>
+                <option>Дніпро</option>
+                <option>Запоріжжя</option>
+                <option>Івано-Франківськ</option>
+                <option>Київ</option>
+                <option>Львів</option>
+                <option>Одеса</option>
+                <option>Харків</option>
+              </select>
+            </div>
+          </div>
+          <div class="v-field">
+            <label class="v-label" for="club-sort">Сортування</label>
+            <div class="v-select-wrap">
+              <select class="v-select" id="club-sort" name="sort">
+                <option value="rating">Рейтинг</option>
+                <option value="name">Назва, А–Я</option>
+                <option value="size">Спортсмени</option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <div class="wc-count" role="status">
+          <p><strong>8</strong> клубів · <strong>128</strong> спортсменів у клубах · сортування за найвищим місцем у рейтингу</p>
+          <p class="v-updated"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Рейтинг станом на <time datetime="2026-10-26T21:40">26.10.2026, 21:40</time></p>
+        </div>
+
+        <ul class="wc-club-grid" role="list">
+          <li>
+            <article class="v-card v-card--interactive wc-club-card">
+              <div class="wc-club-card__head">
+                <span class="wc-crest wc-crest--hex wc-crest--lions" aria-hidden="true"><span>Л3</span></span>
+                <div>
+                  <h3 class="wc-club-card__name"><a class="v-card__link" href="club.html">«Леви 300»</a></h3>
+                  <p class="wc-club-card__city"><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Львів</p>
+                </div>
+              </div>
+              <dl class="wc-club-card__stats">
+                <div><dt>Спортсменів</dt><dd>21</dd></div>
+                <div><dt>Найвище місце</dt><dd>1<small>у рейтингу</small></dd></div>
+              </dl>
+              <p class="wc-club-card__best"><strong>Дмитро Шевчук, Ірина Савчук</strong> · обидва рейтинги</p>
+              <div class="v-card__footer"><span class="v-small v-muted">14 чоловіків · 7 жінок</span><span class="v-icon v-icon--chevron-right" aria-hidden="true" style="color: var(--v-color-text-muted)"></span></div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-club-card">
+              <div class="wc-club-card__head">
+                <span class="wc-crest wc-crest--shield wc-crest--strike" aria-hidden="true"><span>СТ</span></span>
+                <div>
+                  <h3 class="wc-club-card__name"><a class="v-card__link" href="club.html">«Страйк»</a></h3>
+                  <p class="wc-club-card__city"><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Київ</p>
+                </div>
+              </div>
+              <dl class="wc-club-card__stats">
+                <div><dt>Спортсменів</dt><dd>24</dd></div>
+                <div><dt>Найвище місце</dt><dd>2<small>у рейтингу</small></dd></div>
+              </dl>
+              <p class="wc-club-card__best"><strong>Олександр Коваленко, Олена Гнатюк</strong> · обидва рейтинги</p>
+              <div class="v-card__footer"><span class="wc-club-card__live"><span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot" aria-hidden="true"></span>Наживо</span><span class="v-small v-muted">3 етап удома</span></span><span class="v-icon v-icon--chevron-right" aria-hidden="true" style="color: var(--v-color-text-muted)"></span></div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-club-card">
+              <div class="wc-club-card__head">
+                <span class="wc-crest wc-crest--circle wc-crest--blacksea" aria-hidden="true"><span>ЧМ</span></span>
+                <div>
+                  <h3 class="wc-club-card__name"><a class="v-card__link" href="club.html">«Чорне море»</a></h3>
+                  <p class="wc-club-card__city"><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Одеса</p>
+                </div>
+              </div>
+              <dl class="wc-club-card__stats">
+                <div><dt>Спортсменів</dt><dd>19</dd></div>
+                <div><dt>Найвище місце</dt><dd>3<small>у рейтингу</small></dd></div>
+              </dl>
+              <p class="wc-club-card__best"><strong>Андрій Мельник</strong> · рейтинг чоловіків</p>
+              <div class="v-card__footer"><span class="v-small v-muted">13 чоловіків · 6 жінок</span><span class="v-icon v-icon--chevron-right" aria-hidden="true" style="color: var(--v-color-text-muted)"></span></div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-club-card">
+              <div class="wc-club-card__head">
+                <span class="wc-crest wc-crest--hex wc-crest--halych" aria-hidden="true"><span>ГК</span></span>
+                <div>
+                  <h3 class="wc-club-card__name"><a class="v-card__link" href="club.html">«Галицький кегель»</a></h3>
+                  <p class="wc-club-card__city"><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Івано-Франківськ</p>
+                </div>
+              </div>
+              <dl class="wc-club-card__stats">
+                <div><dt>Спортсменів</dt><dd>9</dd></div>
+                <div><dt>Найвище місце</dt><dd>3<small>у рейтингу</small></dd></div>
+              </dl>
+              <p class="wc-club-card__best"><strong>Анастасія-Вікторія Ковальчук-Задорожна</strong> · рейтинг жінок</p>
+              <div class="v-card__footer"><span class="v-small v-muted">5 чоловіків · 4 жінки</span><span class="v-icon v-icon--chevron-right" aria-hidden="true" style="color: var(--v-color-text-muted)"></span></div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-club-card">
+              <div class="wc-club-card__head">
+                <span class="wc-crest wc-crest--octagon wc-crest--sloboda" aria-hidden="true"><span>СЛ</span></span>
+                <div>
+                  <h3 class="wc-club-card__name"><a class="v-card__link" href="club.html">«Слобожанщина»</a></h3>
+                  <p class="wc-club-card__city"><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Харків</p>
+                </div>
+              </div>
+              <dl class="wc-club-card__stats">
+                <div><dt>Спортсменів</dt><dd>15</dd></div>
+                <div><dt>Найвище місце</dt><dd>4<small>у рейтингу</small></dd></div>
+              </dl>
+              <p class="wc-club-card__best"><strong>Максим Ткаченко</strong> · рейтинг чоловіків</p>
+              <div class="v-card__footer"><span class="v-small v-muted">10 чоловіків · 5 жінок</span><span class="v-icon v-icon--chevron-right" aria-hidden="true" style="color: var(--v-color-text-muted)"></span></div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-club-card">
+              <div class="wc-club-card__head">
+                <span class="wc-crest wc-crest--slant wc-crest--dnipro" aria-hidden="true"><span>ДБ</span></span>
+                <div>
+                  <h3 class="wc-club-card__name"><a class="v-card__link" href="club.html">«Дніпро Боул»</a></h3>
+                  <p class="wc-club-card__city"><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Дніпро</p>
+                </div>
+              </div>
+              <dl class="wc-club-card__stats">
+                <div><dt>Спортсменів</dt><dd>17</dd></div>
+                <div><dt>Найвище місце</dt><dd>5<small>у рейтингу</small></dd></div>
+              </dl>
+              <p class="wc-club-card__best"><strong>Ігор Бондаренко, Катерина Руденко</strong> · обидва рейтинги</p>
+              <div class="v-card__footer"><span class="v-small v-muted">12 чоловіків · 5 жінок</span><span class="v-icon v-icon--chevron-right" aria-hidden="true" style="color: var(--v-color-text-muted)"></span></div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-club-card">
+              <div class="wc-club-card__head">
+                <span class="wc-crest wc-crest--square wc-crest--podillia" aria-hidden="true"><span>ПД</span></span>
+                <div>
+                  <h3 class="wc-club-card__name"><a class="v-card__link" href="club.html">«Поділля»</a></h3>
+                  <p class="wc-club-card__city"><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Вінниця</p>
+                </div>
+              </div>
+              <dl class="wc-club-card__stats">
+                <div><dt>Спортсменів</dt><dd>11</dd></div>
+                <div><dt>Найвище місце</dt><dd>8<small>у рейтингу</small></dd></div>
+              </dl>
+              <p class="wc-club-card__best"><strong>Марія Бойко</strong> · рейтинг жінок</p>
+              <div class="v-card__footer"><span class="v-small v-muted">7 чоловіків · 4 жінки</span><span class="v-icon v-icon--chevron-right" aria-hidden="true" style="color: var(--v-color-text-muted)"></span></div>
+            </article>
+          </li>
+          <li>
+            <article class="v-card v-card--interactive wc-club-card">
+              <div class="wc-club-card__head">
+                <span class="wc-crest wc-crest--shield wc-crest--khortytsia" aria-hidden="true"><span>ХО</span></span>
+                <div>
+                  <h3 class="wc-club-card__name"><a class="v-card__link" href="club.html">«Хортиця»</a></h3>
+                  <p class="wc-club-card__city"><span class="v-icon v-icon--map-pin" aria-hidden="true"></span>Запоріжжя</p>
+                </div>
+              </div>
+              <dl class="wc-club-card__stats">
+                <div><dt>Спортсменів</dt><dd>12</dd></div>
+                <div><dt>Найвище місце</dt><dd>10<small>у рейтингу</small></dd></div>
+              </dl>
+              <p class="wc-club-card__best"><strong>Віталій Олійник</strong> · рейтинг чоловіків</p>
+              <div class="v-card__footer"><span class="v-small v-muted">9 чоловіків · 3 жінки</span><span class="v-icon v-icon--chevron-right" aria-hidden="true" style="color: var(--v-color-text-muted)"></span></div>
+            </article>
+          </li>
+        </ul>
+
+        <aside class="wc-band v-mt-12" aria-labelledby="join-title">
+          <span class="wc-band__icon" aria-hidden="true"><span class="v-icon w-icon--users"></span></span>
+          <div>
+            <p id="join-title" class="wc-band__title">Ваш клуб хоче до федерації?</p>
+            <p class="wc-band__text">Членство дає право заявляти спортсменів на етапи чемпіонату й потрапити в офіційний рейтинг.</p>
+          </div>
+          <div class="wc-band__actions">
+            <a class="v-btn v-btn--primary" href="federation.html#contacts">Умови й контакти</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== STATES (spec) ===================== -->
+    <section class="v-section wc-spec" aria-labelledby="states-title">
+      <div class="v-container">
+        <div class="wc-spec__head">
+          <p class="v-overline">Макет · стани</p>
+          <h2 id="states-title" class="v-h3">Пошук без результатів і завантаження</h2>
+          <p>Пошук знаходить клуб за назвою або містом, без урахування регістру й апострофа (ʼ, ’ і ' однакові).</p>
+        </div>
+        <div class="wc-spec__grid">
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Нічого не знайдено: «Кегельбан»</p>
+            <div class="v-empty">
+              <svg class="v-empty__art" viewBox="0 0 120 90" aria-hidden="true">
+                <path d="M8 0V90M112 0V90" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+                <path d="M60 14 65 28H55Z" style="fill: var(--v-color-accent)"/>
+                <g fill="currentColor">
+                  <path d="M45 22 50 36H40Z"/><path d="M75 22 80 36H70Z"/>
+                  <path d="M30 30 35 44H25Z"/><path d="M90 30 95 44H85Z"/>
+                  <path d="M15 38 20 52H10Z"/><path d="M105 38 110 52H100Z"/>
+                  <circle cx="60" cy="74" r="10"/>
+                </g>
+              </svg>
+              <p class="v-empty__title">Клубів «Кегельбан» не знайдено</p>
+              <p class="v-empty__text">Перевірте назву або оберіть місто зі списку. У федерації 8 клубів.</p>
+              <div class="v-empty__actions"><a class="v-btn v-btn--secondary" href="clubs.html">Скинути фільтри</a></div>
+            </div>
+          </div>
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Перше завантаження</p>
+            <div class="v-card" aria-busy="true">
+              <span class="v-sr-only">Завантаження клубів…</span>
+              <div class="wc-club-card__head" aria-hidden="true">
+                <span class="v-skeleton v-skeleton--circle" style="--v-skeleton-s: 56px"></span>
+                <div class="v-stack v-stack--xs" style="flex:1"><span class="v-skeleton v-skeleton--title" style="--v-skeleton-w: 60%"></span><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 35%"></span></div>
+              </div>
+              <div class="wc-club-card__stats" aria-hidden="true" style="padding-bottom: var(--v-space-5)">
+                <div><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 70%"></span><span class="v-skeleton v-skeleton--title" style="--v-skeleton-w: 40%"></span></div>
+                <div><span class="v-skeleton v-skeleton--text" style="--v-skeleton-w: 80%"></span><span class="v-skeleton v-skeleton--title" style="--v-skeleton-w: 30%"></span></div>
+              </div>
+            </div>
+            <p class="wc-spec__note">Список клубів рендериться на сервері; скелет видно лише під час фільтрації на повільному зʼєднанні.</p>
+          </div>
+          <div class="wc-spec__item">
+            <p class="wc-spec__caption">Гербів клубів немає — монограми</p>
+            <div class="v-surface" style="padding: var(--v-space-5)">
+              <div class="v-cluster v-cluster--lg">
+                <span class="wc-crest wc-crest--shield wc-crest--strike" aria-hidden="true"><span>СТ</span></span>
+                <span class="wc-crest wc-crest--hex wc-crest--lions" aria-hidden="true"><span>Л3</span></span>
+                <span class="wc-crest wc-crest--circle wc-crest--blacksea" aria-hidden="true"><span>ЧМ</span></span>
+                <span class="wc-crest wc-crest--slant wc-crest--dnipro" aria-hidden="true"><span>ДБ</span></span>
+                <span class="wc-crest wc-crest--octagon wc-crest--sloboda" aria-hidden="true"><span>СЛ</span></span>
+                <span class="wc-crest wc-crest--square wc-crest--podillia" aria-hidden="true"><span>ПД</span></span>
+              </div>
+            </div>
+            <p class="wc-spec__note">Монограма — дві літери назви у формі й кольорі, які обирає клуб (6 форм × 8 кольорів з палітри бренду). Коли клуб надішле свій герб, він замінює монограму в тому самому розмірі. Назва клубу завжди поруч текстом, тож монограма декоративна (<code>aria-hidden</code>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- shell:footer -->
+  <footer class="v-footer v-lanes w-footer">
+    <div class="v-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="v-container">
+      <div class="w-footer__grid">
+        <div class="w-footer__brand">
+          <a class="w-footer__badge" href="index.html"><img src="../brand/vfsb-badge-inverse.svg" width="88" height="88" alt="ВФСБ: на головну"></a>
+          <p class="w-footer__name">Всеукраїнська федерація спортивного боулінгу</p>
+          <p class="w-footer__about v-footer__muted v-small">Чемпіонати України, офіційний рейтинг спортсменів і клуби з усієї країни. Працюємо з 2005 року.</p>
+        </div>
+        <nav aria-labelledby="ft-competitions">
+          <p class="v-footer__title" id="ft-competitions">Змагання</p>
+          <ul class="v-footer__links">
+            <li><a href="calendar.html">Календар</a></li>
+            <li><a href="tournament.html">Результати</a></li>
+            <li><a href="rating.html">Рейтинг</a></li>
+            <li><a href="clubs.html">Клуби</a></li>
+            <li><a href="registration.html">Заявка на турнір</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="ft-federation">
+          <p class="v-footer__title" id="ft-federation">Федерація</p>
+          <ul class="v-footer__links">
+            <li><a href="news.html">Новини</a></li>
+            <li><a href="gallery.html">Фото</a></li>
+            <li><a href="federation.html">Про федерацію</a></li>
+            <li><a href="federation.html#documents">Документи й положення</a></li>
+          </ul>
+        </nav>
+        <div class="w-footer__contacts">
+          <p class="v-footer__title">Контакти</p>
+          <a class="w-footer__mail" href="mailto:info@bowling.com.ua"><span class="v-icon w-icon--mail" aria-hidden="true"></span>info@bowling.com.ua</a>
+          <p class="v-footer__muted v-small">Київ, Україна</p>
+          <ul class="w-social" aria-label="Ми в соцмережах">
+            <li><a href="#" aria-label="Facebook"><span class="v-icon w-icon--facebook" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Instagram"><span class="v-icon w-icon--instagram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="Telegram"><span class="v-icon w-icon--telegram" aria-hidden="true"></span></a></li>
+            <li><a href="#" aria-label="YouTube"><span class="v-icon w-icon--youtube" aria-hidden="true"></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="v-footer__bottom">
+        <span>© ВФСБ 2005–2026</span>
+        <a href="federation.html#privacy">Політика конфіденційності</a>
+        <span>Шрифт e-Ukraine, <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a></span>
+      </div>
+    </div>
+  </footer>
+  <!-- /shell:footer -->
+</body>
+</html>

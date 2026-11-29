@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Рейтинг · застосунок ВФСБ</title>
+<link rel="stylesheet" href="../../tokens/fonts.css">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../assets/vfsb.css">
+<link rel="stylesheet" href="../app.css">
+<script src="../../assets/mockup.js"></script>
+<script src="../app.js"></script>
+</head>
+<body class="m-app">
+<a class="m-back-to-index" href="../index.html"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span>Усі екрани</a>
+
+<div class="m-screen">
+  <div class="m-statusbar" aria-hidden="true"><span>14:30</span><span class="m-statusbar__icons"><i class="m-sb-signal"></i><i class="m-sb-wifi"></i><i class="m-sb-battery"></i></span></div>
+
+  <header class="m-top">
+    <div class="m-largetitle" style="padding-top: 8px">
+      <div>
+        <h1 id="r-title">Рейтинг</h1>
+        <p class="m-largetitle__sub">27-й Чемпіонат України · сезон 2026–27</p>
+      </div>
+      <button class="v-icon-btn" type="button" aria-label="Як рахується рейтинг" style="color: var(--v-color-primary-text); margin-right:-8px"><span class="v-icon v-icon--info" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main class="m-scroll" aria-labelledby="r-title" style="--m-head-top: 0px">
+    <div class="m-pad m-gap-sm" style="padding-top: 4px">
+      <div class="m-pickers">
+        <button class="m-picker" type="button" aria-haspopup="dialog"><span><small>Категорія</small>Чоловіки</span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></button>
+        <button class="m-picker" type="button" aria-haspopup="dialog"><span><small>Клуб</small>Усі клуби</span><span class="v-icon v-icon--chevron-down" aria-hidden="true"></span></button>
+      </div>
+      <label class="m-search"><span class="v-sr-only">Пошук у рейтингу</span><span class="v-icon v-icon--search" aria-hidden="true"></span><input type="search" placeholder="Прізвище спортсмена" enterkeyhint="search" autocomplete="off"></label>
+    </div>
+
+    <div class="m-pad" style="padding-top: 12px">
+      <p class="m-statusline"><span class="v-badge v-badge--final"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Офіційно</span><span>після 2 етапу з 7 · <time datetime="2026-10-27T18:40">27.10.2026, 18:40</time></span></p>
+      <p class="m-statusline m-statusline--note" style="margin-top: 8px"><span class="v-icon v-icon--info" style="--v-icon-size:16px; color: var(--v-color-info)" aria-hidden="true"></span><span>3 етап триває. Рейтинг оновиться в день його закриття.</span></p>
+    </div>
+
+    <ol class="m-podium" role="list" aria-label="Перші три місця">
+      <li class="m-podium__slot m-podium__slot--1"><a class="m-podium__item" href="athlete.html" aria-label="1 місце, золото. Олександр Коваленко, «Страйк». Ви стежите. 68 очок. Піднявся на 1.">
+        <span class="v-avatar v-avatar--lg" aria-hidden="true">ОК</span>
+        <span class="m-podium__name" aria-hidden="true">Олександр Коваленко<span class="m-fav"><span class="v-icon m-icon--star-fill"></span></span></span>
+        <span class="v-delta v-delta--up" aria-hidden="true">1</span>
+        <span class="m-podium__step" aria-hidden="true"><span class="m-podium__pts">68</span><small>1 місце</small></span>
+      </a></li>
+      <li class="m-podium__slot m-podium__slot--2"><a class="m-podium__item" href="athlete.html" aria-label="2 місце, срібло. Андрій Мельник, «Чорне море». Ви стежите. 66 очок. Піднявся на 2.">
+        <span class="v-avatar" aria-hidden="true">АМ</span>
+        <span class="m-podium__name" aria-hidden="true">Андрій Мельник<span class="m-fav"><span class="v-icon m-icon--star-fill"></span></span></span>
+        <span class="v-delta v-delta--up" aria-hidden="true">2</span>
+        <span class="m-podium__step" aria-hidden="true"><span class="m-podium__pts">66</span><small>2 місце</small></span>
+      </a></li>
+      <li class="m-podium__slot m-podium__slot--3"><a class="m-podium__item" href="athlete.html" aria-label="3 місце, бронза. Дмитро Шевчук, «Леви 300». 63 очки. Опустився на 2.">
+        <span class="v-avatar" aria-hidden="true">ДШ</span>
+        <span class="m-podium__name" aria-hidden="true">Дмитро Шевчук</span>
+        <span class="v-delta v-delta--down" aria-hidden="true">2</span>
+        <span class="m-podium__step" aria-hidden="true"><span class="m-podium__pts">63</span><small>3 місце</small></span>
+      </a></li>
+    </ol>
+
+    <section aria-label="Рейтинг, чоловіки, з 4 місця">
+      <div class="m-rating__head" aria-hidden="true"><span><abbr title="Місце">Міс.</abbr></span><span>±</span><span>Спортсмен</span><span class="is-num">Очки</span></div>
+      <ol class="m-standings__list" role="list">
+        <li><a class="m-rrow" href="athlete.html" aria-label="4 місце. Ігор Бондаренко, «Дніпро Боул», Дніпро. 62 очки, 2 етапи. Опустився на 1.">
+          <span class="m-row__place"><span class="v-place">4</span></span>
+          <span class="v-delta v-delta--down"><span class="v-sr-only">Опустився на </span>1</span>
+          <span><span class="m-row__name">Ігор Бондаренко</span><span class="m-row__club">«Дніпро Боул», Дніпро</span></span>
+          <span class="m-rrow__pts">62<small>2 етапи</small></span>
+        </a></li>
+        <li><a class="m-rrow" href="athlete.html" aria-label="5 місце. Максим Ткаченко, «Слобожанщина», Харків. 57 очок, 2 етапи. Піднявся на 1.">
+          <span class="m-row__place"><span class="v-place">5</span></span>
+          <span class="v-delta v-delta--up"><span class="v-sr-only">Піднявся на </span>1</span>
+          <span><span class="m-row__name">Максим Ткаченко</span><span class="m-row__club">«Слобожанщина», Харків</span></span>
+          <span class="m-rrow__pts">57<small>2 етапи</small></span>
+        </a></li>
+        <li><a class="m-rrow" href="athlete.html" aria-label="6 місце. Сергій Кравченко, «Страйк», Київ. 53 очки, 2 етапи. Опустився на 1.">
+          <span class="m-row__place"><span class="v-place">6</span></span>
+          <span class="v-delta v-delta--down"><span class="v-sr-only">Опустився на </span>1</span>
+          <span><span class="m-row__name">Сергій Кравченко</span><span class="m-row__club">«Страйк», Київ</span></span>
+          <span class="m-rrow__pts">53<small>2 етапи</small></span>
+        </a></li>
+        <li><a class="m-rrow" href="athlete.html" aria-label="7 місце. Євген Савченко, «Чорне море», Одеса. 52 очки, 2 етапи. Піднявся на 7.">
+          <span class="m-row__place"><span class="v-place">7</span></span>
+          <span class="v-delta v-delta--up"><span class="v-sr-only">Піднявся на </span>7</span>
+          <span><span class="m-row__name">Євген Савченко</span><span class="m-row__club">«Чорне море», Одеса</span></span>
+          <span class="m-rrow__pts">52<small>2 етапи</small></span>
+        </a></li>
+        <li><a class="m-rrow" href="athlete.html" aria-label="8 місце. Віталій Олійник, «Хортиця», Запоріжжя. 51 очко, 2 етапи. Піднявся на 1.">
+          <span class="m-row__place"><span class="v-place">8</span></span>
+          <span class="v-delta v-delta--up"><span class="v-sr-only">Піднявся на </span>1</span>
+          <span><span class="m-row__name">Віталій Олійник</span><span class="m-row__club">«Хортиця», Запоріжжя</span></span>
+          <span class="m-rrow__pts">51<small>2 етапи</small></span>
+        </a></li>
+        <li><a class="m-rrow" href="athlete.html" aria-label="9 місце. Тарас Гуменюк, «Галицький кегель», Івано-Франківськ. 49 очок, 2 етапи. Опустився на 2.">
+          <span class="m-row__place"><span class="v-place">9</span></span>
+          <span class="v-delta v-delta--down"><span class="v-sr-only">Опустився на </span>2</span>
+          <span><span class="m-row__name">Тарас Гуменюк</span><span class="m-row__club">«Галицький кегель», Івано-Франківськ</span></span>
+          <span class="m-rrow__pts">49<small>2 етапи</small></span>
+        </a></li>
+        <li><a class="m-rrow" href="athlete.html" aria-label="10 місце. Богдан Ярошенко, «Леви 300», Львів. 43 очки, 2 етапи. Без змін.">
+          <span class="m-row__place"><span class="v-place">10</span></span>
+          <span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span></span>
+          <span><span class="m-row__name">Богдан Ярошенко</span><span class="m-row__club">«Леви 300», Львів</span></span>
+          <span class="m-rrow__pts">43<small>2 етапи</small></span>
+        </a></li>
+        <li><a class="m-rrow" href="athlete.html" aria-label="11 місце. Роман Лисенко, «Поділля», Вінниця. 41 очко, 2 етапи. Без змін.">
+          <span class="m-row__place"><span class="v-place">11</span></span>
+          <span class="v-delta v-delta--same"><span class="v-sr-only">Без змін</span></span>
+          <span><span class="m-row__name">Роман Лисенко</span><span class="m-row__club">«Поділля», Вінниця</span></span>
+          <span class="m-rrow__pts">41<small>2 етапи</small></span>
+        </a></li>
+        <li><a class="m-rrow" href="athlete.html" aria-label="12 місце. Артем Литвиненко, «Дніпро Боул», Дніпро. 38 очок, 2 етапи. Піднявся на 5.">
+          <span class="m-row__place"><span class="v-place">12</span></span>
+          <span class="v-delta v-delta--up"><span class="v-sr-only">Піднявся на </span>5</span>
+          <span><span class="m-row__name">Артем Литвиненко</span><span class="m-row__club">«Дніпро Боул», Дніпро</span></span>
+          <span class="m-rrow__pts">38<small>2 етапи</small></span>
+        </a></li>
+        <li><a class="m-rrow" href="athlete.html" aria-label="13 місце. Павло Мороз, «Хортиця», Запоріжжя. 28 очок, 1 етап. Новий у рейтингу.">
+          <span class="m-row__place"><span class="v-place">13</span></span>
+          <span class="v-delta v-delta--new">Новий</span>
+          <span><span class="m-row__name">Павло Мороз</span><span class="m-row__club">«Хортиця», Запоріжжя</span></span>
+          <span class="m-rrow__pts">28<small>1 етап</small></span>
+        </a></li>
+      </ol>
+    </section>
+    <p class="m-group-note" style="margin-top: 12px">Очки — сума за етапи без 2 найгірших результатів (незіграний етап — 0). ± — зміна місця з попереднього рейтингу.</p>
+  </main>
+
+  <div data-show-state="picker">
+    <div class="m-sheet-backdrop" aria-hidden="true"></div>
+    <div class="m-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="m-sheet__grabber" aria-hidden="true"></div>
+      <div class="m-sheet__head">
+        <h2 class="m-sheet__title" id="sheet-title">Категорія рейтингу</h2>
+        <button class="v-icon-btn" type="button" aria-label="Закрити"><span class="v-icon v-icon--x" aria-hidden="true"></span></button>
+      </div>
+      <div role="radiogroup" aria-labelledby="sheet-title">
+        <a class="m-option" href="#" role="radio" aria-checked="true"><span><b>Чоловіки</b><span>86 спортсменів</span></span><span class="v-icon v-icon--check" aria-hidden="true"></span></a>
+        <a class="m-option" href="#" role="radio" aria-checked="false"><span><b>Жінки</b><span>54 спортсменки</span></span><span></span></a>
+        <a class="m-option" href="#" role="radio" aria-checked="false" aria-disabled="true"><span><b>Юніори</b><span>Цього сезону етапів ще не було</span></span><span></span></a>
+      </div>
+      <p class="m-group-note" style="margin-top: 12px">Категорії й правила визначає положення про рейтинг федерації.</p>
+    </div>
+  </div>
+
+  <nav class="v-bottom-nav v-bottom-nav--static m-tabbar" aria-label="Розділи застосунку">
+    <a class="v-bottom-nav__item" href="home.html"><span class="v-icon v-icon--home m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--home-fill m-tab-icon--fill" aria-hidden="true"></span>Головна</a>
+    <a class="v-bottom-nav__item" href="calendar.html"><span class="v-icon v-icon--calendar m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--calendar-fill m-tab-icon--fill" aria-hidden="true"></span>Турніри<span class="m-tab-live" aria-hidden="true"></span><span class="v-sr-only">, триває турнір</span></a>
+    <a class="v-bottom-nav__item" href="rating.html" aria-current="page"><span class="v-icon m-icon--podium m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--podium-fill m-tab-icon--fill" aria-hidden="true"></span>Рейтинг</a>
+    <a class="v-bottom-nav__item" href="#"><span class="v-icon m-icon--star m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--star-fill m-tab-icon--fill" aria-hidden="true"></span>Обране</a>
+    <a class="v-bottom-nav__item" href="profile.html"><span class="v-icon v-icon--user m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--user-fill m-tab-icon--fill" aria-hidden="true"></span>Профіль</a>
+  </nav>
+  <div class="m-home-indicator" aria-hidden="true"></div>
+</div>
+</body>
+</html>

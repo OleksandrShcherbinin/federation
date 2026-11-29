@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uk" class="al-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Помилка синхронізації · ВФСБ</title>
+  <link rel="stylesheet" href="../../../tokens/fonts.css">
+  <link rel="stylesheet" href="../../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../../assets/vfsb.css">
+  <link rel="stylesheet" href="../lane.css">
+  <script src="../../../assets/mockup.js"></script>
+</head>
+<body class="al-body">
+<!--
+  Screen 9 · Errors in plain Ukrainian, each with a next step (quality.md
+  "rejected with a clear Ukrainian message", components.md error messages).
+  default        = the server rejected a queued result (validation on sync)
+  ?state=session = the sign-in expired while the phone was offline
+  Both say first that the results are safe on the phone.
+-->
+
+<!-- A. Server validation error -->
+<div class="al-app" data-when="default">
+  <header class="al-top">
+    <a class="al-iconbtn" href="sync.html" aria-label="До черги синхронізації"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span></a>
+    <div class="al-top__title">
+      <h1 class="al-top__h">Не прийнято</h1>
+      <p class="al-top__sub">Синхронізація</p>
+    </div>
+    <a class="al-syncbtn" href="sync.html" aria-label="Синхронізація: потрібна дія"><span class="v-sync v-sync--error"><span class="v-icon v-icon--alert-circle" aria-hidden="true"></span>Потрібна дія <span class="v-sync__count">2</span></span></a>
+  </header>
+
+  <main class="al-main" id="main">
+    <div class="al-pad v-stack">
+      <div class="al-panel">
+        <span class="al-panel__icon" aria-hidden="true"><span class="v-icon v-icon--alert-circle"></span></span>
+        <h2 class="al-title">Сервер не прийняв результат</h2>
+        <p class="al-lead">Його не опубліковано, але він зберігається на цьому телефоні.</p>
+      </div>
+
+      <div class="al-check al-check--error">
+        <span class="al-check__who">Юрій Мороз</span>
+        <span class="al-check__meta">Поділля · доріжка 6 · гра 4</span>
+        <span class="al-check__val">215</span>
+      </div>
+      <dl class="al-kv">
+        <dt>Причина</dt><dd>Учасника знято з турніру о 14:28</dd>
+        <dt>Хто зняв</dt><dd>Олег Бабенко, адміністратор</dd>
+        <dt>Введено</dt><dd>о 14:26, цей телефон · № 7E3D</dd>
+      </dl>
+
+      <section aria-labelledby="todo-title">
+        <h3 class="al-h" id="todo-title">Що робити</h3>
+        <ol class="al-steps" role="list">
+          <li><span>Уточніть в адміністратора, чи грав Юрій Мороз гру 4.</span></li>
+          <li><span>Якщо грав — його повернуть до турніру, і результат надішлеться сам.</span></li>
+          <li><span>Якщо не грав — видаліть результат із черги. Це запишеться в журнал.</span></li>
+        </ol>
+      </section>
+
+      <p class="al-code">Код для підтримки: PARTICIPANT_WITHDRAWN · 14:41</p>
+    </div>
+  </main>
+
+  <div class="al-dock al-dock--pad">
+    <div class="al-dock__row">
+      <button class="v-btn v-btn--secondary al-btn-xl" type="button"><span class="v-icon v-icon--sync" aria-hidden="true"></span>Ще раз</button>
+      <button class="v-btn al-btn--danger-line al-btn-xl" type="button"><span class="v-icon al-icon--trash" aria-hidden="true"></span>Видалити…</button>
+    </div>
+  </div>
+</div>
+
+<!-- B. Session expired while offline -->
+<div class="al-app" data-when="session" hidden>
+  <header class="al-top al-top--brand">
+    <img class="al-top__mark" src="../../../brand/vfsb-mark.svg" width="36" height="36" alt="">
+    <div class="al-top__title">
+      <h1 class="al-top__h">Потрібен вхід</h1>
+      <p class="al-top__sub">Звʼязок є · черга чекає</p>
+    </div>
+    <span class="al-syncbtn"><span class="v-sync v-sync--pending"><span class="v-icon v-icon--clock" aria-hidden="true"></span>Очікує <span class="v-sync__count">7</span></span></span>
+  </header>
+
+  <main class="al-main" id="main-s">
+    <form class="al-pad v-stack al-form" id="ss-form" action="sync.html" aria-labelledby="ss-title">
+      <div class="al-panel">
+        <span class="al-panel__icon al-panel__icon--pending" aria-hidden="true"><span class="v-icon al-icon--key"></span></span>
+        <h2 class="al-title" id="ss-title">Увійдіть ще раз, щоб надіслати результати</h2>
+        <p class="al-lead">Поки телефон був без звʼязку, вхід застарів. Це звичайна перевірка безпеки.</p>
+      </div>
+
+      <div class="al-safe" role="status">
+        <span class="v-icon al-icon--device" aria-hidden="true"></span>
+        <p class="al-safe__title">7 результатів у безпеці на телефоні</p>
+        <p class="al-safe__text">Доріжки 5–6: 3, доріжки 7–8: 4. Надішлемо одразу після входу.</p>
+      </div>
+
+      <div class="al-who">
+        <span class="v-avatar" aria-hidden="true">НК</span>
+        <p class="al-who__name">Наталія Кравець</p>
+        <p class="al-who__meta">Головний секретар · +380 67 214 30 00</p>
+      </div>
+
+      <div class="v-field">
+        <label class="v-label" for="pw2">Пароль</label>
+        <div class="al-pw">
+          <input class="v-input" id="pw2" type="password" autocomplete="current-password" value="vfsb-2026" aria-describedby="pw2-hint">
+          <button class="v-icon-btn al-pw__eye" type="button" aria-label="Показати пароль" aria-pressed="false"><span class="v-icon al-icon--eye" aria-hidden="true"></span></button>
+        </div>
+        <p class="v-hint" id="pw2-hint">Або <a class="v-link" href="login.html?state=code">увійдіть кодом з SMS</a>.</p>
+      </div>
+
+      <p class="al-dock__hint al-dock__hint--warn"><span class="v-icon v-icon--alert-triangle" aria-hidden="true"></span><span>Не очищайте дані браузера, доки черга не порожня.</span></p>
+    </form>
+  </main>
+
+  <div class="al-dock al-dock--pad">
+    <button class="v-btn v-btn--accent v-btn--block al-btn-xl" type="submit" form="ss-form"><span class="v-icon al-icon--send" aria-hidden="true"></span>Увійти й надіслати 7</button>
+  </div>
+</div>
+<script src="../lane.js"></script>
+</body>
+</html>

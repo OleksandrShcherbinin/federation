@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Знайомство · застосунок ВФСБ</title>
+<link rel="stylesheet" href="../../tokens/fonts.css">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../assets/vfsb.css">
+<link rel="stylesheet" href="../app.css">
+<script src="../../assets/mockup.js"></script>
+<script src="../app.js"></script>
+</head>
+<body class="m-app">
+<a class="m-back-to-index" href="../index.html"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span>Усі екрани</a>
+
+<div class="m-screen">
+  <div class="m-statusbar" aria-hidden="true"><span>14:30</span><span class="m-statusbar__icons"><i class="m-sb-signal"></i><i class="m-sb-wifi"></i><i class="m-sb-battery"></i></span></div>
+
+  <!-- Step 1: choose whom to follow -->
+  <div class="m-stepwrap m-step1">
+    <header class="m-top">
+      <div class="m-nav" style="grid-template-columns: 1fr auto; padding-left: 16px">
+        <div class="m-steps"><span class="m-steps__bars" aria-hidden="true"><i class="is-on"></i><i></i></span><span class="m-steps__text">Крок 1 з 2</span></div>
+        <button class="m-back" type="button" style="padding: 0 12px">Пропустити</button>
+      </div>
+    </header>
+    <main class="m-scroll m-scroll--no-tabbar" style="padding-bottom: 190px" aria-labelledby="ob1-title">
+      <div class="m-ob-head">
+        <h1 class="m-ob-title" id="ob1-title">За ким стежимо?</h1>
+        <p class="m-ob-lead">Оберіть спортсменів і клуби — покажемо їхні місця на головній і надішлемо результати.</p>
+      </div>
+      <div class="m-pad" style="margin-top: 16px">
+        <label class="m-search"><span class="v-sr-only">Пошук спортсмена або клубу</span><span class="v-icon v-icon--search" aria-hidden="true"></span><input type="search" placeholder="Прізвище або клуб" enterkeyhint="search" autocomplete="off"></label>
+      </div>
+      <h2 class="m-group-label" style="margin-top: 20px">Клуби</h2>
+      <div class="m-chiprow" role="group" aria-label="Клуби" style="padding-top: 0">
+      <button class="m-clubchip" type="button" aria-pressed="true" data-toggle><span class="v-avatar v-avatar--club" aria-hidden="true">СТ</span>«Страйк»<span class="v-icon v-icon--check m-clubchip__check" aria-hidden="true"></span></button>
+      <button class="m-clubchip" type="button" aria-pressed="false" data-toggle><span class="v-avatar v-avatar--club" aria-hidden="true">Л3</span>«Леви 300»<span class="v-icon v-icon--check m-clubchip__check" aria-hidden="true"></span></button>
+      <button class="m-clubchip" type="button" aria-pressed="false" data-toggle><span class="v-avatar v-avatar--club" aria-hidden="true">ЧМ</span>«Чорне море»<span class="v-icon v-icon--check m-clubchip__check" aria-hidden="true"></span></button>
+      <button class="m-clubchip" type="button" aria-pressed="false" data-toggle><span class="v-avatar v-avatar--club" aria-hidden="true">ДБ</span>«Дніпро Боул»<span class="v-icon v-icon--check m-clubchip__check" aria-hidden="true"></span></button>
+      <button class="m-clubchip" type="button" aria-pressed="false" data-toggle><span class="v-avatar v-avatar--club" aria-hidden="true">СЛ</span>«Слобожанщина»<span class="v-icon v-icon--check m-clubchip__check" aria-hidden="true"></span></button>
+      <button class="m-clubchip" type="button" aria-pressed="false" data-toggle><span class="v-avatar v-avatar--club" aria-hidden="true">ХО</span>«Хортиця»<span class="v-icon v-icon--check m-clubchip__check" aria-hidden="true"></span></button>
+      </div>
+      <h2 class="m-group-label" style="margin-top: 18px">Лідери рейтингу</h2>
+      <ul class="m-list" role="list" style="margin-inline: var(--m-gutter)">
+        <li class="m-pick">
+          <span class="v-avatar" aria-hidden="true">ОК</span>
+          <span><span class="m-pick__name" style="display:block">Олександр Коваленко</span><span class="m-pick__sub">«Страйк» · 1 у рейтингу</span></span>
+          <button class="m-star" type="button" aria-pressed="true" data-toggle aria-label="Стежити: Олександр Коваленко"><span class="v-icon m-icon--star" aria-hidden="true"></span><span class="v-icon m-icon--star-fill" aria-hidden="true"></span></button>
+        </li>
+        <li class="m-pick">
+          <span class="v-avatar" aria-hidden="true">АМ</span>
+          <span><span class="m-pick__name" style="display:block">Андрій Мельник</span><span class="m-pick__sub">«Чорне море» · 2 у рейтингу</span></span>
+          <button class="m-star" type="button" aria-pressed="true" data-toggle aria-label="Стежити: Андрій Мельник"><span class="v-icon m-icon--star" aria-hidden="true"></span><span class="v-icon m-icon--star-fill" aria-hidden="true"></span></button>
+        </li>
+        <li class="m-pick">
+          <span class="v-avatar" aria-hidden="true">ДШ</span>
+          <span><span class="m-pick__name" style="display:block">Дмитро Шевчук</span><span class="m-pick__sub">«Леви 300» · 3 у рейтингу</span></span>
+          <button class="m-star" type="button" aria-pressed="false" data-toggle aria-label="Стежити: Дмитро Шевчук"><span class="v-icon m-icon--star" aria-hidden="true"></span><span class="v-icon m-icon--star-fill" aria-hidden="true"></span></button>
+        </li>
+        <li class="m-pick">
+          <span class="v-avatar" aria-hidden="true">ОГ</span>
+          <span><span class="m-pick__name" style="display:block">Олена Гнатюк</span><span class="m-pick__sub">«Страйк» · 1 серед жінок</span></span>
+          <button class="m-star" type="button" aria-pressed="true" data-toggle aria-label="Стежити: Олена Гнатюк"><span class="v-icon m-icon--star" aria-hidden="true"></span><span class="v-icon m-icon--star-fill" aria-hidden="true"></span></button>
+        </li>
+        <li class="m-pick">
+          <span class="v-avatar" aria-hidden="true">ІС</span>
+          <span><span class="m-pick__name" style="display:block">Ірина Савчук</span><span class="m-pick__sub">«Леви 300» · 2 серед жінок</span></span>
+          <button class="m-star" type="button" aria-pressed="false" data-toggle aria-label="Стежити: Ірина Савчук"><span class="v-icon m-icon--star" aria-hidden="true"></span><span class="v-icon m-icon--star-fill" aria-hidden="true"></span></button>
+        </li>
+        <li class="m-pick">
+          <span class="v-avatar" aria-hidden="true">АК</span>
+          <span><span class="m-pick__name" style="display:block">Анастасія-Вікторія Ковальчук-Задорожна</span><span class="m-pick__sub">«Галицький кегель» · 6 серед жінок</span></span>
+          <button class="m-star" type="button" aria-pressed="false" data-toggle aria-label="Стежити: Анастасія-Вікторія Ковальчук-Задорожна"><span class="v-icon m-icon--star" aria-hidden="true"></span><span class="v-icon m-icon--star-fill" aria-hidden="true"></span></button>
+        </li>
+      </ul>
+    </main>
+    <div class="m-dock">
+      <p class="m-dock__hint" aria-live="polite">Обрано: <b>3 спортсмени</b> і <b>1 клуб</b></p>
+      <a class="v-btn v-btn--accent v-btn--xl v-btn--block" href="?step=2">Далі</a>
+    </div>
+  </div>
+
+  <!-- Step 2: notifications priming (before the system permission dialog) -->
+  <div class="m-stepwrap m-step2">
+    <div class="m-ob-glow" aria-hidden="true"></div>
+    <header class="m-top" style="background: transparent">
+      <div class="m-nav" style="grid-template-columns: 1fr auto">
+        <div class="m-nav__start"><a class="m-back" href="?step=1"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span>Назад</a></div>
+        <div class="m-steps" style="padding-right: 16px"><span class="m-steps__bars" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i></span><span class="m-steps__text">Крок 2 з 2</span></div>
+      </div>
+    </header>
+    <main class="m-scroll m-scroll--no-tabbar" style="padding-bottom: 200px; background: transparent" aria-labelledby="ob2-title">
+      <div class="m-ob-head">
+        <h1 class="m-ob-title" id="ob2-title">Не пропустіть жодної гри</h1>
+        <p class="m-ob-lead">Сповіщення про результати ваших спортсменів — одразу після кожної гри.</p>
+      </div>
+
+      <div class="m-preview-stack" style="margin-top: 22px" aria-label="Приклади сповіщень" role="group">
+        <div class="m-push">
+          <img src="../../brand/app-icon.svg" alt="" width="38" height="38">
+          <div>
+            <p class="m-push__head"><b>ВФСБ</b><span>зараз</span></p>
+            <p class="m-push__title">Олександр Коваленко зіграв 244</p>
+            <p class="m-push__text">3 етап, Київ: 2 місце, сума 912</p>
+          </div>
+        </div>
+        <div class="m-push">
+          <img src="../../brand/app-icon.svg" alt="" width="38" height="38">
+          <div>
+            <p class="m-push__head"><b>ВФСБ</b><span>26.10</span></p>
+            <p class="m-push__title">Андрій Мельник вийшов у фінал</p>
+            <p class="m-push__text">2 етап, Одеса · фінал о 16:00</p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="m-benefits" role="list" style="margin-top: 24px">
+        <li><span class="m-benefits__icon"><span class="v-icon m-icon--target" aria-hidden="true"></span></span><span><b>Результат кожної гри</b><span>Сума й місце за хвилину</span></span></li>
+        <li><span class="m-benefits__icon"><span class="v-icon v-icon--trophy" aria-hidden="true"></span></span><span><b>Фінали й підсумки етапу</b><span>Хто пройшов далі</span></span></li>
+        <li><span class="m-benefits__icon"><span class="v-icon m-icon--podium" aria-hidden="true"></span></span><span><b>Новий офіційний рейтинг</b><span>У день закриття етапу</span></span></li>
+      </ul>
+    </main>
+    <div class="m-dock">
+      <a class="v-btn v-btn--accent v-btn--xl v-btn--block" href="home.html"><span class="v-icon m-icon--bell" aria-hidden="true"></span>Увімкнути сповіщення</a>
+      <a class="v-btn v-btn--ghost v-btn--block" href="home.html">Не зараз · змінити можна в Профілі</a>
+      
+    </div>
+  </div>
+
+  <div class="m-home-indicator" aria-hidden="true"></div>
+</div>
+</body>
+</html>

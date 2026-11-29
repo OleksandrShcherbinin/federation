@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uk" class="al-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Виправлення результату · ВФСБ</title>
+  <link rel="stylesheet" href="../../../tokens/fonts.css">
+  <link rel="stylesheet" href="../../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../../assets/vfsb.css">
+  <link rel="stylesheet" href="../lane.css">
+  <script src="../../../assets/mockup.js"></script>
+</head>
+<body class="al-body">
+<!--
+  Screen 7 · Correcting a published (synced) result (US-05, REQ-012 AC-4,
+  quality.md "Every result correction records who, when, why, and the old and
+  new value", R-009). States: default (form), ?state=confirm (confirmation).
+  Who may correct is open question 2: shown here for the chief secretary; the
+  same screen serves a judge when the role allows it.
+-->
+<div class="al-app">
+
+  <header class="al-top">
+    <a class="al-iconbtn" href="entry.html" aria-label="Скасувати виправлення"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span></a>
+    <div class="al-top__title">
+      <h1 class="al-top__h">Виправлення</h1>
+      <p class="al-top__sub"><span class="al-gametag">Гра 3</span>&nbsp; Чоловіки</p>
+    </div>
+    <a class="al-syncbtn" href="sync.html" aria-label="Синхронізація: усе збережено"><span class="v-sync v-sync--saved"><span class="v-icon v-icon--check" aria-hidden="true"></span>Збережено</span></a>
+  </header>
+
+  <main class="al-main" id="main">
+    <form class="al-pad v-stack" aria-label="Виправлення результату гри 3">
+
+      <div class="al-who">
+        <span class="v-avatar" aria-hidden="true">ОК</span>
+        <p class="al-who__name">Олександр Коваленко</p>
+        <p class="al-who__meta">Страйк · доріжка 15</p>
+        <p class="al-who__meta"><span class="al-st al-st--synced"><span class="v-icon v-icon--check-circle" aria-hidden="true"></span>Опубліковано о 13:52</span></p>
+      </div>
+
+      <div class="al-diff">
+        <div class="al-diff__col">
+          <span class="al-diff__k" id="old-k">Було</span>
+          <span class="al-diff__old" aria-labelledby="old-k">238</span>
+        </div>
+        <span class="al-diff__arrow" aria-hidden="true"><span class="v-icon v-icon--arrow-right"></span></span>
+        <div class="al-diff__col">
+          <label class="al-diff__k" for="new">Стане</label>
+          <input class="al-score" id="new" value="228" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-describedby="new-hint">
+        </div>
+      </div>
+      <p class="v-hint" id="new-hint">Ціле число від 0 до 300.</p>
+
+      <fieldset class="al-fs v-stack v-stack--sm">
+        <legend class="v-label">Причина <span class="v-label__req" aria-hidden="true">*</span><span class="v-sr-only">(обовʼязково)</span></legend>
+        <div class="al-reasons">
+          <label class="al-reason"><input type="radio" name="why" checked><span class="v-icon v-icon--check" aria-hidden="true"></span>Помилка введення</label>
+          <label class="al-reason"><input type="radio" name="why">Протест</label>
+          <label class="al-reason"><input type="radio" name="why">Звірено з табло</label>
+          <label class="al-reason"><input type="radio" name="why">Рішення судді</label>
+        </div>
+        <label class="v-sr-only" for="why-text">Коментар до причини</label>
+        <textarea class="v-textarea al-textarea" id="why-text" rows="2">На табло доріжки 15 — 228, у протоколі помилково 238.</textarea>
+      </fieldset>
+
+      <section aria-labelledby="impact-title">
+        <h2 class="al-h" id="impact-title">Що зміниться</h2>
+        <ul class="al-impact" role="list">
+          <li><span class="al-impact__k">Сума за 4 гри</span><span class="al-impact__old">892</span><span class="v-icon v-icon--arrow-right" aria-hidden="true"></span><span class="al-impact__new">882</span></li>
+          <li><span class="al-impact__k">Середній бал</span><span class="al-impact__old">223,00</span><span class="v-icon v-icon--arrow-right" aria-hidden="true"></span><span class="al-impact__new">220,50</span></li>
+          <li><span class="al-impact__k">Місце в кваліфікації</span><span class="al-impact__old">2</span><span class="v-icon v-icon--arrow-right" aria-hidden="true"></span><span class="al-impact__new">3</span></li>
+          <li><span class="al-impact__k">На сайті</span><span></span><span></span><span class="al-impact__new">228 <span class="v-corrected">випр.</span></span></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="log-title">
+        <h2 class="al-h" id="log-title">Журнал змін результату</h2>
+        <ol class="al-audit" role="list">
+          <li class="is-draft">
+            <span class="al-audit__dot" aria-hidden="true"><span class="v-icon v-icon--pencil"></span></span>
+            <p class="al-audit__t">Зараз · 238 → 228</p>
+            <p class="al-audit__m">Наталія Кравець, головний секретар · запишемо після підтвердження</p>
+          </li>
+          <li style="--_st: var(--v-color-success)">
+            <span class="al-audit__dot" aria-hidden="true"><span class="v-icon v-icon--check"></span></span>
+            <p class="al-audit__t">13:52 · Опубліковано на сайті</p>
+            <p class="al-audit__m">Синхронізовано з телефону, № 1B07</p>
+          </li>
+          <li>
+            <span class="al-audit__dot" aria-hidden="true"><span class="v-icon v-icon--plus"></span></span>
+            <p class="al-audit__t">13:52 · Введено 238</p>
+            <p class="al-audit__m">Наталія Кравець, головний секретар</p>
+          </li>
+        </ol>
+      </section>
+    </form>
+  </main>
+
+  <div class="al-dock al-dock--pad">
+    <button class="v-btn v-btn--primary v-btn--block al-btn-xl" type="button">Замінити 238 на 228</button>
+  </div>
+
+  <!-- Confirmation -->
+  <div class="al-scrim" data-when="confirm" hidden></div>
+  <div class="al-sheet" role="dialog" aria-modal="true" aria-labelledby="cf-title" data-when="confirm" hidden>
+    <div class="al-sheet__grab" aria-hidden="true"></div>
+    <div class="al-sheet__icon al-sheet__icon--info" aria-hidden="true"><span class="v-icon v-icon--history"></span></div>
+    <h2 class="al-sheet__title" id="cf-title">Замінити 238 на 228?</h2>
+    <p class="al-sheet__text">Олександр Коваленко, гра 3. Причина: помилка введення.</p>
+    <ul class="al-bullets" role="list">
+      <li><span class="v-icon v-icon--check" aria-hidden="true"></span><span>На сайті протягом хвилини, з позначкою «випр.»</span></li>
+      <li><span class="v-icon v-icon--check" aria-hidden="true"></span><span>Сума, середній і місця перерахуються самі</span></li>
+      <li><span class="v-icon v-icon--check" aria-hidden="true"></span><span>У журналі: хто, коли, чому, було → стало</span></li>
+    </ul>
+    <div class="al-sheet__actions">
+      <button class="v-btn v-btn--primary v-btn--block" type="button">Так, замінити</button>
+      <button class="v-btn v-btn--secondary v-btn--block" type="button">Повернутися</button>
+    </div>
+  </div>
+</div>
+<script src="../lane.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="uk" class="al-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Офлайн · доріжки 7–8 · гра 4 · ВФСБ</title>
+  <link rel="stylesheet" href="../../../tokens/fonts.css">
+  <link rel="stylesheet" href="../../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../../assets/vfsb.css">
+  <link rel="stylesheet" href="../lane.css">
+  <script src="../../../assets/mockup.js"></script>
+</head>
+<body class="al-body">
+<!--
+  Screen 5 · The same entry screen with no connection (US-01 offline edge case,
+  quality.md "Unreliable venue connectivity", R-005). Entry works exactly the
+  same; saves go to the on-device queue. Try the keypad: «Зберегти все» keeps
+  results on the phone and the queue count grows.
+-->
+<div class="al-app" data-entry data-offline data-queue-base="3">
+
+  <header class="al-top">
+    <a class="al-iconbtn" href="lanes.html" aria-label="До всіх доріжок гри 4"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span></a>
+    <div class="al-top__title">
+      <h1 class="al-top__h">Доріжки 7–8</h1>
+      <p class="al-top__sub"><span class="al-gametag" id="g4">Гра 4</span>&nbsp; Чоловіки</p>
+    </div>
+    <a class="al-syncbtn" href="sync.html" aria-label="Синхронізація: відкрити чергу"><span class="v-sync v-sync--offline" data-pill><span class="v-icon v-icon--cloud-off" aria-hidden="true"></span>Офлайн <span class="v-sync__count">5</span></span></a>
+  </header>
+
+  <div class="al-net" role="status">
+    <span class="v-icon v-icon--cloud-off" aria-hidden="true"></span>
+    <p class="al-net__title">Немає зʼєднання — результати зберігаються на телефоні</p>
+    <p class="al-net__meta"><span>У черзі: <strong data-queue>5</strong></span><span>Синхронізовано о <strong>14:21</strong></span><span>Нічого не втрачено</span></p>
+  </div>
+
+  <main class="al-main" id="main">
+    <ol class="al-entry" role="list" aria-label="Учасники на доріжках 7–8, гра 4">
+
+      <li class="al-row is-device" data-name="Сергій Кравченко" data-lane="7" data-avg="213" data-value="227" data-state="device">
+        <div class="al-row__lane" aria-hidden="true"><span class="al-row__lane-k">Дор</span><span class="al-row__lane-n">7</span></div>
+        <div class="al-row__who">
+          <p class="al-row__name" id="n1">Сергій Кравченко</p>
+          <p class="al-row__club">Страйк</p>
+        </div>
+        <div class="al-row__score">
+          <input class="al-score" id="s1" value="227" placeholder="—" inputmode="none" autocomplete="off" aria-labelledby="n1 g4" aria-describedby="st1 nt1">
+        </div>
+        <div class="al-row__strip">
+          <p class="al-prev"><span class="al-prev__k" aria-hidden="true">Г1–3</span><span class="v-sr-only">Ігри 1–3:</span><b>214</b><b>189</b><b>236</b></p>
+          <span class="al-row__status" id="st1"><span class="al-st al-st--device"><span class="v-icon v-icon--clock" aria-hidden="true"></span>На пристрої</span></span>
+        </div>
+        <p class="al-row__note" id="nt1" hidden></p>
+      </li>
+
+      <li class="al-row is-device" data-name="Тарас Гуменюк" data-lane="7" data-avg="200.6667" data-value="182" data-state="device">
+        <div class="al-row__lane" aria-hidden="true"><span class="al-row__lane-k">Дор</span><span class="al-row__lane-n">7</span></div>
+        <div class="al-row__who">
+          <p class="al-row__name" id="n2">Тарас Гуменюк</p>
+          <p class="al-row__club">Галицький кегель</p>
+        </div>
+        <div class="al-row__score">
+          <input class="al-score" id="s2" value="182" placeholder="—" inputmode="none" autocomplete="off" aria-labelledby="n2 g4" aria-describedby="st2 nt2">
+        </div>
+        <div class="al-row__strip">
+          <p class="al-prev"><span class="al-prev__k" aria-hidden="true">Г1–3</span><span class="v-sr-only">Ігри 1–3:</span><b>201</b><b>223</b><b>178</b></p>
+          <span class="al-row__status" id="st2"><span class="al-st al-st--device"><span class="v-icon v-icon--clock" aria-hidden="true"></span>На пристрої</span></span>
+        </div>
+        <p class="al-row__note" id="nt2" hidden></p>
+      </li>
+
+      <li class="al-row is-draft is-active" data-name="Святослав Ковальчук-Задорожний" data-lane="8" data-avg="194.6667" data-value="19" data-state="draft">
+        <div class="al-row__lane" aria-hidden="true"><span class="al-row__lane-k">Дор</span><span class="al-row__lane-n">8</span></div>
+        <div class="al-row__who">
+          <p class="al-row__name" id="n3">Святослав Ковальчук-Задорожний</p>
+          <p class="al-row__club">Галицький кегель</p>
+        </div>
+        <div class="al-row__score">
+          <input class="al-score" id="s3" value="19" placeholder="—" inputmode="none" autocomplete="off" aria-labelledby="n3 g4" aria-describedby="st3 nt3">
+        </div>
+        <div class="al-row__strip">
+          <p class="al-prev"><span class="al-prev__k" aria-hidden="true">Г1–3</span><span class="v-sr-only">Ігри 1–3:</span><b>187</b><b>205</b><b>192</b></p>
+          <span class="al-row__status" id="st3"><span class="al-st al-st--draft"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Введено</span></span>
+        </div>
+        <p class="al-row__note" id="nt3" hidden></p>
+      </li>
+
+      <li class="al-row is-empty" data-name="Роман Лисенко" data-lane="8" data-avg="228.6667" data-value="" data-state="empty">
+        <div class="al-row__lane" aria-hidden="true"><span class="al-row__lane-k">Дор</span><span class="al-row__lane-n">8</span></div>
+        <div class="al-row__who">
+          <p class="al-row__name" id="n4">Роман Лисенко</p>
+          <p class="al-row__club">Поділля</p>
+        </div>
+        <div class="al-row__score">
+          <input class="al-score" id="s4" value="" placeholder="—" inputmode="none" autocomplete="off" aria-labelledby="n4 g4" aria-describedby="st4 nt4">
+        </div>
+        <div class="al-row__strip">
+          <p class="al-prev"><span class="al-prev__k" aria-hidden="true">Г1–3</span><span class="v-sr-only">Ігри 1–3:</span><b>226</b><b>241</b><b>219</b></p>
+          <span class="al-row__status" id="st4"><span class="al-st al-st--empty"><span class="v-icon al-icon--empty" aria-hidden="true"></span>Не введено</span></span>
+        </div>
+        <p class="al-row__note" id="nt4" hidden></p>
+      </li>
+    </ol>
+  </main>
+
+  <div class="al-dock al-dock--keys" data-mode="entry">
+    <div class="al-toastslot" aria-live="polite"></div>
+
+    <div class="al-save">
+      <button class="v-btn v-btn--accent v-btn--block" type="button" data-action="save" aria-disabled="false">
+        <span class="v-icon v-icon--check" aria-hidden="true"></span><span class="al-save__label">Зберегти все</span><span class="al-save__count">1 з 4</span>
+      </button>
+    </div>
+
+    <div class="al-keypad" role="group" aria-label="Цифрова клавіатура для результату">
+      <button class="al-key" type="button" data-key="1">1</button>
+      <button class="al-key" type="button" data-key="2">2</button>
+      <button class="al-key" type="button" data-key="3">3</button>
+      <button class="al-key al-key--fn" type="button" data-key="back" aria-label="Стерти цифру"><span class="v-icon al-icon--backspace" aria-hidden="true"></span>Стерти</button>
+      <button class="al-key" type="button" data-key="4">4</button>
+      <button class="al-key" type="button" data-key="5">5</button>
+      <button class="al-key" type="button" data-key="6">6</button>
+      <button class="al-key al-key--fn" type="button" data-key="undo" aria-label="Відмінити останню зміну"><span class="v-icon al-icon--undo" aria-hidden="true"></span>Відмінити</button>
+      <button class="al-key" type="button" data-key="7">7</button>
+      <button class="al-key" type="button" data-key="8">8</button>
+      <button class="al-key" type="button" data-key="9">9</button>
+      <button class="al-key al-key--next" type="button" data-key="next">Далі<span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></button>
+      <button class="al-key al-key--zero" type="button" data-key="0">0</button>
+    </div>
+
+    <div class="al-next al-dock__row">
+      <a class="v-btn v-btn--secondary al-btn-xl" href="lanes.html"><span class="v-icon al-icon--lanes" aria-hidden="true"></span>Усі доріжки</a>
+      <a class="v-btn v-btn--accent al-btn-xl" href="entry.html">Доріжки 9–10<span class="v-icon v-icon--arrow-right" aria-hidden="true"></span></a>
+    </div>
+  </div>
+
+  <div class="al-scrim" data-scrim hidden></div>
+  <div class="al-sheet" data-sheet="check" role="dialog" aria-modal="true" aria-labelledby="chk-title" hidden>
+    <div class="al-sheet__grab" aria-hidden="true"></div>
+    <div class="al-sheet__icon" aria-hidden="true"><span class="v-icon v-icon--alert-triangle"></span></div>
+    <h2 class="al-sheet__title" id="chk-title">Перевірте незвичний результат</h2>
+    <p class="al-sheet__text">Він значно відрізняється від попередніх ігор учасника. Звірте з табло, перш ніж зберегти.</p>
+    <div data-checks></div>
+    <div class="al-sheet__actions">
+      <button class="v-btn v-btn--accent v-btn--block" type="button" data-action="confirm" data-confirm>Так, правильно — зберегти</button>
+      <button class="v-btn v-btn--secondary v-btn--block" type="button" data-action="fix"><span class="v-icon v-icon--pencil" aria-hidden="true"></span>Виправити значення</button>
+    </div>
+  </div>
+
+  <p class="v-sr-only" id="al-live" aria-live="polite"></p>
+</div>
+<script src="../lane.js"></script>
+</body>
+</html>

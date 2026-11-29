@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мобільний застосунок ВФСБ</title>
+<link rel="stylesheet" href="../tokens/fonts.css">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/vfsb.css">
+<link rel="stylesheet" href="app.css">
+<script src="../assets/mockup.js"></script>
+</head>
+<body class="m-deck">
+<a class="v-skip-link" href="#main">Перейти до вмісту</a>
+
+<header class="v-pagehead">
+  <div class="v-container">
+    <p class="v-overline">ВФСБ · пізніша фаза · тимчасова тема</p>
+    <h1>Мобільний застосунок</h1>
+    <p class="m-deck__lead">Ключові екрани застосунку для iOS і Android (React Native). Та сама мова дизайну, що й на сайті: токени з <code>tokens/tokens.json</code>, шрифти e-Ukraine, синьо-жовта палітра, світла й темна теми. Нативна навігація: нижні вкладки, великі заголовки, безпечні зони, потягнути для оновлення.</p>
+    <div class="m-deck__facts">
+      <span class="v-badge v-badge--lg">9 екранів · 390 × 844</span>
+      <span class="v-badge v-badge--lg">Світла + темна</span>
+      <span class="v-badge v-badge--lg">Українська, англійська — другою</span>
+      <a class="v-badge v-badge--lg" href="README.md" style="text-decoration:none">README: токени → RN, доступність, офлайн</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="v-section" aria-labelledby="map-h">
+    <div class="v-container">
+      <h2 class="v-tick m-deck__h" id="map-h">Карта навігації</h2>
+      <p class="m-deck__intro">Пʼять вкладок; кожна тримає власний стек екранів (iOS: UINavigationController на вкладку, Android: окремий back stack). Сповіщення ведуть глибокими посиланнями прямо в таблицю, профіль або рейтинг.</p>
+      <div class="m-map">
+        <div class="m-map__flow" aria-label="Перший запуск">
+          <a class="m-map__node" href="screens/splash.html"><span class="v-icon m-icon--pin" aria-hidden="true"></span>Заставка</a>
+          <span class="v-icon v-icon--arrow-right m-map__arrow" aria-hidden="true"></span>
+          <a class="m-map__node" href="screens/onboarding.html"><span class="v-icon m-icon--star" aria-hidden="true"></span>Знайомство: кого обрати</a>
+          <span class="v-icon v-icon--arrow-right m-map__arrow" aria-hidden="true"></span>
+          <a class="m-map__node" href="screens/onboarding.html?step=2"><span class="v-icon m-icon--bell" aria-hidden="true"></span>Дозвіл на сповіщення</a>
+          <span class="v-icon v-icon--arrow-right m-map__arrow" aria-hidden="true"></span>
+          <a class="m-map__node" href="screens/home.html"><span class="v-icon v-icon--home" aria-hidden="true"></span>Головна</a>
+          <span class="v-muted" style="font-size:14px">· далі запуски одразу на Головну</span>
+        </div>
+        <div class="m-map__tabs">
+          <div class="m-map__tab"><p class="m-map__tabhead"><span class="v-icon v-icon--home" aria-hidden="true"></span>Головна</p>
+            <ol><li><a href="screens/home.html">Головна</a></li><li style="--d:1"><a href="screens/notifications.html">Сповіщення</a> (дзвіник)</li><li style="--d:1"><a href="screens/live.html">Наживо</a> → <a href="screens/athlete.html">Спортсмен</a></li><li style="--d:1">Новина (вебперегляд)</li></ol></div>
+          <div class="m-map__tab"><p class="m-map__tabhead"><span class="v-icon v-icon--calendar" aria-hidden="true"></span>Турніри</p>
+            <ol><li><a href="screens/calendar.html">Календар</a></li><li style="--d:1"><a href="screens/live.html">Етап: таблиця наживо</a></li><li style="--d:2"><a href="screens/athlete.html">Спортсмен</a></li><li style="--d:1">Завершений етап: протокол</li><li style="--d:1">Заявка → вебформа сайту</li></ol></div>
+          <div class="m-map__tab"><p class="m-map__tabhead"><span class="v-icon m-icon--podium" aria-hidden="true"></span>Рейтинг</p>
+            <ol><li><a href="screens/rating.html">Рейтинг</a></li><li style="--d:1"><a href="screens/rating.html?state=picker">Категорія (аркуш)</a></li><li style="--d:1"><a href="screens/athlete.html">Спортсмен</a></li><li style="--d:1">Як рахується рейтинг</li></ol></div>
+          <div class="m-map__tab"><p class="m-map__tabhead"><span class="v-icon m-icon--star" aria-hidden="true"></span>Обране</p>
+            <ol><li>Мої спортсмени й клуби <span class="v-muted">(не в цьому наборі)</span></li><li style="--d:1"><a href="screens/athlete.html">Спортсмен</a></li><li style="--d:1"><a href="screens/onboarding.html">Додати</a></li></ol></div>
+          <div class="m-map__tab"><p class="m-map__tabhead"><span class="v-icon v-icon--user" aria-hidden="true"></span>Профіль</p>
+            <ol><li><a href="screens/profile.html">Налаштування</a></li><li style="--d:1"><a href="screens/notifications.html?tab=settings">Сповіщення</a></li><li style="--d:1">Про ВФСБ, положення</li><li style="--d:1">Про застосунок, ліцензії</li></ol></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section v-section--surface" aria-labelledby="screens-h">
+    <div class="v-container">
+      <h2 class="v-tick m-deck__h" id="screens-h">Ключові екрани</h2>
+      <p class="m-deck__intro">Кожен екран — окремий файл 390 × 844 у <code>screens/</code>, придатний як специфікація. Рамки інтерактивні: перемикачі, вкладки й зірки працюють. Жовті номери — взаємодії, які не видно на статичному макеті.</p>
+      <div class="m-gallery">
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/splash.html?theme=light" title="Заставка, світла тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span><span class="m-pin" style="--x:300;--y:320" aria-hidden="true">1</span>
+        </div>
+        <figcaption>
+          <p class="m-phone__title"><span class="m-phone__no">1</span>Заставка</p>
+          <p class="m-phone__file"><a class="v-link" href="screens/splash.html">screens/splash.html</a></p>
+          <ol class="m-phone__notes"><li><span class="m-pinref" aria-hidden="true">1</span><span>Статичний launch screen (iOS LaunchScreen, Android 12 SplashScreen API): без спінера й тексту, що змінюється. Показується, поки завантажується застосунок, і плавно (220 мс, без анімації при «Зменшити рух») переходить на перший екран.</span></li></ol>
+          <p class="m-phone__covers">Бренд</p>
+        </figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/onboarding.html?theme=light" title="Знайомство · крок 1, світла тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span><span class="m-pin" style="--x:10;--y:338" aria-hidden="true">1</span><span class="m-pin" style="--x:322;--y:424" aria-hidden="true">2</span><span class="m-pin" style="--x:372;--y:752" aria-hidden="true">3</span>
+        </div>
+        <figcaption>
+          <p class="m-phone__title"><span class="m-phone__no">2</span>Знайомство · крок 1</p>
+          <p class="m-phone__file"><a class="v-link" href="screens/onboarding.html">screens/onboarding.html</a></p>
+          <ol class="m-phone__notes"><li><span class="m-pinref" aria-hidden="true">1</span><span>Клуби — перемикачі з галочкою; стежити за клубом = за всіма його спортсменами.</span></li><li><span class="m-pinref" aria-hidden="true">2</span><span>Зірка: обведена → заповнена + фон, aria-pressed; легкий хаптик (selection).</span></li><li><span class="m-pinref" aria-hidden="true">3</span><span>Лічильник оновлюється наживо (aria-live). «Пропустити» веде на Головну без обраного.</span></li></ol>
+          <p class="m-phone__covers">US-03, US-15 · обране без акаунта</p>
+        </figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/home.html?theme=light" title="Головна, світла тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span><span class="m-pin" style="--x:372;--y:170" aria-hidden="true">1</span><span class="m-pin" style="--x:330;--y:73" aria-hidden="true">2</span><span class="m-pin" style="--x:374;--y:640" aria-hidden="true">3</span><span class="m-pin" style="--x:100;--y:752" aria-hidden="true">4</span>
+        </div>
+        <figcaption>
+          <p class="m-phone__title"><span class="m-phone__no">3</span>Головна</p>
+          <p class="m-phone__file"><a class="v-link" href="screens/home.html">screens/home.html</a></p>
+          <ol class="m-phone__notes"><li><span class="m-pinref" aria-hidden="true">1</span><span>Картка «Наживо» з місцями ваших спортсменів; тап по рядку — профіль, кнопка — таблиця. Оновлення щохвилини.</span></li><li><span class="m-pinref" aria-hidden="true">2</span><span>Дзвіник: лічильник непрочитаних, VoiceOver: «Сповіщення, 2 нових».</span></li><li><span class="m-pinref" aria-hidden="true">3</span><span>Каруселі гортаються вбік із «підглядом» наступної картки (snap).</span></li><li><span class="m-pinref" aria-hidden="true">4</span><span>Червона крапка на «Турніри» = зараз триває етап (і текст для скрінрідера).</span></li></ol>
+          <p class="m-phone__covers">US-03, US-07, US-09, US-11, US-13</p>
+        </figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/live.html?theme=light" title="Наживо: таблиця етапу, світла тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span><span class="m-pin" style="--x:374;--y:200" aria-hidden="true">1</span><span class="m-pin" style="--x:372;--y:140" aria-hidden="true">2</span><span class="m-pin" style="--x:10;--y:420" aria-hidden="true">3</span><span class="m-pin" style="--x:222;--y:305" aria-hidden="true">4</span><span class="m-pin" style="--x:296;--y:69" aria-hidden="true">5</span>
+        </div>
+        <figcaption>
+          <p class="m-phone__title"><span class="m-phone__no">4</span>Наживо: таблиця етапу</p>
+          <p class="m-phone__file"><a class="v-link" href="screens/live.html">screens/live.html</a></p>
+          <ol class="m-phone__notes"><li><span class="m-pinref" aria-hidden="true">1</span><span>Чоловіки / Жінки — сегментований перемикач; хаптик selection.</span></li><li><span class="m-pinref" aria-hidden="true">2</span><span>Потягніть униз — оновлення (хаптик на порозі); автооновлення щохвилини, без мерехтіння таблиці.</span></li><li><span class="m-pinref" aria-hidden="true">3</span><span>Обрані: жовта смуга + зірка + «Ви стежите» в мітці рядка. Довге натискання — «Стежити».</span></li><li><span class="m-pinref" aria-hidden="true">4</span><span>«Гра 4»: результат або «грає». Покадрового рахунку немає — результати вносять по іграх.</span></li><li><span class="m-pinref" aria-hidden="true">5</span><span>Пошук за прізвищем або клубом ≤ 2 дії (US-03).</span></li></ol>
+          <p class="m-phone__covers">US-03, REQ-012 AC-1/AC-2</p>
+        </figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/athlete.html?theme=light" title="Профіль спортсмена, світла тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span><span class="m-pin" style="--x:24;--y:222" aria-hidden="true">1</span><span class="m-pin" style="--x:374;--y:200" aria-hidden="true">2</span><span class="m-pin" style="--x:16;--y:268" aria-hidden="true">3</span><span class="m-pin" style="--x:16;--y:590" aria-hidden="true">4</span>
+        </div>
+        <figcaption>
+          <p class="m-phone__title"><span class="m-phone__no">5</span>Профіль спортсмена</p>
+          <p class="m-phone__file"><a class="v-link" href="screens/athlete.html">screens/athlete.html</a></p>
+          <ol class="m-phone__notes"><li><span class="m-pinref" aria-hidden="true">1</span><span>«Стежити» ↔ «Ви стежите» (слово + зірка + колір), хаптик success.</span></li><li><span class="m-pinref" aria-hidden="true">2</span><span>Дзвіник — сповіщення лише про цього спортсмена.</span></li><li><span class="m-pinref" aria-hidden="true">3</span><span>Без фото й особистих даних: ініціали, клуб, результати.</span></li><li><span class="m-pinref" aria-hidden="true">4</span><span>Ігри поточного етапу; найкраща гра — жовта лінія + «найкраща гра» для скрінрідера.</span></li></ol>
+          <p class="m-phone__covers">US-15, US-11</p>
+        </figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/rating.html?theme=light" title="Рейтинг, світла тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span><span class="m-pin" style="--x:16;--y:136" aria-hidden="true">1</span><span class="m-pin" style="--x:374;--y:210" aria-hidden="true">2</span><span class="m-pin" style="--x:10;--y:480" aria-hidden="true">3</span><span class="m-pin" style="--x:88;--y:596" aria-hidden="true">4</span>
+        </div>
+        <figcaption>
+          <p class="m-phone__title"><span class="m-phone__no">6</span>Рейтинг</p>
+          <p class="m-phone__file"><a class="v-link" href="screens/rating.html">screens/rating.html</a></p>
+          <ol class="m-phone__notes"><li><span class="m-pinref" aria-hidden="true">1</span><span>Категорія відкриває нижній аркуш (iOS sheet / Android bottom sheet), див. стани.</span></li><li><span class="m-pinref" aria-hidden="true">2</span><span>Пошук фільтрує список; подіум ховається, поки діє пошук або фільтр клубу.</span></li><li><span class="m-pinref" aria-hidden="true">3</span><span>Подіум: порядок у DOM 1 → 2 → 3, візуально 2 · 1 · 3.</span></li><li><span class="m-pinref" aria-hidden="true">4</span><span>± зміна місця: стрілка + число + колір; «Новий» словом.</span></li></ol>
+          <p class="m-phone__covers">US-11, US-02</p>
+        </figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/calendar.html?theme=light" title="Турніри: календар, світла тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span><span class="m-pin" style="--x:374;--y:134" aria-hidden="true">1</span><span class="m-pin" style="--x:8;--y:204" aria-hidden="true">2</span><span class="m-pin" style="--x:222;--y:465" aria-hidden="true">3</span><span class="m-pin" style="--x:222;--y:722" aria-hidden="true">4</span>
+        </div>
+        <figcaption>
+          <p class="m-phone__title"><span class="m-phone__no">7</span>Турніри: календар</p>
+          <p class="m-phone__file"><a class="v-link" href="screens/calendar.html">screens/calendar.html</a></p>
+          <ol class="m-phone__notes"><li><span class="m-pinref" aria-hidden="true">1</span><span>Майбутні / Завершені (завершені — з протоколом).</span></li><li><span class="m-pinref" aria-hidden="true">2</span><span>Фільтр за типом: Чемпіонат, Кубок, Юніори, Міжнародні.</span></li><li><span class="m-pinref" aria-hidden="true">3</span><span>«Дивитися» — лише в етапу, що триває.</span></li><li><span class="m-pinref" aria-hidden="true">4</span><span>«Нагадати» ↔ «Нагадаю»: локальне сповіщення за день до старту і до кінця реєстрації.</span></li></ol>
+          <p class="m-phone__covers">US-09, US-08</p>
+        </figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/notifications.html?theme=light" title="Сповіщення, світла тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span><span class="m-pin" style="--x:374;--y:148" aria-hidden="true">1</span><span class="m-pin" style="--x:8;--y:290" aria-hidden="true">2</span><span class="m-pin" style="--x:8;--y:540" aria-hidden="true">3</span><span class="m-pin" style="--x:212;--y:69" aria-hidden="true">4</span>
+        </div>
+        <figcaption>
+          <p class="m-phone__title"><span class="m-phone__no">8</span>Сповіщення</p>
+          <p class="m-phone__file"><a class="v-link" href="screens/notifications.html">screens/notifications.html</a></p>
+          <ol class="m-phone__notes"><li><span class="m-pinref" aria-hidden="true">1</span><span>Вхідні / Налаштування в одному екрані.</span></li><li><span class="m-pinref" aria-hidden="true">2</span><span>Непрочитане: «Нове» + крапка + жирний заголовок + фон. Тап — глибоке посилання на таблицю чи рейтинг.</span></li><li><span class="m-pinref" aria-hidden="true">3</span><span>Виправлення показуємо відкрито: стара → нова оцінка й причина.</span></li><li><span class="m-pinref" aria-hidden="true">4</span><span>Свайп уліво по рядку — «Видалити» (iOS) / довге натискання (Android).</span></li></ol>
+          <p class="m-phone__covers">REQ-012 AC-1/AC-3/AC-4, US-05</p>
+        </figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/profile.html?theme=light" title="Профіль: налаштування, світла тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span><span class="m-pin" style="--x:374;--y:112" aria-hidden="true">1</span><span class="m-pin" style="--x:374;--y:505" aria-hidden="true">2</span><span class="m-pin" style="--x:8;--y:592" aria-hidden="true">3</span>
+        </div>
+        <figcaption>
+          <p class="m-phone__title"><span class="m-phone__no">9</span>Профіль: налаштування</p>
+          <p class="m-phone__file"><a class="v-link" href="screens/profile.html">screens/profile.html</a></p>
+          <ol class="m-phone__notes"><li><span class="m-pinref" aria-hidden="true">1</span><span>Акаунтів спортсменів поки немає (пізніша фаза): обране — на пристрої.</span></li><li><span class="m-pinref" aria-hidden="true">2</span><span>Тема: Авто / Світла / Темна — застосовується одразу (спробуйте в рамці).</span></li><li><span class="m-pinref" aria-hidden="true">3</span><span>Розмір тексту — системний (Dynamic Type / масштаб шрифту Android).</span></li></ol>
+          <p class="m-phone__covers">Обсяг продукту · CC BY 4.0</p>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section" aria-labelledby="pairs-h">
+    <div class="v-container">
+      <h2 class="v-tick m-deck__h" id="pairs-h">Світла й темна тема</h2>
+      <p class="m-deck__intro">Тема за замовчуванням іде за системою; у Профілі можна закріпити світлу чи темну. Три найважливіші екрани — поруч.</p>
+      <div class="m-pairs">
+      <div class="m-pair">
+        <figure class="m-phone" style="width:auto"><div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/home.html?theme=light" title="Головна, світла тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div><figcaption class="m-pair__label">Світла</figcaption></figure>
+        <figure class="m-phone" style="width:auto"><div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/home.html?theme=dark" title="Головна, темна тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div><figcaption class="m-pair__label">Темна</figcaption></figure>
+        <div class="m-pair__notes">
+          <h3>Головна</h3>
+          <p class="v-muted" style="margin-top:6px">Перший екран після запуску. Головне — етап, що триває, і місця ваших спортсменів; далі календар, лідери рейтингу, новини.</p>
+          <ul><li>Картка «Наживо» однаково темна в обох темах (фото + темний скрим ≥ 60 % під текстом).</li><li>Темна тема — не інверсія: поверхні світлішають (bg → surface → raised), синій стає світлішим (#8FB0EA), фокус і індикатори — жовті.</li><li>Таббар напівпрозорий; з «Зменшити прозорість» — суцільний.</li></ul>
+        </div>
+      </div>
+      <div class="m-pair">
+        <figure class="m-phone" style="width:auto"><div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/live.html?theme=light" title="Наживо: таблиця етапу, світла тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div><figcaption class="m-pair__label">Світла</figcaption></figure>
+        <figure class="m-phone" style="width:auto"><div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/live.html?theme=dark" title="Наживо: таблиця етапу, темна тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div><figcaption class="m-pair__label">Темна</figcaption></figure>
+        <div class="m-pair__notes">
+          <h3>Наживо: таблиця етапу</h3>
+          <p class="v-muted" style="margin-top:6px">Найважливіший екран для вболівальників у залі: місце, імʼя, клуб, сума, середній і поточна гра на 390 px без горизонтального прокручування.</p>
+          <ul><li>Липкі: перемикач груп і рядок заголовків таблиці.</li><li>Рядок — один елемент для VoiceOver/TalkBack: «2 місце. Олександр Коваленко, «Страйк». Ви стежите. Сума 912, середній 228,00. Гра 4: 244».</li><li>Межа «Фінал · топ-8» — кількість фіналістів береться з формату етапу (налаштовується, див. відкриті питання 4a і 11).</li></ul>
+        </div>
+      </div>
+      <div class="m-pair">
+        <figure class="m-phone" style="width:auto"><div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/athlete.html?theme=light" title="Профіль спортсмена, світла тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div><figcaption class="m-pair__label">Світла</figcaption></figure>
+        <figure class="m-phone" style="width:auto"><div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/athlete.html?theme=dark" title="Профіль спортсмена, темна тема" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div><figcaption class="m-pair__label">Темна</figcaption></figure>
+        <div class="m-pair__notes">
+          <h3>Профіль спортсмена</h3>
+          <p class="v-muted" style="margin-top:6px">Публічна сторінка без входу (US-15): місце в рейтингу, очки, середній, ігри поточного етапу та історія сезону.</p>
+          <ul><li>Смуга сезону: 7 етапів, очки за кожен; етап, що триває, заштрихований і підписаний.</li><li>Пояснення правила рейтингу поруч із даними — довіра до офіційного рахунку.</li><li>Аватар — ініціали; фото людини з імʼям не поєднуємо без згоди.</li></ul>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section v-section--surface" aria-labelledby="states-h">
+    <div class="v-container">
+      <h2 class="v-tick m-deck__h" id="states-h">Стани</h2>
+      <p class="m-deck__intro">Ті самі файли з параметрами <code>?state=</code>, <code>?tab=</code>, <code>?group=</code>, <code>?step=</code>, <code>?scroll=</code>.</p>
+      <div class="m-gallery m-gallery--states">
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/live.html?theme=light&state=refreshing" title="Наживо · оновлення" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div>
+        <figcaption><p class="m-phone__title" style="font-size:16px">Наживо · оновлення</p><p class="m-phone__file">Потягнули вниз: індикатор над таблицею, хаптик на порозі. Дані лишаються на місці.</p></figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/live.html?theme=dark&state=offline" title="Наживо · без звʼязку" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div>
+        <figcaption><p class="m-phone__title" style="font-size:16px">Наживо · без звʼязку</p><p class="m-phone__file">Банер «Немає звʼязку», бейдж «Офлайн», час останніх даних. Таблиця з кешу не зникає.</p></figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/live.html?theme=light&group=women&scroll=280" title="Наживо · жінки, довге імʼя" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div>
+        <figcaption><p class="m-phone__title" style="font-size:16px">Наживо · жінки, довге імʼя</p><p class="m-phone__file">Довгі імена й клуби переносяться, ніколи не обрізаються; рядок росте.</p></figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/rating.html?theme=light&state=picker" title="Рейтинг · вибір категорії" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div>
+        <figcaption><p class="m-phone__title" style="font-size:16px">Рейтинг · вибір категорії</p><p class="m-phone__file">Нижній аркуш. Юніори неактивні з поясненням. Категорії — за положенням (відкрите питання 5).</p></figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/notifications.html?theme=light&tab=settings" title="Сповіщення · налаштування" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div>
+        <figcaption><p class="m-phone__title" style="font-size:16px">Сповіщення · налаштування</p><p class="m-phone__file">Перемикачі з позначкою I/O (стан не лише кольором). Тихі години.</p></figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/onboarding.html?theme=light&step=2" title="Знайомство · крок 2" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div>
+        <figcaption><p class="m-phone__title" style="font-size:16px">Знайомство · крок 2</p><p class="m-phone__file">Пояснюємо користь до системного запиту дозволу. «Увімкнути» відкриває системний діалог iOS / Android 13+.</p></figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/calendar.html?theme=dark&tab=done" title="Турніри · завершені" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div>
+        <figcaption><p class="m-phone__title" style="font-size:16px">Турніри · завершені</p><p class="m-phone__file">Офіційні результати з переможцями та протоколом.</p></figcaption>
+      </figure>
+      <figure class="m-phone">
+        <div class="m-phone__device">
+          <div class="m-phone__screen"><iframe src="screens/athlete.html?theme=dark&scroll=560" title="Спортсмен · сезон" width="390" height="844" loading="lazy"></iframe></div>
+          <span class="m-phone__notch" aria-hidden="true"></span>
+        </div>
+        <figcaption><p class="m-phone__title" style="font-size:16px">Спортсмен · сезон</p><p class="m-phone__file">Очки за етапи, історія та попередні сезони.</p></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section" aria-labelledby="icon-h">
+    <div class="v-container">
+      <h2 class="v-tick m-deck__h" id="icon-h">Іконка застосунку</h2>
+      <p class="m-deck__intro">Майстер-файл <code>brand/app-icon.svg</code> (1024 × 1024, непрозорий, квадратні кути — маску накладає система). Емблема вміщується в безпечне коло Android (66 із 108 dp).</p>
+      <div class="m-icons">
+        <figure class="m-phone" style="--s: 0.7; width:auto">
+          <div class="m-phone__device">
+            <div class="m-phone__screen">
+              <div class="m-homescreen" role="img" aria-label="Домашній екран iPhone з іконкою ВФСБ і сповіщенням про результат">
+                <div class="m-homescreen__inner">
+                  <div class="m-statusbar" aria-hidden="true"><span>14:30</span><span class="m-statusbar__icons"><i class="m-sb-signal"></i><i class="m-sb-wifi"></i><i class="m-sb-battery"></i></span></div>
+                  <div class="m-homescreen__push">
+                    <img src="../brand/app-icon.svg" alt="">
+                    <div><p class="m-push__head"><b>ВФСБ</b><span>зараз</span></p><p class="m-push__title">Олександр Коваленко зіграв 244</p><p class="m-push__text">3 етап, Київ: 2 місце, сума 912</p></div>
+                  </div>
+                  <div class="m-homescreen__grid"><span class="m-app-icon"><span class="m-app-icon__img" style="--_bg:#E8EDF5;color:#B42318"><span class="v-icon v-icon--calendar" aria-hidden="true"></span></span>Календар</span><span class="m-app-icon"><span class="m-app-icon__img" style="--_bg:linear-gradient(160deg,#FF9A90,#D4241C)"><span class="v-icon v-icon--image" aria-hidden="true"></span></span>Фото</span><span class="m-app-icon"><span class="m-app-icon__img" style="--_bg:linear-gradient(160deg,#4CC38A,#12774A)"><span class="v-icon v-icon--map-pin" aria-hidden="true"></span></span>Карти</span><span class="m-app-icon"><span class="m-app-icon__img" style="--_bg:linear-gradient(160deg,#6CB4E8,#0B6E99)"><span class="v-icon m-icon--mail" aria-hidden="true"></span></span>Пошта</span><span class="m-app-icon"><span class="m-app-icon__img"><img src="../brand/app-icon.svg" alt=""></span>ВФСБ</span><span class="m-app-icon"><span class="m-app-icon__img" style="--_bg:linear-gradient(160deg,#364152,#151D2B)"><span class="v-icon v-icon--clock" aria-hidden="true"></span></span>Годинник</span><span class="m-app-icon"><span class="m-app-icon__img" style="--_bg:linear-gradient(160deg,#FFE066,#E6BF00);color:#3D2F00"><span class="v-icon v-icon--news" aria-hidden="true"></span></span>Нотатки</span><span class="m-app-icon"><span class="m-app-icon__img" style="--_bg:linear-gradient(160deg,#ADC4EE,#5A84D4)"><span class="v-icon m-icon--globe" aria-hidden="true"></span></span>Браузер</span></div>
+                  <div class="m-widget" aria-hidden="true">
+                    <div class="m-widget__top"><span class="v-badge v-badge--live v-badge--slant"><span class="v-live-dot"></span>Наживо</span><img src="../brand/vfsb-mark.svg" alt=""></div>
+                    <p class="m-widget__title">27ЧУ · 3 етап · гра 4 з 6</p>
+                    <div class="m-widget__rows">
+                      <div><i>2</i><span>Олександр Коваленко</span><b>912</b></div>
+                      <div><i>3</i><span>Андрій Мельник</span><b>897</b></div>
+                      <div><i>1</i><span>Олена Гнатюк</span><b>869</b></div>
+                    </div>
+                  </div>
+                  <p class="m-widget__label">ВФСБ · віджет (ідея)</p>
+                  <div class="m-homescreen__dots"><i></i><i></i><i></i></div>
+                  <div class="m-homescreen__dock"><span class="m-app-icon__img" style="--_bg:linear-gradient(160deg,#4CC38A,#12774A)"><span class="v-icon m-icon--more" aria-hidden="true"></span></span><span class="m-app-icon__img" style="--_bg:linear-gradient(160deg,#6CB4E8,#0B6E99)"><span class="v-icon m-icon--mail" aria-hidden="true"></span></span><span class="m-app-icon__img" style="--_bg:#E8EDF5;color:#0B3D91"><span class="v-icon m-icon--globe" aria-hidden="true"></span></span><span class="m-app-icon__img" style="--_bg:linear-gradient(160deg,#FF9A90,#D4241C)"><span class="v-icon v-icon--image" aria-hidden="true"></span></span></div>
+                  <div class="m-home-indicator m-home-indicator--light"></div>
+                </div>
+              </div>
+            </div>
+            <span class="m-phone__notch" aria-hidden="true"></span>
+          </div>
+          <figcaption class="m-pair__label">Домашній екран: іконка, банер сповіщення, віджет (ідея на потім)</figcaption>
+        </figure>
+
+        <div class="m-iconsizes">
+          <div>
+            <h3 class="v-h4">iOS</h3>
+            <p class="v-muted v-small" style="margin:4px 0 16px">Показано в реальному розмірі (CSS px = pt). Маска — суперелліпс системи; файл без прозорості.</p>
+            <div class="m-iconrow">
+              <span class="m-iconspec"><img class="m-iconspec__ios" src="../brand/app-icon.svg" alt="" width="180" height="180"><span><b>180 px</b>60 pt @3x · Домашній екран</span></span>
+              <span class="m-iconspec"><img class="m-iconspec__ios" src="../brand/app-icon.svg" alt="" width="120" height="120"><span><b>120 px</b>60 pt @2x</span></span>
+              <span class="m-iconspec"><img class="m-iconspec__ios" src="../brand/app-icon.svg" alt="" width="80" height="80"><span><b>80 px</b>Spotlight 40 pt @2x</span></span>
+              <span class="m-iconspec"><img class="m-iconspec__ios" src="../brand/app-icon.svg" alt="" width="58" height="58"><span><b>58 px</b>Параметри 29 pt @2x</span></span>
+              <span class="m-iconspec"><img class="m-iconspec__ios" src="../brand/app-icon.svg" alt="" width="40" height="40"><span><b>40 px</b>Сповіщення 20 pt @2x</span></span>
+            </div>
+          </div>
+          <div>
+            <h3 class="v-h4">Android (adaptive icon)</h3>
+            <p class="v-muted v-small" style="margin:4px 0 16px">Шари 108 dp: фон <code>#background</code>, передній план — кільце, поле й емблема. Маску обирає оболонка телефона; видно центральні 72 dp.</p>
+            <div class="m-iconrow">
+              <span class="m-iconspec"><span class="m-safezone"><img src="../brand/app-icon.svg" alt=""></span><span><b>108 dp</b>біле — видима зона 72 dp, жовте — безпечна 66 dp</span></span>
+              <span class="m-iconspec"><span class="m-iconspec__android m-mask-circle" style="width:96px;height:96px"><img src="../brand/app-icon.svg" alt=""></span><span><b>Коло</b>Pixel</span></span>
+              <span class="m-iconspec"><span class="m-iconspec__android m-mask-squircle" style="width:96px;height:96px"><img src="../brand/app-icon.svg" alt=""></span><span><b>Сквіркл</b>Samsung One UI</span></span>
+              <span class="m-iconspec"><span class="m-iconspec__android m-mask-rounded" style="width:96px;height:96px"><img src="../brand/app-icon.svg" alt=""></span><span><b>Заокруглений квадрат</b></span></span>
+              <span class="m-iconspec"><span class="m-iconspec__android m-mask-drop" style="width:96px;height:96px"><img src="../brand/app-icon.svg" alt=""></span><span><b>Крапля</b></span></span>
+              <span class="m-iconspec"><span class="m-iconspec__android m-mask-circle" style="width:48px;height:48px"><img src="../brand/app-icon.svg" alt=""></span><span><b>48 dp</b>лаунчер, mdpi</span></span>
+            </div>
+          </div>
+          <div class="v-alert v-alert--info" role="note">
+            <span class="v-icon v-icon--info v-alert__icon" aria-hidden="true"></span>
+            <div class="v-alert__content"><p class="v-alert__title">Монохромна іконка Android 13+</p><p class="v-alert__text">Для тематичних іконок потрібен окремий шар <code>monochrome</code> — силует емблеми з <code>vfsb-badge-mono.svg</code> без кільця. Підготувати разом із фінальним силуетом боулера.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="v-footer">
+  <div class="v-container">
+    <p style="color: var(--v-color-footer-muted); font-size:14px">© 2005–2026 ВФСБ · Тимчасова тема, чекає затвердження керівництвом федерації · Шрифти e-Ukraine та e-Ukraine Head, Мінцифри України, ліцензія CC BY 4.0</p>
+  </div>
+</footer>
+</body>
+</html>

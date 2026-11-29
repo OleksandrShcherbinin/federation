@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сповіщення · застосунок ВФСБ</title>
+<link rel="stylesheet" href="../../tokens/fonts.css">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../assets/vfsb.css">
+<link rel="stylesheet" href="../app.css">
+<script src="../../assets/mockup.js"></script>
+<script src="../app.js"></script>
+</head>
+<body class="m-app">
+<a class="m-back-to-index" href="../index.html"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span>Усі екрани</a>
+
+<div class="m-screen">
+  <div class="m-statusbar" aria-hidden="true"><span>14:30</span><span class="m-statusbar__icons"><i class="m-sb-signal"></i><i class="m-sb-wifi"></i><i class="m-sb-battery"></i></span></div>
+
+  <header class="m-top m-top--divider">
+    <nav class="m-nav" aria-label="Навігація екрана">
+      <div class="m-nav__start"><a class="m-back" href="home.html"><span class="v-icon v-icon--chevron-left" aria-hidden="true"></span>Головна</a></div>
+      <div class="m-nav__title" aria-hidden="true"></div>
+      <div class="m-nav__end"><button class="m-back" type="button" style="padding: 0 12px">Прочитати все</button></div>
+    </nav>
+    <div class="m-largetitle" style="padding-top: 0"><h1 id="n-title">Сповіщення</h1></div>
+    <div class="m-controls" style="padding-bottom: 12px">
+      <div class="v-segmented v-segmented--block" role="radiogroup" aria-label="Розділ" data-panels="tab">
+        <label class="v-segmented__option"><input type="radio" name="nt" value="inbox" checked><span>Вхідні <span class="m-seg-count">2 нових</span></span></label>
+        <label class="v-segmented__option"><input type="radio" name="nt" value="settings"><span>Налаштування</span></label>
+      </div>
+    </div>
+  </header>
+
+  <main class="m-scroll" aria-labelledby="n-title">
+    <div data-panel-of="tab" data-panel="inbox">
+      <section class="m-inbox-group">      <h2 class="m-inbox-day">Сьогодні</h2>
+      <a class="m-note is-unread" href="live.html">
+        <span class="m-note__icon m-note__icon--result"><span class="v-icon m-icon--target" aria-hidden="true"></span></span>
+        <span>
+          <span class="m-note__head"><span class="m-note__type">Результат гри</span><span class="m-note__time"><span class="m-unread">Нове</span> 14:26</span></span>
+          <span class="m-note__title" style="display:block">Олена Гнатюк — 1 місце після 4 ігор</span>
+          <span class="m-note__text" style="display:block">27ЧУ · 3 етап, жінки: гра 4 — <b>231</b>, сума <b>869</b>.</span>
+        </span>
+      </a>
+      <a class="m-note is-unread" href="live.html">
+        <span class="m-note__icon m-note__icon--result"><span class="v-icon m-icon--target" aria-hidden="true"></span></span>
+        <span>
+          <span class="m-note__head"><span class="m-note__type">Результат гри</span><span class="m-note__time"><span class="m-unread">Нове</span> 14:21</span></span>
+          <span class="m-note__title" style="display:block">Олександр Коваленко зіграв 244</span>
+          <span class="m-note__text" style="display:block">27ЧУ · 3 етап, чоловіки: <b>2 місце</b> після 4 ігор, сума <b>912</b>.</span>
+        </span>
+      </a>
+      <a class="m-note" href="live.html">
+        <span class="m-note__icon m-note__icon--fix"><span class="v-icon v-icon--pencil" aria-hidden="true"></span></span>
+        <span>
+          <span class="m-note__head"><span class="m-note__type">Виправлення</span><span class="m-note__time"> 12:48</span></span>
+          <span class="m-note__title" style="display:block">Результат Андрія Мельника виправлено</span>
+          <span class="m-note__text" style="display:block">Гра 2: <b>254 → 245</b>, помилка введення. Сума тепер <b>897</b>, місце 3.</span>
+        </span>
+      </a>
+      </section>
+      <section class="m-inbox-group">      <h2 class="m-inbox-day">28.11.2026</h2>
+      <a class="m-note" href="#">
+        <span class="m-note__icon m-note__icon--remind"><span class="v-icon m-icon--bell" aria-hidden="true"></span></span>
+        <span>
+          <span class="m-note__head"><span class="m-note__type">Нагадування</span><span class="m-note__time"> 08:00</span></span>
+          <span class="m-note__title" style="display:block">Сьогодні стартує 3 етап</span>
+          <span class="m-note__text" style="display:block">Київ, «Страйк Арена», 10:00. Ви стежите за 3 учасниками.</span>
+        </span>
+      </a>
+      </section>
+      <section class="m-inbox-group">      <h2 class="m-inbox-day">27.10.2026</h2>
+      <a class="m-note" href="rating.html">
+        <span class="m-note__icon m-note__icon--rating"><span class="v-icon m-icon--podium" aria-hidden="true"></span></span>
+        <span>
+          <span class="m-note__head"><span class="m-note__type">Рейтинг</span><span class="m-note__time"> 18:40</span></span>
+          <span class="m-note__title" style="display:block">Опубліковано офіційний рейтинг після 2 етапу</span>
+          <span class="m-note__text" style="display:block">Олександр Коваленко — <b>1 місце</b> (▲1), Олена Гнатюк — <b>1 місце</b>.</span>
+        </span>
+      </a>
+      </section>
+      <section class="m-inbox-group">      <h2 class="m-inbox-day">26.10.2026</h2>
+      <a class="m-note" href="#">
+        <span class="m-note__icon m-note__icon--final"><span class="v-icon v-icon--trophy" aria-hidden="true"></span></span>
+        <span>
+          <span class="m-note__head"><span class="m-note__type">Фінал</span><span class="m-note__time"> 13:05</span></span>
+          <span class="m-note__title" style="display:block">Андрій Мельник вийшов у фінал 2 етапу</span>
+          <span class="m-note__text" style="display:block">Кваліфікація: 3 місце. Фінал в Одесі — сьогодні о 16:00.</span>
+        </span>
+      </a>
+      </section>
+    </div>
+    <div data-panel-of="tab" data-panel="settings" hidden>
+      <p class="m-notice" style="margin-top: 16px">
+        <span class="m-notice__icon"><span class="v-icon m-icon--bell" aria-hidden="true"></span></span>
+        <span><span class="m-notice__title" style="display:block">Сповіщення увімкнено</span><span class="m-notice__text" style="display:block">Приходять, щойно результат збережено в системі змагань — зазвичай за 1–5 хвилин після гри.</span></span>
+      </p>
+      <h2 class="m-group-label">Ваші спортсмени · 3</h2>
+      <div class="m-group">
+        <ul class="m-list" role="list">
+          <li><label class="m-li m-li--noicon" for="s1"><span><span class="m-li__label">Результат кожної гри</span><span class="m-li__sub" id="s1-d">Сума й місце після гри</span></span><input class="m-switch" type="checkbox" role="switch" id="s1" checked aria-describedby="s1-d"></label></li>
+          <li><label class="m-li m-li--noicon" for="s2"><span><span class="m-li__label">Вихід у фінал</span><span class="m-li__sub" id="s2-d">Після кваліфікації</span></span><input class="m-switch" type="checkbox" role="switch" id="s2" checked aria-describedby="s2-d"></label></li>
+          <li><label class="m-li m-li--noicon" for="s3"><span><span class="m-li__label">Підсумкове місце етапу</span><span class="m-li__sub" id="s3-d">Після закриття протоколу</span></span><input class="m-switch" type="checkbox" role="switch" id="s3" checked aria-describedby="s3-d"></label></li>
+          <li><label class="m-li m-li--noicon" for="s4"><span><span class="m-li__label">Виправлення результатів</span><span class="m-li__sub" id="s4-d">Що змінено і чому</span></span><input class="m-switch" type="checkbox" role="switch" id="s4" checked aria-describedby="s4-d"></label></li>
+        </ul>
+      </div>
+      <h2 class="m-group-label">Федерація</h2>
+      <div class="m-group">
+        <ul class="m-list" role="list">
+          <li><label class="m-li m-li--noicon" for="s5"><span><span class="m-li__label">Офіційний рейтинг</span><span class="m-li__sub" id="s5-d">Коли опубліковано новий</span></span><input class="m-switch" type="checkbox" role="switch" id="s5" checked aria-describedby="s5-d"></label></li>
+          <li><label class="m-li m-li--noicon" for="s6"><span><span class="m-li__label">Нагадування про турніри</span><span class="m-li__sub" id="s6-d">За день до старту та реєстрації</span></span><input class="m-switch" type="checkbox" role="switch" id="s6" checked aria-describedby="s6-d"></label></li>
+          <li><label class="m-li m-li--noicon" for="s7"><span><span class="m-li__label">Новини</span></span><input class="m-switch" type="checkbox" role="switch" id="s7"></label></li>
+        </ul>
+      </div>
+      <h2 class="m-group-label">Тиша</h2>
+      <div class="m-group">
+        <ul class="m-list" role="list">
+          <li><label class="m-li m-li--noicon" for="s8"><span><span class="m-li__label">Тихі години</span><span class="m-li__sub" id="s8-d">23:00–08:00 · без звуку, лише в списку</span></span><input class="m-switch" type="checkbox" role="switch" id="s8" checked aria-describedby="s8-d"></label></li>
+        </ul>
+      </div>
+      <p class="m-group-note">Обране зберігається на цьому пристрої. Акаунти спортсменів зʼявляться пізніше.</p>
+    </div>
+  </main>
+
+  <nav class="v-bottom-nav v-bottom-nav--static m-tabbar" aria-label="Розділи застосунку">
+    <a class="v-bottom-nav__item" href="home.html" aria-current="page"><span class="v-icon v-icon--home m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--home-fill m-tab-icon--fill" aria-hidden="true"></span>Головна</a>
+    <a class="v-bottom-nav__item" href="calendar.html"><span class="v-icon v-icon--calendar m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--calendar-fill m-tab-icon--fill" aria-hidden="true"></span>Турніри<span class="m-tab-live" aria-hidden="true"></span><span class="v-sr-only">, триває турнір</span></a>
+    <a class="v-bottom-nav__item" href="rating.html"><span class="v-icon m-icon--podium m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--podium-fill m-tab-icon--fill" aria-hidden="true"></span>Рейтинг</a>
+    <a class="v-bottom-nav__item" href="#"><span class="v-icon m-icon--star m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--star-fill m-tab-icon--fill" aria-hidden="true"></span>Обране</a>
+    <a class="v-bottom-nav__item" href="profile.html"><span class="v-icon v-icon--user m-tab-icon--outline" aria-hidden="true"></span><span class="v-icon m-icon--user-fill m-tab-icon--fill" aria-hidden="true"></span>Профіль</a>
+  </nav>
+  <div class="m-home-indicator" aria-hidden="true"></div>
+</div>
+</body>
+</html>

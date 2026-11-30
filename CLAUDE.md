@@ -48,7 +48,7 @@ Development happens in the dev container ([docs/decisions/0002-development-workf
 
 | Command | Does |
 |---|---|
-| `vf start` / `vf stop` | Start / stop all containers (host only). `start` also runs `vf bootstrap` (uv sync, npm ci, migrations, pre-commit install). `vf down` removes the containers and `vf rebuild` rebuilds the image; data stays in volumes |
+| `vf start` / `vf stop` | Start / stop all containers (host only; closing the VS Code window also stops them). `start` also runs `vf bootstrap` (uv sync, npm ci, migrations, pre-commit install). `vf down` removes the containers and `vf rebuild` rebuilds the image; data stays in volumes |
 | `vf dev` | API, worker, site and admin together, all through Caddy at <http://localhost:8080>. Ctrl+C stops the servers, not the containers; `vf dev-stop` stops servers left running without a terminal |
 | `vf test [pytest args]` | Backend tests against the `vfsb_test` database |
 | `vf test-fe` | Vitest in every JS workspace |

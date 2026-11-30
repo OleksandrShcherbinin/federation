@@ -7,8 +7,9 @@
   "service": "workspace",
   "workspaceFolder": "/workspaces/federation",
   "remoteUser": "vscode",
-  // Containers keep running when VS Code closes. Stop them with `vf stop` on the host.
-  "shutdownAction": "none",
+  // Closing the VS Code window stops all the containers (they are kept, so the
+  // next start is quick). From a host terminal: `vf start` / `vf stop`.
+  "shutdownAction": "stopCompose",
   "postCreateCommand": "just bootstrap",
   // Everything is reached through Caddy at http://localhost:8080 (published by compose).
   "otherPortsAttributes": {

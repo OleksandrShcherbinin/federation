@@ -14,9 +14,18 @@ set -euo pipefail
 repo="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." && pwd)"
 
 if [[ "${VFSB_DEVCONTAINER:-}" == "1" ]]; then
+  # A container can't stop or rebuild itself, so these only work on the host.
   case "${1:-}" in
-    start | up | stop | down | rebuild | code | ps | logs | sh)
-      echo "vf: '$1' manages the containers, so run it in a terminal on the host." >&2
+    stop | down)
+      echo "vf: this terminal is inside the dev container, which can't stop itself. Either:" >&2
+      echo "  - close the VS Code window: that stops all the containers, or" >&2
+      echo "  - run 'vf $1' in a host terminal. In VS Code: Ctrl+Shift+P, then" >&2
+      echo "    'Terminal: Create New Integrated Terminal (Local)'." >&2
+      exit 1
+      ;;
+    start | up | rebuild | code | ps | logs | sh)
+      echo "vf: '$1' manages the containers, so run it in a host terminal. In VS Code:" >&2
+      echo "  Ctrl+Shift+P, then 'Terminal: Create New Integrated Terminal (Local)'." >&2
       exit 1
       ;;
   esac

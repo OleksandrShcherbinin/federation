@@ -39,7 +39,7 @@ We chose this over classic gitflow because release branches and back-merges suit
 
 ## Consequences
 
-- A new volunteer needs Docker, VS Code with the Dev Containers extension, and the repo. `vf start` or "Reopen in Container" does the rest, and `vf stop` stops everything at the end of the day.
+- A new volunteer needs Docker, VS Code with the Dev Containers extension, and the repo. `vf start` or "Reopen in Container" does the rest. Closing the VS Code window, or `vf stop` in a host terminal, stops everything at the end of the day. The containers have no access to Docker, so they can't stop themselves.
 - React Native development will run on the host, because it needs a phone or an emulator.
 - Branch protection on `main` has to be set in the GitHub settings: require a pull request, one approval, and the four CI checks.
 - Committing from a host terminal runs the pre-commit hooks on the host, so the host needs `pre-commit` (`uv tool install pre-commit`). Committing from VS Code in the container needs nothing extra.

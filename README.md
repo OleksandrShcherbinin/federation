@@ -53,10 +53,10 @@ vf dev    # API, worker, public site and admin, with reload
 | `vf migration "add tournaments"` | Create a migration from model changes, then `vf migrate` |
 | `vf openapi` | Regenerate the TypeScript API client after changing the API |
 | `vf psql` | Database shell |
-| `vf stop` | Stop all containers when you finish. Everything is kept, so `vf start` is quick |
+| `vf stop` | Stop all containers when you finish (host terminal). Closing the VS Code window does the same. Everything is kept, so `vf start` is quick |
 | `vf down` | Stop and remove the containers, for a clean start. Databases are kept |
 
-`vf` works the same on the host and inside the container.
+`vf` works the same on the host and inside the container, except `vf start`, `vf stop`, `vf down` and `vf code`, which manage the containers and so run on the host. A VS Code terminal is inside the container; for a host terminal in VS Code use **Terminal: Create New Integrated Terminal (Local)**.
 
 ## Contributing
 

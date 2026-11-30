@@ -64,6 +64,13 @@ Read `docs/` before building a feature. Start with [docs/README.md](docs/README.
 
 Technology decisions go in `docs/decisions/`.
 
+`docs/` is also an Obsidian vault (config in `docs/.obsidian/`). The files must stay readable on GitHub and without Obsidian:
+
+- Use standard Markdown links with relative paths (`[text](domain.md)`), not `[[wikilinks]]`.
+- Put images and other attachments in `docs/attachments/`.
+- Don't make content depend on plugins (Dataview queries, Canvas, Excalidraw). Callouts, tables and Mermaid diagrams are fine, because GitHub renders them.
+- `docs/` is the source of truth for anything that binds development. Notion keeps the project management material.
+
 The docs were extracted from the [project's Notion workspace](https://app.notion.com/p/3d456919e4cb8143a7e5c35e9da587bc) and translated from Ukrainian. `US-*`, `REQ-*` and `R-*` IDs match Notion and the Trello board. Notion also holds the project management material (budget, schedule, stakeholders, status reports), which doesn't bind development. Two cautions about Notion:
 
 - It began as a course assignment, so people's names are placeholders. Refer to roles, not names.

@@ -1,0 +1,127 @@
+# Checks every pull request and every push to main. `vf check` runs the same
+# checks locally; keep the two in step when one changes.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run still going for the old one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.13.9"
+  NODE_VERSION: "26"
+
+jobs:
+  lint:
+    name: Lint and types (pre-commit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      # The ty and Biome hooks use the project's own installed versions.
+      - run: uv sync --locked --directory backend
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+      - run: uvx pre-commit@4.7.0 run --all-files --show-diff-on-failure
+
+  backend:
+    name: Backend (migrations, pytest)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-trixie
+        env:
+          POSTGRES_USER: vfsb
+          POSTGRES_PASSWORD: vfsb
+          POSTGRES_DB: vfsb_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U vfsb -d vfsb_test"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+      valkey:
+        image: valkey/valkey:9-trixie
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "valkey-cli ping"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      ENVIRONMENT: test
+      DATABASE_URL: postgresql+asyncpg://vfsb:vfsb@localhost:5432/vfsb_test
+      TEST_DATABASE_URL: postgresql+asyncpg://vfsb:vfsb@localhost:5432/vfsb_test
+      VALKEY_URL: redis://localhost:6379/0
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --locked
+      - name: Migrations apply and match the models
+        run: uv run alembic upgrade head && uv run alembic check
+      - run: uv run pytest
+      - name: OpenAPI schema in packages/api-client is up to date
+        run: |
+          uv run python -m vfsb.devtools openapi > ../packages/api-client/openapi.json
+          git diff --exit-code -- ../packages/api-client/openapi.json \
+            || { echo "::error::Run 'vf openapi' and commit the result."; exit 1; }
+
+  frontend:
+    name: Frontend (types, tests, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: TypeScript client matches openapi.json
+        run: |
+          npm run generate --workspace @vfsb/api-client
+          git diff --exit-code -- packages/api-client \
+            || { echo "::error::Run 'vf openapi' and commit the result."; exit 1; }
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Python packages
+        run: uv audit --locked --preview-features audit-command
+        working-directory: backend
+      - name: npm packages
+        run: npm audit --audit-level=high

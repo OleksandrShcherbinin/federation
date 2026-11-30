@@ -1,0 +1,13 @@
+# Unix line endings everywhere, so scripts run inside the Linux container.
+* text=auto eol=lf
+
+# Generated from the backend; collapse them in pull request diffs.
+packages/api-client/openapi.json linguist-generated
+packages/api-client/src/schema.d.ts linguist-generated
+backend/uv.lock linguist-generated
+package-lock.json linguist-generated
+
+*.woff2 binary
+*.webp binary
+*.png binary
+*.jpg binary

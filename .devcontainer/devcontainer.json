@@ -1,0 +1,70 @@
+// VS Code Dev Container for the VFSB monorepo. Open the repo in VS Code and
+// choose "Reopen in Container", or run `vf code` on the host.
+// The services are in compose.yaml; the tools are in the Dockerfile.
+{
+  "name": "VFSB",
+  "dockerComposeFile": "compose.yaml",
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/federation",
+  "remoteUser": "vscode",
+  // Containers keep running when VS Code closes. Stop them with `vf stop` on the host.
+  "shutdownAction": "none",
+  "postCreateCommand": "just bootstrap",
+  // Everything is reached through Caddy at http://localhost:8080 (published by compose).
+  "otherPortsAttributes": {
+    "onAutoForward": "silent"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "astral-sh.ty",
+        "biomejs.biome",
+        "charliermarsh.ruff",
+        "editorconfig.editorconfig",
+        "github.vscode-github-actions",
+        "matthewpi.caddyfile-support",
+        "ms-python.debugpy",
+        "ms-python.python",
+        "nefrob.vscode-just-syntax",
+        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "files.insertFinalNewline": true,
+        "files.trimTrailingWhitespace": true,
+
+        // Python: the venv lives outside the repo, at /opt/venv.
+        "python.defaultInterpreterPath": "/opt/venv/bin/python",
+        // ty is the type checker and language server, so the editor and CI agree.
+        "python.languageServer": "None",
+        "python.testing.pytestEnabled": true,
+        "python.testing.unittestEnabled": false,
+        "python.testing.cwd": "${workspaceFolder}/backend",
+        "python.testing.pytestArgs": ["tests"],
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+          }
+        },
+
+        // TypeScript, JSON and CSS: Biome formats and lints.
+        "typescript.tsdk": "node_modules/typescript/lib",
+        "[javascript][javascriptreact][typescript][typescriptreact][json][jsonc][css]": {
+          "editor.defaultFormatter": "biomejs.biome",
+          "editor.codeActionsOnSave": {
+            "source.fixAll.biome": "explicit",
+            "source.organizeImports.biome": "explicit"
+          }
+        },
+
+        "files.associations": {
+          "Procfile.dev": "properties"
+        }
+      }
+    }
+  }
+}

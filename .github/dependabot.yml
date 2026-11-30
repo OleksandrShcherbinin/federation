@@ -1,0 +1,46 @@
+# Weekly dependency updates, grouped into one pull request per ecosystem so
+# volunteers review a few PRs a week, not dozens. CI checks each one.
+# ruff is also pinned in .pre-commit-config.yaml: after a ruff bump, run
+# `pre-commit autoupdate` to match.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /backend
+    schedule:
+      interval: weekly
+    groups:
+      python:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      javascript:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /.devcontainer
+    schedule:
+      interval: weekly
+    groups:
+      dev-image:
+        patterns: ["*"]
+
+  - package-ecosystem: docker-compose
+    directory: /.devcontainer
+    schedule:
+      interval: weekly
+    groups:
+      dev-services:
+        patterns: ["*"]

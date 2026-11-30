@@ -1,0 +1,87 @@
+[project]
+name = "vfsb"
+version = "0.1.0"
+description = "API and business logic for the VFSB platform: results, totals, rating, lane draw, auth and roles"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.165.0",
+    "pydantic-settings>=2.16.3",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "taskiq>=0.13.0",
+    "taskiq-fastapi>=0.5.0",
+    "taskiq-redis>=1.2.4",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    # ruff and ty are pinned exactly: ty is beta, and its diagnostics can change
+    # between any two versions. Keep ruff in step with .pre-commit-config.yaml.
+    "ruff==0.17.6",
+    "ty==0.0.115",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # import order
+    "N",        # naming
+    "UP",       # newer syntax
+    "B",        # likely bugs
+    "S",        # security (bandit's rules)
+    "ASYNC",    # async pitfalls
+    "C4",       # comprehensions
+    "DTZ",      # naive datetimes
+    "T20",      # stray print()
+    "PT",       # pytest style
+    "SIM",      # simplifications
+    "RUF",      # ruff's own rules
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # assert is how pytest checks things
+"tests/conftest.py" = ["E402"]  # environment is set before vfsb is imported
+"src/vfsb/devtools.py" = ["T201"]  # a command-line tool prints
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+asyncio_mode = "auto"
+# One event loop for the whole run, so the database engine can be shared.
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+
+[tool.alembic]
+script_location = "%(here)s/migrations"
+# Date first, so revision files sort in the order they were written.
+file_template = "%%(year)d_%%(month).2d_%%(day).2d_%%(hour).2d%%(minute).2d-%%(rev)s_%%(slug)s"
+
+# Lint and format every new revision file.
+[[tool.alembic.post_write_hooks]]
+name = "ruff_fix"
+type = "exec"
+executable = "ruff"
+options = "check --fix REVISION_SCRIPT_FILENAME"
+
+[[tool.alembic.post_write_hooks]]
+name = "ruff_format"
+type = "exec"
+executable = "ruff"
+options = "format REVISION_SCRIPT_FILENAME"

@@ -1,0 +1,4 @@
+api: just api
+worker: just worker
+site: just site
+admin: just admin

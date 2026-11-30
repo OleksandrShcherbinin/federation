@@ -1,7 +1,9 @@
-# OS and editors
+# OS and editors. Shared VS Code settings live in .devcontainer/devcontainer.json;
+# only the debug configurations are committed.
 .DS_Store
 .idea/
-.vscode/
+.vscode/*
+!.vscode/launch.json
 *.swp
 
 # Source photos from Google Drive (large, kept out of git)
@@ -31,6 +33,7 @@ dist/
 build/
 coverage/
 *.log
+.react-router/
 
 # React Native / Expo (mobile)
 .expo/

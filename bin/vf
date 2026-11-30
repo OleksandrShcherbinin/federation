@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# vf: one command for the VFSB development environment.
+#
+#   vf                 list all commands
+#   vf start | stop    start / stop all the dev containers
+#   vf code            open VS Code attached to the dev container
+#   vf <recipe> ...    run a justfile recipe, for example `vf test -k rating`
+#
+# Inside the dev container this is plain `just`. On the host it manages the
+# containers and runs every other command inside the workspace container, so
+# the same `vf test` works in both places.
+set -euo pipefail
+
+repo="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." && pwd)"
+
+if [[ "${VFSB_DEVCONTAINER:-}" == "1" ]]; then
+  case "${1:-}" in
+    start | up | stop | down | rebuild | code | ps | logs | sh)
+      echo "vf: '$1' manages the containers, so run it in a terminal on the host." >&2
+      exit 1
+      ;;
+  esac
+  exec just --justfile "$repo/justfile" "$@"
+fi
+
+compose=(docker compose -f "$repo/.devcontainer/compose.yaml")
+workdir=/workspaces/federation
+
+# Without a terminal (scripts, Claude Code), docker compose exec needs -T.
+tty=()
+[[ -t 0 && -t 1 ]] || tty=(-T)
+
+running() {
+  [[ -n "$("${compose[@]}" ps --status running --quiet workspace 2>/dev/null)" ]]
+}
+
+in_container() {
+  if ! running; then
+    echo "vf: the dev containers aren't running. Start them with: vf up" >&2
+    exit 1
+  fi
+  "${compose[@]}" exec "${tty[@]}" -w "$workdir" workspace "$@"
+}
+
+host_help() {
+  cat <<'EOF'
+Host commands:
+    start      Start all containers (building the image the first time) and install dependencies
+    stop       Stop all containers. Everything is kept, so the next start is quick
+    down       Stop and remove the containers. Databases and caches are kept in volumes
+    rebuild    Rebuild the image with fresh base images and recreate the containers
+    code       Open VS Code attached to the dev container
+    ps         Show container status
+    logs [svc] Follow container logs, optionally for one service (db, valkey, caddy, workspace)
+    sh         Open a shell in the workspace container
+
+EOF
+}
+
+case "${1:-}" in
+  start | up)
+    # --no-recreate leaves a container that VS Code started alone.
+    "${compose[@]}" up -d --wait --no-recreate
+    in_container just bootstrap
+    echo
+    echo "Containers are up. Start the servers with 'vf dev', then open http://localhost:8080"
+    echo "When you finish, stop everything with 'vf stop'."
+    ;;
+  stop)
+    # Stopping the workspace container also ends any dev servers running in it.
+    "${compose[@]}" stop
+    ;;
+  down)
+    "${compose[@]}" down
+    ;;
+  rebuild)
+    "${compose[@]}" build --pull workspace
+    "${compose[@]}" up -d --wait --force-recreate
+    in_container just bootstrap
+    ;;
+  code)
+    # Dev Containers URI: the host folder, hex-encoded, then the folder inside the container.
+    hex="$(printf '%s' "$repo" | od -An -v -tx1 | tr -d ' \n')"
+    exec code --folder-uri "vscode-remote://dev-container+${hex}${workdir}"
+    ;;
+  ps)
+    exec "${compose[@]}" ps
+    ;;
+  logs)
+    shift
+    exec "${compose[@]}" logs -f --tail=100 "$@"
+    ;;
+  sh)
+    in_container bash -l
+    ;;
+  "" | help | -h | --help | -l | --list)
+    host_help
+    if running; then
+      echo "Project commands (they run inside the container):"
+      in_container just --list --unsorted --list-heading ''
+    else
+      echo "Start the containers with 'vf up' to list the project commands."
+    fi
+    ;;
+  *)
+    in_container just "$@"
+    ;;
+esac

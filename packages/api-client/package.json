@@ -1,0 +1,19 @@
+{
+  "name": "@vfsb/api-client",
+  "private": true,
+  "description": "Typed client for the VFSB API, generated from the backend's OpenAPI schema. Regenerate with `vf openapi`",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "openapi-typescript openapi.json --output src/schema.d.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.17.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0"
+  }
+}

@@ -11,7 +11,10 @@ This is what a developer needs to know to build the digital platform for the All
 5. [quality.md](quality.md): non-functional targets, operating conditions, Definition of Done
 6. [open-questions.md](open-questions.md): contradictions and unknowns still to settle
 
-Technology decisions will be recorded in `decisions/`.
+Technology decisions are recorded in `decisions/`:
+
+- [0001. Technology stack](decisions/0001-technology-stack.md)
+- [0002. Development workflow](decisions/0002-development-workflow.md)
 
 ## Where these docs come from
 

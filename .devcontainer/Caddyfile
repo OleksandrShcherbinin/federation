@@ -1,0 +1,23 @@
+# Development routing, the same paths as production: one origin for the API,
+# the admin SPA and the server-rendered public site.
+# The dev servers run in the workspace container (`vf dev`). Until they start,
+# Caddy answers 502.
+{
+	auto_https off
+}
+
+:80 {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy workspace:8000
+	}
+
+	handle /admin* {
+		reverse_proxy workspace:5174
+	}
+
+	handle {
+		reverse_proxy workspace:5173
+	}
+}

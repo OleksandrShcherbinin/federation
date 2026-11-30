@@ -1,0 +1,25 @@
+/* Placeholder styles. Colours, type and spacing come from designs/tokens. */
+body {
+  margin: 0;
+  font-family: var(--v-font-sans);
+  color: var(--v-color-text);
+  background: var(--v-color-bg);
+}
+
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--v-space-8) var(--v-space-4);
+}
+
+h1 {
+  font-family: var(--v-font-display);
+}
+
+.status-ok {
+  color: var(--v-color-success);
+}
+
+.status-error {
+  color: var(--v-color-error);
+}
